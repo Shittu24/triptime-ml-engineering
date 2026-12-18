@@ -69,7 +69,7 @@ def build():
              p(f"{len(completed)} of {len(progress['milestones'])} milestones complete. Milestones vary in scope.", "KickerCustom"),
              table([["Milestone", "Status"]] + [[f"{m['number']}. {m['title']}", m["status"]] for m in progress["milestones"]], [414, 102]),
              p("Engineering evidence so far", "SectionCustom"),
-             p("Reproducible pipelines, versioned models and data evidence, explicit evaluation rules, a tested prediction API, failure handling, and local benchmarks. These provide concrete examples to discuss in entry-level ML engineering interviews.")]
+             p("Reproducible pipelines, versioned models and data evidence, explicit evaluation rules, a tested prediction API, container packaging, and automated delivery checks. These provide concrete examples to discuss in entry-level ML engineering interviews.")]
 
     for milestone in completed:
         story += [PageBreak(), p(f"MILESTONE {milestone['number']}  /  COMPLETE {milestone['completed']}", "KickerCustom"),
@@ -177,6 +177,33 @@ def build():
                       p("The temporary benchmark server was stopped. No authentication, TLS, public deployment, sustained-load study, or live traffic integration is claimed. See docs/api.md to start the local service.", "SmallCustom"),
                       p("Evidence: reports/milestone-3/benchmark.json, tests.xml, openapi.json, and manifest.json.", "SmallCustom")]
 
+        if milestone["number"] == 4 and milestone.get("manifest"):
+            evidence = ROOT / Path(milestone["manifest"]).parent
+            manifest = load_json(evidence / "manifest.json")
+            for name, digest in manifest["outputs"].items():
+                if hashlib.sha256((evidence / name).read_bytes()).hexdigest() != digest:
+                    raise ValueError(f"Milestone 4 evidence mismatch: {name}")
+            real = load_json(evidence / "real-model-container.json")
+            ci = load_json(evidence / "ci-run.json")
+            story += [PageBreak(), p("MILESTONE 4  /  DELIVERY CHECKS", "KickerCustom"),
+                      p("Verified beyond the workstation", "TitleCustom"),
+                      table([["Check", "Observed result"],
+                             ["Windows and Linux test suites", "52 passed on each platform"],
+                             ["Intentional failing test", "Shared CI gate returned exit code 1"],
+                             ["Frozen model in Linux container", "Predictions match saved Windows examples"],
+                             ["Runtime identity and filesystem", "UID 10001; read-only root and model"],
+                             ["Missing or corrupt model", "Health 200; readiness and prediction 503"],
+                             ["GitHub Actions fresh checkout", ci["conclusion"]]], [256, 260]),
+                      p("Model parity", "SectionCustom"),
+                      p("The two saved example predictions were " + ", ".join(f"{value:.6f}" for value in real["valid_artifact"]["batch_predictions"]) + " minutes. The container smoke check compares them within 1e-10 minutes; the model was not retrained."),
+                      p("Hosted verification", "SectionCustom"),
+                      p("GitHub Actions builds both images, checks lint and tests, proves failure detection in an isolated copy, and exercises synthetic inference. It needs no taxi downloads, model binary, credentials, or cloud account."),
+                      p("Run: " + ci["html_url"], "SmallCustom"),
+                      p("Verified source commit: " + ci["head_sha"], "SmallCustom"),
+                      p("Reproduction and boundaries", "SectionCustom"),
+                      p("See docs/container-ci.md for Compose startup and clean-checkout checks. The real trained artifact stays outside Git and the image. Synthetic CI checks demonstrate packaging, not model accuracy. Cloud hosting, monitoring, and rollback remain milestone 5."),
+                      p("Evidence: reports/milestone-4/manifest.json, ci-run.json, test XML, rejection proofs, and container JSON reports.", "SmallCustom")]
+
     story += [PageBreak(), p("NEXT STEPS AND REPRODUCIBILITY", "KickerCustom"), p("From local service to delivery", "TitleCustom")]
     for milestone in progress["milestones"]:
         if milestone["status"] != "Complete":
@@ -187,6 +214,7 @@ def build():
               p(r".\.venv\Scripts\python.exe -m pytest -q", "SmallCustom"),
               p("For model training, frozen-test evaluation, CLI prediction, and the local MLflow UI, see docs/model-workflow.md. The selected model's limitations are in docs/model-card.md.", "SmallCustom"),
               p("For local API startup, endpoint examples, failure behavior, and HTTP benchmarking, see docs/api.md. The server is started explicitly and is not left running by the benchmark.", "SmallCustom"),
+              p("For Docker Compose, clean-checkout CI checks, and frozen-model container verification, see docs/container-ci.md.", "SmallCustom"),
               p("Source and reporting notes", "SectionCustom"),
               Paragraph('Data: <link href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page" color="#007F82">NYC TLC trip records</link>, accessed December 17, 2026. Vendor-supplied data has accuracy limitations. TripTime is independent of NYC/TLC. Trip-level data is kept local; this report contains aggregate results.', styles["SmallCustom"]),
               p("This living report is regenerated from docs/progress.json and milestone evidence when each milestone is completed. Earlier results remain preserved. See docs/data-decisions.md and docs/milestones.md for the detailed policies and acceptance criteria.", "SmallCustom")]

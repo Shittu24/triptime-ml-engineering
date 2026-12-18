@@ -22,6 +22,7 @@ triptime = "triptime.__main__:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--basetemp=.pytest-tmp"
 
 [tool.setuptools.packages.find]
 where = ["src"]
