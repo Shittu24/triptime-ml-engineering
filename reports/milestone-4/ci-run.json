@@ -1,0 +1,117 @@
+{
+  "id": 50220882326,
+  "name": "TripTime CI",
+  "status": "completed",
+  "conclusion": "success",
+  "run_number": 3,
+  "jobs_url": "https://api.github.com/repos/Shittu24/triptime-ml-engineering/actions/runs/50220882326/jobs",
+  "logs_url": "https://api.github.com/repos/Shittu24/triptime-ml-engineering/actions/runs/50220882326/logs",
+  "workflow_id": 458772217,
+  "head_sha": "30e41972e0c188c9f7a3a1b0a4f2646b8edf85f2",
+  "html_url": "https://github.com/Shittu24/triptime-ml-engineering/actions/runs/50220882326",
+  "jobs": [
+    {
+      "id": 154887858197,
+      "name": "test-and-container",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50220882326,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Set up Python for container smoke driver",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Build isolated lint and test image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Lint and run tests without taxi data or secrets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify gate rejects a deliberately failing test in an isolated copy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Build runtime image",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Verify non-root runtime, predictions, health, and failure behavior",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Upload verification evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Set up Python for container smoke driver",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Check out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17192989938,
+      "name": "triptime-ci-evidence",
+      "size_in_bytes": 2550,
+      "url": "https://api.github.com/repos/Shittu24/triptime-ml-engineering/actions/artifacts/17192989938",
+      "archive_download_url": "https://api.github.com/repos/Shittu24/triptime-ml-engineering/actions/artifacts/17192989938/zip",
+      "expired": false,
+      "created_at": "2026-12-18T03:58:07Z",
+      "expires_at": "2027-01-01T03:58:07Z",
+      "updated_at": "2026-12-18T03:58:07Z",
+      "digest": "sha256:146c3d559d4d63bc35420392340f2f0ac68b14b37efb9885ddaf0ca90e2c7f49",
+      "workflow_run": {
+        "id": 50220882326,
+        "repository_id": 1501149863,
+        "head_repository_id": 1501149863,
+        "head_branch": "main",
+        "head_sha": "30e41972e0c188c9f7a3a1b0a4f2646b8edf85f2"
+      }
+    }
+  ]
+}

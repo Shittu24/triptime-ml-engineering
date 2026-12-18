@@ -26,6 +26,8 @@ Done when integration tests exercise successful predictions, bad requests, and u
 
 ## 4. Container and continuous integration
 
+**Completed December 17, 2026.** Added Docker and Compose with a non-root, read-only runtime and external model mount. All 52 tests pass on Windows, Linux, and a fresh GitHub-hosted checkout. CI rejects an injected failing assertion; synthetic and real-model container checks pass. The frozen model predictions match saved Windows examples. See [container guide](container-ci.md), [evidence](../reports/milestone-4/report.md), and [passing CI run](https://github.com/Shittu24/triptime-ml-engineering/actions/runs/50220882326). Cloud deployment remains milestone 5.
+
 Package the service with Docker. Use GitHub Actions for linting and unit/integration checks on changes. Keep automated tests small and independent of full external downloads. Record dependency versions and verify a clean setup.
 
 Done when a fresh checkout can build and run the container using documented commands and CI rejects a deliberately broken change.

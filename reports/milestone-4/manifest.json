@@ -1,0 +1,18 @@
+{
+  "milestone": 4,
+  "completed": "2026-12-17",
+  "verified_source_commit": "30e41972e0c188c9f7a3a1b0a4f2646b8edf85f2",
+  "outputs": {
+    "ci-run.json": "6ff660abf429fcacc7bb05f95af71dea65296ebc19fc598bfbc0eeddd150872e",
+    "hosted-container-smoke.json": "b73caf6d97921c1c1626554c4cb646d29656c59d9ed756d7d5accb3ecf8e21c5",
+    "hosted-rejection-proof.json": "66fcef76495050cade21e470afba5a71e8778bd04f8162846690228a8ff44f9c",
+    "hosted-tests.xml": "20e3f32e372fcac92ae7e2b1410ea54e7e9b06515db2f076f7da90d5e1573533",
+    "linux-rejection-proof.json": "981086eb0b427b989c8745397188985ea047d7a1b9c552074338db5227f80c32",
+    "linux-tests.xml": "cf37d33f4be887eeeba83ba0eb357f57e123cb85593ca77749f75667dd2b24bc",
+    "real-model-container.json": "96f5cd7350b1585ecf8d881d12034c1b174650dfac1a214c7c4fd35f22bcc848",
+    "report.md": "8646dc1bcaf5c584ca73d72a73bfb58a00faf98f9716fd0d2caa35809dadfa97",
+    "synthetic-container.json": "c71089fd058a2ba4886c4b3a9f5605793a431414b70afb0afab06dad14b267cb",
+    "windows-rejection-proof.json": "6490c2aa1d31b5e9010d5eb17c73c3ac9c8acd5d7707c008fcf76412ba52e3f2",
+    "windows-tests.xml": "5d702c36daf833a4a9f640d5dd0d9d381d7f98ee81d805844478ea425b661900"
+  }
+}

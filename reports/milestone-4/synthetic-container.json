@@ -1,0 +1,35 @@
+{
+  "verified_at_utc": "2026-12-18T03:57:16.717656+00:00",
+  "image_id": "sha256:daf11f0cb1495bf1ed154e2f5af0a4e92454bbf368ec30ca98ab23e07042128a",
+  "image_size_bytes": 328479933,
+  "python": "Python 3.13.7",
+  "fixture": "synthetic CI packaging model",
+  "valid_artifact": {
+    "health": 200,
+    "readiness": 200,
+    "single_prediction": 15.0,
+    "batch_predictions": [
+      15.0,
+      15.0
+    ],
+    "model_version": "0e1f076173b9773b15a0201913305d3d6dc2dccf2ce61c117b6e38d48ecadcc8",
+    "non_root_uid": "10001",
+    "read_only_rootfs": true,
+    "read_only_model_mount": true,
+    "invalid_input_status": 422,
+    "docker_health": "healthy"
+  },
+  "missing_artifact": {
+    "health": 200,
+    "readiness": 503,
+    "prediction": 503
+  },
+  "corrupt_artifact": {
+    "health": 200,
+    "readiness": 503,
+    "prediction": 503
+  },
+  "script_sha256": "691d83b022e0e848f5723f491c7f111eb6d46232973bf75ed84f401a2bae6c37",
+  "owned_containers_removed": true,
+  "parity_checked": true
+}

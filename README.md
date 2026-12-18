@@ -1,5 +1,7 @@
 # TripTime
 
+[![TripTime CI](https://github.com/Shittu24/triptime-ml-engineering/actions/workflows/ci.yml/badge.svg)](https://github.com/Shittu24/triptime-ml-engineering/actions/workflows/ci.yml)
+
 A trip-duration prediction service built to demonstrate entry-level machine learning engineering skills.
 
 ## Product
@@ -10,13 +12,24 @@ The project will demonstrate reproducible data processing, honest model evaluati
 
 ## Current status
 
-**Milestones 1-3 complete:** a reproducible data pipeline, tracked model comparisons, a frozen model, final March evaluation, and a local FastAPI prediction service. All 52 tests pass. The service supports single/batch requests, readiness/liveness, model metadata, bounded inference, and OpenAPI docs. Cloud deployment and containers are still upcoming.
+**Milestones 1-4 complete:** reproducible data processing, tracked models, final March evaluation, a FastAPI service, and Docker packaging. All 52 tests pass on Windows and Linux. The frozen model's container predictions match the saved examples. [GitHub Actions passed](https://github.com/Shittu24/triptime-ml-engineering/actions/runs/50220882326): lint, tests, failure detection, and synthetic container checks. Cloud deployment remains upcoming.
 
 See the [API guide](docs/api.md), [service benchmark and tests](reports/milestone-3/report.md), [model comparison](reports/milestone-2/report.md), [model card](docs/model-card.md), and [implementation milestones](docs/milestones.md).
 
+## Start with Docker
+
+From the parent `Projects` directory, with Docker Desktop running and the local frozen model present:
+
+```powershell
+docker compose -f .\triptime\compose.yaml up --build -d
+docker compose -f .\triptime\compose.yaml ps
+```
+
+Open http://127.0.0.1:8000/docs. Stop with `docker compose -f .\triptime\compose.yaml down`. If port 8000 is occupied, set `$env:TRIPTIME_PORT = '8001'` first. A fresh clone does not contain the trained artifact: see the [container and CI guide](docs/container-ci.md) for synthetic checks that need no taxi downloads, and the [model workflow](docs/model-workflow.md) to reproduce training.
+
 ## Start the prediction service
 
-From the project root in PowerShell, with the local frozen model present:
+From inside the `triptime` directory in PowerShell, with the local frozen model present (run `cd .\triptime` first when starting in `Projects`):
 
 ```powershell
 $env:TRIPTIME_EXPERIMENT_DIR = (Resolve-Path artifacts/experiments/213cefaae46efd68).Path

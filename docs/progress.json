@@ -2,7 +2,7 @@
   "updated": "2026-12-17",
   "audience": "Entry-level / new-grad ML engineering portfolio",
   "summary": "TripTime estimates taxi trip duration from pickup zone, intended destination zone, and departure time. The project is designed to demonstrate software engineering, reproducible ML evaluation, and eventual model deployment and operations.",
-  "current_scope": "Milestones 1-3 are complete: reproducible data preparation, tracked models, final March evaluation, and a tested local FastAPI service. Single/batch inference, readiness/liveness, validation, metadata, and local HTTP benchmarks are available. Containers, CI, and cloud deployment are upcoming. March remains an observed holdout.",
+  "current_scope": "Milestones 1-4 are complete: reproducible data preparation, tracked models, final March evaluation, a tested FastAPI service, Docker packaging, and passing GitHub Actions. Windows/Linux tests and frozen-model container parity are verified. Cloud deployment and operations are next. March remains an observed holdout.",
   "milestones": [
     {
       "number": 1,
@@ -57,8 +57,17 @@
     {
       "number": 4,
       "title": "Container and continuous integration",
-      "status": "Planned",
-      "next": "Package with Docker and automate checks through GitHub Actions."
+      "status": "Complete",
+      "work": [
+        "Packaged the API in a digest-pinned Python 3.13.7 Linux image with compatible pinned dependencies, a non-root runtime, and an external read-only model mount. Kept taxi data, credentials, and trained artifacts outside the image and repository.",
+        "Added Docker Compose with loopback networking, a read-only filesystem, dropped capabilities, bounded CPU/memory, and readiness health checks. Documented startup from both the project and parent Projects directories.",
+        "Added a shared Ruff/pytest gate and GitHub Actions workflow using pinned actions. CI builds from a fresh checkout, runs synthetic fixtures, checks container behavior, and uploads verification evidence.",
+        "Verified the unchanged frozen model in Linux against its saved Windows predictions. Tested missing/corrupt artifacts and proved the shared gate rejects a deliberately failing test in an isolated copy."
+      ],
+      "validation": "All 52 tests pass on Windows and Linux. Synthetic and real-model container checks passed: single/batch predictions, invalid input, readiness, non-root UID, and read-only mounts. An injected failure caused the gate to return exit code 1. A fresh GitHub-hosted checkout passed all 52 tests, the deliberate failure check, both image builds, and synthetic container checks including cleanup. Run 50220882326 is preserved with its exact source revision and downloaded evidence.",
+      "limitations": "CI uses a synthetic model to verify packaging, not predictive accuracy. The real frozen model remains local. No registry publication, public hosting, authentication, cloud monitoring, or rollback is claimed. Base and dependency versions are pinned, but builds are not byte-for-byte reproducible; the full MLflow stack remains in the runtime. One upstream test-client deprecation warning remains.",
+      "manifest": "reports/milestone-4/manifest.json",
+      "completed": "2026-12-17"
     },
     {
       "number": 5,

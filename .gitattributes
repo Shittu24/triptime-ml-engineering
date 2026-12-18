@@ -1,3 +1,5 @@
 * text=auto eol=lf
+# Evidence manifests hash exact bytes, including original Windows newlines.
+reports/** -text whitespace=cr-at-eol
 *.pdf binary
 *.png binary
