@@ -1,0 +1,60 @@
+{
+  "outputs": {
+    "data-manifest.json": "506b881d054d9de06a767ca638e683bb655975bc8788fc0e5d4c809f135f685c",
+    "global_median/metadata.json": "4592c2201926ccb6a7699db9e9c2616ca47d0ff2b522473d792fbb2166b70306",
+    "global_median/model.joblib": "fb8791fa71b9291ffc8600117a184a373bc499ebd2e88edbbb32d1e604f12e26",
+    "global_median/validation.json": "89f977e34158bb9ceea4e26a17b48a7d2e33d76b9820c967cb7a1d38b8f53c7d",
+    "hist_gradient_boosting_15/metadata.json": "5fb4e4bade6a8e887025278f0414f11ee86077cc2ebe972eeda210edebf171fb",
+    "hist_gradient_boosting_15/model.joblib": "faf9649a76179974dd1a150b1f5627d99acbd188bc71d333577616503e467c45",
+    "hist_gradient_boosting_15/validation.json": "c27f81bc3e514ad1cc6ca061c8fc4fa1982a85e0b0afc9d489de20d72ae7cce9",
+    "hist_gradient_boosting_31/metadata.json": "b4853bc18d454f3d6bc5d9380844a3275d11163b64e479fbee16efbeaf4e6097",
+    "hist_gradient_boosting_31/model.joblib": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24",
+    "hist_gradient_boosting_31/validation.json": "957c5a11c232442b54354ce71bae127f6f43e5c7426bb6426104063f4cd85d2f",
+    "model-plan.md": "a9695393afeade505ffb789f1c594f2bda6bd0942aa2312a2277fa5d075143de",
+    "pyproject.toml": "e2b57da3901b4e2f57f64d82348bc1f49905eb2087695dea5ee429085c7491d5",
+    "report.md": "054ac528c5612c00316a207aecacebb5ad76a0bea64b5b14e3b88af630b1177e",
+    "requirements-ml.lock": "ad1dd8b3ab442053a4d8dc971226756840eeacf069bd87d3407c0674676c69e0",
+    "route_time_median/metadata.json": "949c99998fb7946e08cd07c99fc3abc378ff3b95d95b686d33d08c9494d45f95",
+    "route_time_median/model.joblib": "0b6e46049980abaa5924a8737141bfcbbc52a579e956c49fa578113704519156",
+    "route_time_median/validation.json": "40867deae80f1bb957c81a4d2badcb4c61d48f431a5ec043ffc97e913859127e",
+    "selection.json": "4842c44e9b1551d281ea38c6e6d8e485440bbe45a586a6ca4c96bb9a33bd70f3",
+    "source/triptime/__init__.py": "684ce5336f537c5040b078d9c7f0222e229f24de0801006250229e5154425c50",
+    "source/triptime/__main__.py": "a42475bd8e2e9c446ecedd316cb62da6100976afade836f6971df9558b8b9b5f",
+    "source/triptime/baseline.py": "c46f0e3c423c74ba26906a09ad969347a491ffe631ef0d78b416a19e2baf1ad9",
+    "source/triptime/data.py": "040b60486b88b07236521bfd5dcda9e85294c9d082dc8c29faf639dde090c21b",
+    "source/triptime/download.py": "93425b11e52ce59bebb9cb499b6e8bbec111439ff63c15d606630d1d2b3a1b10",
+    "source/triptime/evaluation.py": "9d0a035f5ff627b2f574bc93b76e705a7c99eca751caacc873c40499690116ca",
+    "source/triptime/features.py": "0698ba6894d1a0874a3874c72a4cdca698f598858de0d0e8c789b8a84e74ec3b",
+    "source/triptime/models.py": "904661a21b98f85a3a9588b81aa6cf2d9437a4f9ba1c11038c318e6316776b44",
+    "source/triptime/pipeline.py": "47fcdd9a5ef5ce4a57c5414ab053bf633479b4e3884614d5d3fc4c08458641bc",
+    "source/triptime/training.py": "c5913112f4a1987fdca59dd5857a475ae8e0bbf8bcef08386ddd9841f4f926da",
+    "validation.json": "693f0294bad837e1a21843129b57b5913cf8c9922e0ff9ca3972758e6b5ea576"
+  },
+  "provenance": {
+    "candidate_names": [
+      "global_median",
+      "route_time_median",
+      "hist_gradient_boosting_15",
+      "hist_gradient_boosting_31"
+    ],
+    "code_sha256": "1a38a9a6792f4117a8e67263d6bb860e65f5e5e309b668781f5e226ae6643858",
+    "data_manifest_sha256": "506b881d054d9de06a767ca638e683bb655975bc8788fc0e5d4c809f135f685c",
+    "data_run_id": "3880b0ad3a3891cc",
+    "git_revision": "uncommitted-local-workspace",
+    "plan_sha256": "a9695393afeade505ffb789f1c594f2bda6bd0942aa2312a2277fa5d075143de",
+    "prediction_code_sha256": "f06e2d631d849c9e981b6701a4e132028c530b9089aec0388461fd6d2ceb032f",
+    "seed": 42,
+    "selection_rule": "minimum February MAE, then lexicographic candidate name",
+    "training_policy": "January only; no refit after selection",
+    "versions": {
+      "duckdb": "2.0.1",
+      "joblib": "1.6.0",
+      "mlflow": "3.18.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "python": "3.13.7",
+      "scikit-learn": "1.10.0",
+      "threadpoolctl": "3.8.0"
+    }
+  }
+}

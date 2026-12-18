@@ -1,0 +1,10 @@
+{
+  "count": 2,
+  "duration_minutes": [
+    13.079699433885159,
+    47.75518994054594
+  ],
+  "model_name": "hist_gradient_boosting_31",
+  "model_version": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24",
+  "request_id": "cef9f64d751f4e48b18dadae1f55fda2"
+}

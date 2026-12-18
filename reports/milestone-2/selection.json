@@ -1,0 +1,42 @@
+{
+  "baseline_model_sha256": "fb8791fa71b9291ffc8600117a184a373bc499ebd2e88edbbb32d1e604f12e26",
+  "frozen_at_utc": "2026-12-17T13:34:57.485214+00:00",
+  "mlflow_runs": {
+    "global_median": "17bcb69ca4ef4f66b6045c3f8d8ff7a5",
+    "hist_gradient_boosting_15": "63a81a72c8564fc7bada2aab0c3a781a",
+    "hist_gradient_boosting_31": "a9f349a3213f454a8a452794d693c2b8",
+    "route_time_median": "2e990a3898154d63977743786220b4ce"
+  },
+  "provenance": {
+    "candidate_names": [
+      "global_median",
+      "route_time_median",
+      "hist_gradient_boosting_15",
+      "hist_gradient_boosting_31"
+    ],
+    "code_sha256": "1a38a9a6792f4117a8e67263d6bb860e65f5e5e309b668781f5e226ae6643858",
+    "data_manifest_sha256": "506b881d054d9de06a767ca638e683bb655975bc8788fc0e5d4c809f135f685c",
+    "data_run_id": "3880b0ad3a3891cc",
+    "git_revision": "uncommitted-local-workspace",
+    "plan_sha256": "a9695393afeade505ffb789f1c594f2bda6bd0942aa2312a2277fa5d075143de",
+    "prediction_code_sha256": "f06e2d631d849c9e981b6701a4e132028c530b9089aec0388461fd6d2ceb032f",
+    "seed": 42,
+    "selection_rule": "minimum February MAE, then lexicographic candidate name",
+    "training_policy": "January only; no refit after selection",
+    "versions": {
+      "duckdb": "2.0.1",
+      "joblib": "1.6.0",
+      "mlflow": "3.18.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "python": "3.13.7",
+      "scikit-learn": "1.10.0",
+      "threadpoolctl": "3.8.0"
+    }
+  },
+  "sample_size": 100000,
+  "seed": 42,
+  "selected_model": "hist_gradient_boosting_31",
+  "selected_model_sha256": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24",
+  "test_month": "2024-03"
+}

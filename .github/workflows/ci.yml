@@ -1,0 +1,47 @@
+name: TripTime CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: triptime-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Python for container smoke driver
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13.7'
+      - name: Build isolated lint and test image
+        run: docker build --target checks --tag triptime:checks .
+      - name: Lint and run tests without taxi data or secrets
+        run: |
+          mkdir -p reports/ci
+          docker run --rm --mount "type=bind,source=$PWD/reports/ci,target=/reports" triptime:checks python scripts/ci_check.py --junit /reports/tests.xml
+      - name: Verify gate rejects a deliberately failing test in an isolated copy
+        run: docker run --rm --mount "type=bind,source=$PWD/reports/ci,target=/reports" triptime:checks python scripts/prove_ci_failure.py --output /reports/rejection-proof.json
+      - name: Build runtime image
+        run: docker build --target runtime --tag triptime:local .
+      - name: Verify non-root runtime, predictions, health, and failure behavior
+        run: python scripts/container_smoke.py --output reports/ci/container-smoke.json
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: triptime-ci-evidence
+          path: reports/ci/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!pyproject.toml
+!README.md
+!requirements-*.lock
+!src/
+!src/triptime/
+!src/triptime/*.py
+!tests/
+!tests/*.py
+!scripts/
+!scripts/*.py
+!docs/
+!docs/model-plan.md

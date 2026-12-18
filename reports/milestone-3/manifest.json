@@ -1,0 +1,9 @@
+{
+  "outputs": {
+    "benchmark.json": "d1ed1ae7e619b6601ecd8546ec0906418247eb62d89e06bad736a7f26fbfd07b",
+    "example-response.json": "d6baebf0f4fec86f84586f35dc466ab1b4b1b1c8497ea1783cc6735002081503",
+    "openapi.json": "719f06107ddc734fdc2f923bd0af9d382642c125d72973c933a69f95e00bbbdd",
+    "report.md": "ca63f60585833cc5fdf24594ed80ca2be82bf6fd0d6a8478029dee792d232b2b",
+    "tests.xml": "31fca444fbdf89b45f4d2d8db9ec91cddebc7d1c3e393095cea0bf853dd0bbc5"
+  }
+}

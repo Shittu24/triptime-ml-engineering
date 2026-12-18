@@ -1,0 +1,27 @@
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    image: triptime:local
+    init: true
+    ports:
+      - "127.0.0.1:${TRIPTIME_PORT:-8000}:8000"
+    environment:
+      TRIPTIME_EXPERIMENT_DIR: /models/experiment
+    volumes:
+      - type: bind
+        source: ${TRIPTIME_MODEL_DIR:-./artifacts/experiments/213cefaae46efd68}
+        target: /models/experiment
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 2
+    mem_limit: 2g

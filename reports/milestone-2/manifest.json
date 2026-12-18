@@ -1,0 +1,11 @@
+{
+  "outputs": {
+    "data-manifest.json": "506b881d054d9de06a767ca638e683bb655975bc8788fc0e5d4c809f135f685c",
+    "holdout-manifest.json": "478fd15e94aa29f01fba1a3a82671e309dd836f8403df54f91af404e61e4c127",
+    "report.md": "06f3368085ee79c3d34c454defa26801ce26a1e72a325246ac252ddae8586c77",
+    "selection.json": "4842c44e9b1551d281ea38c6e6d8e485440bbe45a586a6ca4c96bb9a33bd70f3",
+    "test.json": "e8fb5540b1cebe8a9d305cae66bcade2a50f9690e354358b019c42876caf2c58",
+    "training-manifest.json": "844d54b0fc44f55948ea3e91ae9d242599abf2db65559dd683620467e7647e1f",
+    "validation.json": "693f0294bad837e1a21843129b57b5913cf8c9922e0ff9ca3972758e6b5ea576"
+  }
+}

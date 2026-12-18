@@ -1,0 +1,76 @@
+{
+  "updated": "2026-12-17",
+  "audience": "Entry-level / new-grad ML engineering portfolio",
+  "summary": "TripTime estimates taxi trip duration from pickup zone, intended destination zone, and departure time. The project is designed to demonstrate software engineering, reproducible ML evaluation, and eventual model deployment and operations.",
+  "current_scope": "Milestones 1-3 are complete: reproducible data preparation, tracked models, final March evaluation, and a tested local FastAPI service. Single/batch inference, readiness/liveness, validation, metadata, and local HTTP benchmarks are available. Containers, CI, and cloud deployment are upcoming. March remains an observed holdout.",
+  "milestones": [
+    {
+      "number": 1,
+      "title": "Reproducible data and baseline",
+      "status": "Complete",
+      "completed": "2026-12-17",
+      "work": [
+        "Created an installable Python package and command-line pipeline, using DuckDB SQL for data processing.",
+        "Downloaded January and February 2024 NYC TLC yellow taxi records with streaming downloads, retries, source receipts, and SHA-256 verification.",
+        "Validated required schemas and applied explicit quality rules before deterministic sampling. Recorded schemas, row counts, split boundaries, seeds, runtime versions, and source/output hashes.",
+        "Fit a global-median baseline on January only; evaluated February overall and by departure hour and training-route frequency.",
+        "Implemented staged output publication, workspace locking, verified cache reuse, and failure on corrupted sources or outputs. Documented the data contract and limitations."
+      ],
+      "validation": "14 automated tests passed. Coverage includes timestamp calculations, filtering, temporal boundaries, DST exclusions, deterministic sampling, training-only fitting, download retries, integrity checks, and pipeline reuse. A real-data rerun reused the verified completed run.",
+      "limitations": "Metrics are conditional on accepted trips lasting 1-120 minutes and zone IDs 1-263. Historical drop-off zone is a proxy for intended destination. Results cover one winter validation month, not year-round or live performance. Route counts are computed from the training sample.",
+      "metrics": "reports/milestone-1/metrics.json",
+      "manifest": "reports/milestone-1/manifest.json"
+    },
+    {
+      "number": 2,
+      "title": "Trained model and experiment tracking",
+      "status": "Complete",
+      "completed": "2026-12-17",
+      "work": [
+        "Fixed the experiment plan before comparison: global median, hierarchical route/time medians, and two categorical histogram gradient-boosted models. Selected the smallest February MAE.",
+        "Implemented one request-to-feature transformer shared by training and inference. Saved the transformer, encoder, and estimator together; validated unknown categories and route fallback behavior.",
+        "Tracked four validation runs and one final-test run in local MLflow, including parameters, metrics, model artifacts, data manifests, dependency locks, and source snapshots.",
+        "Froze the January-fitted 31-leaf model before downloading March; evaluated the exact artifact without refitting on February. Added a prediction CLI, artifact integrity checks, and documented model limitations."
+      ],
+      "validation": "29 automated tests passed. The real experiment rerun reused verified artifacts, CLI prediction succeeded, saved/reloaded predictions matched, and all five MLflow runs finished successfully. The selected artifact downloaded from MLflow matched its frozen checksum.",
+      "limitations": "March MAE is 4.118 minutes, but routes unseen in the training sample have 13.021-minute MAE. Metrics cover filtered 1-120 minute trips and exclude DST transition dates. Results do not establish year-round accuracy or the cause of temporal changes. March is now observed; further tuning needs a new untouched holdout.",
+      "metrics": "reports/milestone-2/validation.json",
+      "test_metrics": "reports/milestone-2/test.json",
+      "manifest": "reports/milestone-2/manifest.json"
+    },
+    {
+      "number": 3,
+      "title": "Prediction service",
+      "status": "Complete",
+      "completed": "2026-12-17",
+      "work": [
+        "Built FastAPI endpoints for liveness, readiness, model metadata, single predictions, and ordered batches of 1-100 trips. Generated OpenAPI documentation and a local startup guide.",
+        "Loaded the unchanged frozen artifact once at startup, verified compatibility/checksums, and ran a smoke prediction before reporting readiness. The serialized feature pipeline still performs model preprocessing.",
+        "Added strict input validation, body-size limits, request IDs, and structured request logs. Bounded outstanding inference work to four requests, with one executor worker and two native computation threads.",
+        "Added failure and overload behavior, HTTP integration tests, and a repeatable loopback benchmark that owns and stops its temporary server. Preserved API schema, example response, test results, and benchmark provenance."
+      ],
+      "validation": "52 automated tests passed, including 23 API cases. Real single/batch HTTP predictions matched the frozen model. All 1,050 measured requests succeeded across nine benchmark repetitions. Single-request p95 latency ranged from 39.7 to 45.7 ms. One upstream test-client deprecation warning remains; it does not affect passing tests.",
+      "limitations": "Latency is measured with repeated synthetic examples on a shared Windows workstation, not production traffic. Four-client p95 latency ranged from 133.4 to 195.0 ms as work queued. The API has no authentication, TLS, public deployment, or sustained-load guarantee. The existing model accuracy and scope limitations still apply.",
+      "metrics": "reports/milestone-3/benchmark.json",
+      "manifest": "reports/milestone-3/manifest.json"
+    },
+    {
+      "number": 4,
+      "title": "Container and continuous integration",
+      "status": "Planned",
+      "next": "Package with Docker and automate checks through GitHub Actions."
+    },
+    {
+      "number": 5,
+      "title": "Cloud deployment and operations",
+      "status": "Planned",
+      "next": "Deploy to AWS with an explicit budget; demonstrate monitoring, release gates, historical replay, and rollback."
+    },
+    {
+      "number": 6,
+      "title": "Portfolio delivery",
+      "status": "Planned",
+      "next": "Prepare an architecture diagram, demo video, benchmark report, runbook, and interview-ready explanations."
+    }
+  ]
+}

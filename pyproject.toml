@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triptime"
+version = "0.1.0"
+description = "A transportation ML engineering capstone"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb==2.0.1", "numpy==2.5.5", "pandas==3.1.2",
+    "scikit-learn==1.10.0", "mlflow==3.18.2", "joblib==1.6.0", "threadpoolctl==3.8.0",
+    "fastapi==0.168.1", "uvicorn==0.58.0", "pydantic==2.14.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "httpx==0.29.0", "ruff==0.17.8"]
+
+[project.scripts]
+triptime = "triptime.__main__:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82", "F401"]
+
+[tool.ruff.lint.per-file-ignores]
+# Preserve byte-identical prediction source required by the frozen model hash.
+# Its existing unused pandas import is harmless; new files still enforce F401.
+"src/triptime/models.py" = ["F401"]

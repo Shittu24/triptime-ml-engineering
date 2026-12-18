@@ -1,0 +1,7 @@
+{
+  "outputs": {
+    "test.json": "e8fb5540b1cebe8a9d305cae66bcade2a50f9690e354358b019c42876caf2c58",
+    "test.parquet": "1b0d2c88dfb75052811d240bbccd19ad65b4e674164c0d2e9d6146a16385b822"
+  },
+  "selection_sha256": "4842c44e9b1551d281ea38c6e6d8e485440bbe45a586a6ca4c96bb9a33bd70f3"
+}

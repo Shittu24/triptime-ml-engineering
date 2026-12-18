@@ -1,0 +1,113 @@
+{
+  "outputs": {
+    "metrics.json": "b2b1cf02329196713c95bafa73ab63d8386c8a5805e0ca5d8c7b991b760760f9",
+    "report.md": "4e2a27bdef2c86e236440f3d637042cdd4b75c4286ab9ed87a165d7ad466b0bf",
+    "train.parquet": "d710b131c8d7eb8082bcf33b037d8515cef3cf280d7f70301dc837be38aec5b7",
+    "validation.parquet": "4aa47058633556688bb3dffd3c4290b6311b11be1ae07e035f6200ec28b56597"
+  },
+  "provenance": {
+    "code_sha256": "fb1eac6a90f2cc4d3b6a7968cb2c41289707a055e99cb7daa23d54076885f39f",
+    "config": {
+      "sample_size": 100000,
+      "seed": 42,
+      "train_month": "2024-01",
+      "validation_month": "2024-02"
+    },
+    "filter_policy": "exclusive ordered reasons; known zones 1..263; 1..120 minute duration",
+    "runtime": {
+      "duckdb": "2.0.1",
+      "python": "3.13.7"
+    },
+    "sampling": "lowest MD5(seed:physical_source_row), source row tie-break; after filtering",
+    "sources": {
+      "train": {
+        "bytes": 49961641,
+        "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet"
+      },
+      "validation": {
+        "bytes": 50349284,
+        "sha256": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-02.parquet"
+      }
+    },
+    "timezone_policy": "naive NYC local time; exclude either endpoint on DST transition dates"
+  },
+  "run_id": "3880b0ad3a3891cc",
+  "splits": {
+    "train": {
+      "accepted_fraction": 0.9774949538288835,
+      "label_available_before": "2024-02-01",
+      "month": "2024-01",
+      "pickup_end_exclusive": "2024-02-01",
+      "pickup_start_inclusive": "2024-01-01",
+      "quality_counts": {
+        "accepted": 2897905,
+        "duration_out_of_scope": 34591,
+        "invalid_zone": 31510,
+        "label_after_split_boundary": 600,
+        "outside_pickup_month": 18
+      },
+      "raw_rows": 2964624,
+      "sample_rows": 100000,
+      "schema": {
+        "Airport_fee": "DOUBLE",
+        "DOLocationID": "INTEGER",
+        "PULocationID": "INTEGER",
+        "RatecodeID": "BIGINT",
+        "VendorID": "INTEGER",
+        "congestion_surcharge": "DOUBLE",
+        "extra": "DOUBLE",
+        "fare_amount": "DOUBLE",
+        "improvement_surcharge": "DOUBLE",
+        "mta_tax": "DOUBLE",
+        "passenger_count": "BIGINT",
+        "payment_type": "BIGINT",
+        "store_and_fwd_flag": "VARCHAR",
+        "tip_amount": "DOUBLE",
+        "tolls_amount": "DOUBLE",
+        "total_amount": "DOUBLE",
+        "tpep_dropoff_datetime": "TIMESTAMP",
+        "tpep_pickup_datetime": "TIMESTAMP",
+        "trip_distance": "DOUBLE"
+      }
+    },
+    "validation": {
+      "accepted_fraction": 0.9787669333531946,
+      "label_available_before": "2024-03-01",
+      "month": "2024-02",
+      "pickup_end_exclusive": "2024-03-01",
+      "pickup_start_inclusive": "2024-02-01",
+      "quality_counts": {
+        "accepted": 2943667,
+        "duration_out_of_scope": 33632,
+        "invalid_zone": 28954,
+        "label_after_split_boundary": 1258,
+        "outside_pickup_month": 15
+      },
+      "raw_rows": 3007526,
+      "sample_rows": 100000,
+      "schema": {
+        "Airport_fee": "DOUBLE",
+        "DOLocationID": "INTEGER",
+        "PULocationID": "INTEGER",
+        "RatecodeID": "BIGINT",
+        "VendorID": "INTEGER",
+        "congestion_surcharge": "DOUBLE",
+        "extra": "DOUBLE",
+        "fare_amount": "DOUBLE",
+        "improvement_surcharge": "DOUBLE",
+        "mta_tax": "DOUBLE",
+        "passenger_count": "BIGINT",
+        "payment_type": "BIGINT",
+        "store_and_fwd_flag": "VARCHAR",
+        "tip_amount": "DOUBLE",
+        "tolls_amount": "DOUBLE",
+        "total_amount": "DOUBLE",
+        "tpep_dropoff_datetime": "TIMESTAMP",
+        "tpep_pickup_datetime": "TIMESTAMP",
+        "trip_distance": "DOUBLE"
+      }
+    }
+  }
+}

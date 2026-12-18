@@ -1,0 +1,3 @@
+# Optional documentation tooling; not required by the ML pipeline.
+reportlab==5.1.3
+PyMuPDF==2.2

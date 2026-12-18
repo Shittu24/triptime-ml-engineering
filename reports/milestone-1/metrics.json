@@ -1,0 +1,204 @@
+{
+  "by_departure_hour": [
+    {
+      "departure_hour": 0,
+      "mae_minutes": 6.271374695863734,
+      "median_absolute_error_minutes": 4.783333333333331,
+      "p90_absolute_error_minutes": 12.618333333333332,
+      "rows": 2740
+    },
+    {
+      "departure_hour": 1,
+      "mae_minutes": 5.606475075394712,
+      "median_absolute_error_minutes": 4.533333333333333,
+      "p90_absolute_error_minutes": 10.42666666666667,
+      "rows": 1879
+    },
+    {
+      "departure_hour": 2,
+      "mae_minutes": 5.3442262372348805,
+      "median_absolute_error_minutes": 4.533333333333331,
+      "p90_absolute_error_minutes": 9.68,
+      "rows": 1273
+    },
+    {
+      "departure_hour": 3,
+      "mae_minutes": 5.5382598331346875,
+      "median_absolute_error_minutes": 4.850000000000001,
+      "p90_absolute_error_minutes": 9.82,
+      "rows": 839
+    },
+    {
+      "departure_hour": 4,
+      "mae_minutes": 8.024403669724776,
+      "median_absolute_error_minutes": 5.75,
+      "p90_absolute_error_minutes": 17.82,
+      "rows": 545
+    },
+    {
+      "departure_hour": 5,
+      "mae_minutes": 9.525280000000011,
+      "median_absolute_error_minutes": 6.616666666666667,
+      "p90_absolute_error_minutes": 22.979999999999997,
+      "rows": 625
+    },
+    {
+      "departure_hour": 6,
+      "mae_minutes": 9.361554118773956,
+      "median_absolute_error_minutes": 5.774999999999999,
+      "p90_absolute_error_minutes": 23.463333333333335,
+      "rows": 1392
+    },
+    {
+      "departure_hour": 7,
+      "mae_minutes": 7.922736588306216,
+      "median_absolute_error_minutes": 5.15,
+      "p90_absolute_error_minutes": 15.819999999999997,
+      "rows": 2765
+    },
+    {
+      "departure_hour": 8,
+      "mae_minutes": 7.727183361767821,
+      "median_absolute_error_minutes": 5.100000000000001,
+      "p90_absolute_error_minutes": 16.09333333333334,
+      "rows": 4103
+    },
+    {
+      "departure_hour": 9,
+      "mae_minutes": 7.643477395733847,
+      "median_absolute_error_minutes": 5.333333333333334,
+      "p90_absolute_error_minutes": 16.766666666666666,
+      "rows": 4188
+    },
+    {
+      "departure_hour": 10,
+      "mae_minutes": 8.160326206744553,
+      "median_absolute_error_minutes": 5.383333333333334,
+      "p90_absolute_error_minutes": 18.65,
+      "rows": 4537
+    },
+    {
+      "departure_hour": 11,
+      "mae_minutes": 8.116238341968899,
+      "median_absolute_error_minutes": 5.566666666666667,
+      "p90_absolute_error_minutes": 18.660000000000007,
+      "rows": 4825
+    },
+    {
+      "departure_hour": 12,
+      "mae_minutes": 8.031420350344646,
+      "median_absolute_error_minutes": 5.5,
+      "p90_absolute_error_minutes": 18.03333333333333,
+      "rows": 5271
+    },
+    {
+      "departure_hour": 13,
+      "mae_minutes": 8.750749063670437,
+      "median_absolute_error_minutes": 5.6000000000000005,
+      "p90_absolute_error_minutes": 20.933333333333337,
+      "rows": 5340
+    },
+    {
+      "departure_hour": 14,
+      "mae_minutes": 9.271401284945323,
+      "median_absolute_error_minutes": 5.6000000000000005,
+      "p90_absolute_error_minutes": 22.869999999999994,
+      "rows": 5759
+    },
+    {
+      "departure_hour": 15,
+      "mae_minutes": 9.549420684954859,
+      "median_absolute_error_minutes": 5.566666666666667,
+      "p90_absolute_error_minutes": 23.566666666666666,
+      "rows": 5869
+    },
+    {
+      "departure_hour": 16,
+      "mae_minutes": 9.962437287586994,
+      "median_absolute_error_minutes": 5.733333333333333,
+      "p90_absolute_error_minutes": 25.3,
+      "rows": 6179
+    },
+    {
+      "departure_hour": 17,
+      "mae_minutes": 8.660576279292188,
+      "median_absolute_error_minutes": 5.3,
+      "p90_absolute_error_minutes": 20.25,
+      "rows": 6970
+    },
+    {
+      "departure_hour": 18,
+      "mae_minutes": 7.693633762517886,
+      "median_absolute_error_minutes": 5.166666666666668,
+      "p90_absolute_error_minutes": 17.175,
+      "rows": 7456
+    },
+    {
+      "departure_hour": 19,
+      "mae_minutes": 7.321803652968075,
+      "median_absolute_error_minutes": 5.083333333333334,
+      "p90_absolute_error_minutes": 16.601666666666674,
+      "rows": 6570
+    },
+    {
+      "departure_hour": 20,
+      "mae_minutes": 6.726464682258435,
+      "median_absolute_error_minutes": 5.008333333333333,
+      "p90_absolute_error_minutes": 14.789999999999994,
+      "rows": 5644
+    },
+    {
+      "departure_hour": 21,
+      "mae_minutes": 6.363734486206714,
+      "median_absolute_error_minutes": 4.766666666666667,
+      "p90_absolute_error_minutes": 13.399999999999999,
+      "rows": 5667
+    },
+    {
+      "departure_hour": 22,
+      "mae_minutes": 6.702685219089471,
+      "median_absolute_error_minutes": 5.033333333333333,
+      "p90_absolute_error_minutes": 14.796666666666686,
+      "rows": 5462
+    },
+    {
+      "departure_hour": 23,
+      "mae_minutes": 6.861709735088578,
+      "median_absolute_error_minutes": 5.116666666666667,
+      "p90_absolute_error_minutes": 15.065000000000001,
+      "rows": 4102
+    }
+  ],
+  "by_training_route_frequency": [
+    {
+      "mae_minutes": 6.619567676663758,
+      "median_absolute_error_minutes": 4.75,
+      "p90_absolute_error_minutes": 12.25,
+      "route_frequency": "frequent_20_plus",
+      "rows": 77789
+    },
+    {
+      "mae_minutes": 10.964597416447363,
+      "median_absolute_error_minutes": 7.949999999999999,
+      "p90_absolute_error_minutes": 23.55,
+      "route_frequency": "rare_1_to_19",
+      "rows": 19379
+    },
+    {
+      "mae_minutes": 21.74999411487756,
+      "median_absolute_error_minutes": 16.7,
+      "p90_absolute_error_minutes": 48.81666666666666,
+      "route_frequency": "unseen",
+      "rows": 2832
+    }
+  ],
+  "model": "training_global_median",
+  "prediction_minutes": 11.683333333333334,
+  "training_rows": 100000,
+  "validation": {
+    "mae_minutes": 7.890084666666752,
+    "median_absolute_error_minutes": 5.25,
+    "p90_absolute_error_minutes": 17.61833333333343,
+    "rows": 100000
+  }
+}

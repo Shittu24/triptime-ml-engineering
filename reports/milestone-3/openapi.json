@@ -1,0 +1,278 @@
+{
+  "components": {
+    "schemas": {
+      "BatchPrediction": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "duration_minutes": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Duration Minutes",
+            "type": "array"
+          },
+          "model_name": {
+            "title": "Model Name",
+            "type": "string"
+          },
+          "model_version": {
+            "title": "Model Version",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "duration_minutes",
+          "count",
+          "model_name",
+          "model_version",
+          "request_id"
+        ],
+        "title": "BatchPrediction",
+        "type": "object"
+      },
+      "BatchRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "trips": {
+            "items": {
+              "$ref": "#/components/schemas/TripRequest"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Trips",
+            "type": "array"
+          }
+        },
+        "required": [
+          "trips"
+        ],
+        "title": "BatchRequest",
+        "type": "object"
+      },
+      "Prediction": {
+        "properties": {
+          "duration_minutes": {
+            "title": "Duration Minutes",
+            "type": "number"
+          },
+          "model_name": {
+            "title": "Model Name",
+            "type": "string"
+          },
+          "model_version": {
+            "description": "SHA-256 of the frozen model artifact",
+            "title": "Model Version",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "duration_minutes",
+          "model_name",
+          "model_version",
+          "request_id"
+        ],
+        "title": "Prediction",
+        "type": "object"
+      },
+      "TripRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "dropoff_zone": {
+            "description": "Intended destination, supplied by the caller",
+            "maximum": 263.0,
+            "minimum": 1.0,
+            "title": "Dropoff Zone",
+            "type": "integer"
+          },
+          "pickup_at": {
+            "description": "NYC local ISO timestamp without timezone, e.g. 2024-04-15T08:30:00",
+            "format": "date-time",
+            "title": "Pickup At",
+            "type": "string"
+          },
+          "pickup_zone": {
+            "maximum": 263.0,
+            "minimum": 1.0,
+            "title": "Pickup Zone",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pickup_zone",
+          "dropoff_zone",
+          "pickup_at"
+        ],
+        "title": "TripRequest",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Offline-trained taxi duration estimates. NYC local timestamps; 1-120 minute evaluation scope. Not a live traffic service.",
+    "title": "TripTime prediction service",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "operations"
+        ]
+      }
+    },
+    "/model": {
+      "get": {
+        "operationId": "model_metadata_model_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "description": "Model unavailable"
+          }
+        },
+        "summary": "Model Metadata",
+        "tags": [
+          "operations"
+        ]
+      }
+    },
+    "/predict": {
+      "post": {
+        "operationId": "predict_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Prediction"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "413": {
+            "description": "Body exceeds 256 KiB"
+          },
+          "422": {
+            "description": "Invalid request"
+          },
+          "500": {
+            "description": "Inference failure"
+          },
+          "503": {
+            "description": "Model unavailable or capacity busy"
+          }
+        },
+        "summary": "Predict",
+        "tags": [
+          "predictions"
+        ]
+      }
+    },
+    "/predict/batch": {
+      "post": {
+        "operationId": "predict_batch_predict_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchPrediction"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "413": {
+            "description": "Body exceeds 256 KiB"
+          },
+          "422": {
+            "description": "Invalid request"
+          },
+          "500": {
+            "description": "Inference failure"
+          },
+          "503": {
+            "description": "Model unavailable or capacity busy"
+          }
+        },
+        "summary": "Predict Batch",
+        "tags": [
+          "predictions"
+        ]
+      }
+    },
+    "/ready": {
+      "get": {
+        "operationId": "ready_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "description": "Model unavailable"
+          }
+        },
+        "summary": "Ready",
+        "tags": [
+          "operations"
+        ]
+      }
+    }
+  }
+}
