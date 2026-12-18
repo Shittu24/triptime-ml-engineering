@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -105,7 +106,10 @@ def main():
         if artifact is None:
             artifact = temporary / "synthetic"
             artifact.mkdir()
-            docker("run", "--rm", "--mount", f"type=bind,source={artifact.resolve()},target=/output",
+            # Native Linux bind mounts preserve ownership. Match the host user
+            # so TemporaryDirectory can remove the generated fixture afterward.
+            identity = ["--user", f"{os.getuid()}:{os.getgid()}"] if os.name == "posix" else []
+            docker("run", "--rm", *identity, "--mount", f"type=bind,source={artifact.resolve()},target=/output",
                    args.checks_image, "python", "scripts/make_smoke_artifact.py", "--output", "/output")
             expected = [15.0, 15.0]
         elif args.expected:
@@ -124,9 +128,10 @@ def main():
                   "valid_artifact": valid, "missing_artifact": missing, "corrupt_artifact": corrupt,
                   "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                   "owned_containers_removed": True, "parity_checked": expected is not None}
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        print(f"Container smoke checks passed; evidence: {args.output}")
+    # Publish success only after temporary fixture cleanup has also succeeded.
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(f"Container smoke checks passed; evidence: {args.output}")
 
 
 if __name__ == "__main__":
