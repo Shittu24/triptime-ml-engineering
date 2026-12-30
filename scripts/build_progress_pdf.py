@@ -71,7 +71,7 @@ def build():
              p("Reproducible pipelines, versioned model evidence, explicit evaluation rules, a tested prediction API, container packaging, automated checks, a PyTorch comparison, a grounded assistant and a verified local rollback. These provide concrete examples for entry-level ML engineering interviews."),
              PageBreak(), p("PROJECT MAP", "KickerCustom"), p("Milestones and sequence", "TitleCustom"),
              table([["Milestone", "Status"]] + [[f"{m['number']}. {m['title']}", m["status"]] for m in progress["milestones"]], [414, 102]),
-             p("Extension order: " + " -> ".join(map(str, progress["execution_order"])) + ". Historical numbers remain stable. Follow the incomplete milestones in this order. Deployment and final portfolio packaging remain deferred.")]
+             p("Extension order: " + " -> ".join(map(str, progress["execution_order"])) + ". Historical numbers remain stable. Follow the incomplete milestones in this order. The repository audit precedes local Kubernetes and the temporary AWS demonstration.")]
 
     for milestone in [m for m in progress["milestones"] if m.get("work")]:
         milestone_date = milestone.get("completed", milestone.get("implemented", progress["updated"]))
@@ -296,7 +296,7 @@ def build():
         milestone = milestones_by_number[number]
         if milestone["status"] != "Complete":
             if number == 5:
-                story += [PageBreak(), p("DEFERRED DELIVERY", "KickerCustom"), p("Deploy after local evaluation", "TitleCustom")]
+                story += [PageBreak(), p("INFRASTRUCTURE AND DELIVERY", "KickerCustom"), p("Deployment and portfolio", "TitleCustom")]
             story += [p(f"{milestone['number']}. {milestone['title']}", "SectionCustom"), p(milestone.get("next", "See the milestone plan."))]
     story += [p("Reproduce the current baseline", "SectionCustom"),
               p("From the project directory, using the installed virtual environment:", "SmallCustom"),

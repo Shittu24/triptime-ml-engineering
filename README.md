@@ -12,7 +12,9 @@ The project will demonstrate reproducible data processing, honest model evaluati
 
 ## Current status
 
-**Milestones 1-4 and 7-10 complete:** reproducible data processing, tracked models, final March evaluation, a FastAPI service, Docker packaging, and a separate bounded PyTorch experiment. The original 52-test suite passed on Windows and Linux in milestone 4; the current optional PyTorch suite passes all 58 tests locally on Windows. The frozen model's container predictions match the saved examples. [Milestone 4 GitHub Actions passed](https://github.com/Shittu24/triptime-ml-engineering/actions/runs/50220882326): lint, tests, failure detection, and synthetic container checks. The new neural tests have not been verified in hosted CI. Cloud deployment remains deferred.
+**Milestones 1-4 and 7-10 are complete.** The project includes a frozen prediction API, Docker packaging, a PyTorch comparison, a local assistant and a verified rollback exercise.
+
+**5A completed December 30, 2026.** [GitHub Actions passed](https://github.com/Shittu24/triptime-ml-engineering/actions/runs/52755356559) on `701cbfb`. The core suite passed 64 tests on Windows and Linux with five optional modules skipped. CI verified the runtime with a synthetic fixture. Local checks confirmed the real model's saved predictions. [Audit evidence](reports/milestone-5/audit.json).
 
 See the [API guide](docs/api.md), [service benchmark and tests](reports/milestone-3/report.md), [model comparison](reports/milestone-2/report.md), [model card](docs/model-card.md), and [implementation milestones](docs/milestones.md).
 
@@ -30,13 +32,13 @@ Open [TripTime](http://127.0.0.1:8010/) once startup finishes. Stop with Ctrl+C.
 
 Open [TripTime chat](http://127.0.0.1:8010/#assistant) after starting the browser demo. Ask which model TripTime serves, then ask how accurate it is. Select New chat to clear the visible conversation and previous topic. The browser keeps up to 20 messages in memory and passes only the last documentation topic for simple follow-ups. The trip form uses the validated API and never asks the language model to estimate a duration.
 
-The chat pilot uses the existing assistant environment and a locally cached [FLAN-T5 Large](https://huggingface.co/google/flan-t5-large) snapshot at revision `0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a` (Apache 2.0). The model is outside Git. Startup requires the existing MiniLM assets and revised index. If the generator is unavailable, the app can still return cited excerpts. The original CLI remains available.
+The chat pilot uses the existing assistant environment and a locally cached [FLAN-T5 Large](https://huggingface.co/google/flan-t5-large) snapshot at revision `0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a` (Apache 2.0). The model is outside Git. Startup requires the existing MiniLM assets and revised index. If the generator is unavailable, the app can still return source excerpts. The original CLI remains available.
 
 See the [chat pilot evaluation](reports/milestone-10.6/report.md). The original 30-case result covers only the earlier retrieval workflow.
 
 ## Next work
 
-Milestone 5 begins with repository checks, followed by a local Kubernetes exercise and a temporary Terraform-managed AWS deployment. Cloud resources require an agreed budget and runtime. Portfolio delivery and a whole-project study guide follow.
+Next is a local Kubernetes exercise for the prediction API. A temporary Terraform-managed AWS deployment follows. Cloud resources require an agreed budget and runtime. Portfolio delivery and a whole-project study guide follow.
 
 The Docker runtime serves the prediction API and expects a trusted model mount. The browser and chat demo requires the separate assistant environment, local model files, index and reports. A fresh clone can run the core tests with synthetic fixtures. See the [repository audit](docs/repository-audit.md).
 

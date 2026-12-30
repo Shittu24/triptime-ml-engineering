@@ -6,7 +6,7 @@ Original direction: December 22, 2026. Status update December 23: milestones 7 a
 
 Extend the existing taxi-duration service into an explainable, evaluated ML/AI system while learning the roadmap's PyTorch, Hugging Face, RAG/agent, and MLOps topics. Keep milestones 1-4 and their evidence intact.
 
-Execution order: **7 (PyTorch) -> 8 (Transformers/Hugging Face) -> 9 (grounded assistant) -> 10 (local MLOps) -> 5 (AWS deployment) -> 6 (portfolio delivery)**. Historical milestone numbers remain stable. Milestones 5 and 6 are deferred, not complete. Maintain documentation and the living PDF as milestones finish; only final portfolio packaging is deferred.
+Execution order: **7 (PyTorch) -> 8 (Transformers/Hugging Face) -> 9 (grounded assistant) -> 10 (local MLOps) -> 5 (AWS deployment) -> 6 (portfolio delivery)**. Historical milestone numbers remain stable. Milestone 5 begins with a repository audit. Milestone 6 follows deployment. Maintain documentation and the living PDF as milestones finish; only final portfolio packaging is deferred.
 
 The product remains a local trip-duration estimator plus an assistant that explains its documentation and calls its prediction API. It does not provide live traffic, route optimization, dispatch, booking, or guaranteed travel times.
 

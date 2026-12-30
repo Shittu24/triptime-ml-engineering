@@ -1,0 +1,60 @@
+{
+  "commit": "701cbfb8ad7bb8fbf9fc1d77cb7e910515a5ccce",
+  "run": "https://github.com/Shittu24/triptime-ml-engineering/actions/runs/52755356559",
+  "conclusion": "success",
+  "original_model_example_parity": true,
+  "warning": "Pinned upload-artifact action targets Node 20 and ran under Node 24.",
+  "windows": {
+    "tests": 69,
+    "skipped": 5,
+    "errors": 0,
+    "failures": 0
+  },
+  "linux": {
+    "tests": 69,
+    "skipped": 5,
+    "errors": 0,
+    "failures": 0
+  },
+  "artifacts": {
+    "container-smoke.json": "0d73bcc3de6190d8ad62ff891faf2bbeb43bd9dce35c15c91480037091a7d259",
+    "rejection-proof.json": "ae1438828f15cf570c88b2fe8fb31260a1a60620859676cb69b39ee21735733d",
+    "tests.xml": "e460e431df7ce165f2b05069b8fad7c6909f5c8ee2a2efea9dc1725b4b93668f"
+  },
+  "smoke": {
+    "verified_at_utc": "2026-12-30T13:03:29.361606+00:00",
+    "image_id": "sha256:9311cf5aa0f71261deee910f18ef50f7a3ac626a4df8d588a6836355589c4f0a",
+    "image_size_bytes": 1023652607,
+    "python": "Python 3.13.7",
+    "fixture": "synthetic CI packaging model",
+    "valid_artifact": {
+      "health": 200,
+      "readiness": 200,
+      "single_prediction": 15.0,
+      "batch_predictions": [
+        15.0,
+        15.0
+      ],
+      "model_version": "0e1f076173b9773b15a0201913305d3d6dc2dccf2ce61c117b6e38d48ecadcc8",
+      "non_root_uid": "10001",
+      "read_only_rootfs": true,
+      "read_only_model_mount": true,
+      "invalid_input_status": 422,
+      "docker_health": "healthy"
+    },
+    "missing_artifact": {
+      "health": 200,
+      "readiness": 503,
+      "prediction": 503
+    },
+    "corrupt_artifact": {
+      "health": 200,
+      "readiness": 503,
+      "prediction": 503
+    },
+    "script_sha256": "691d83b022e0e848f5723f491c7f111eb6d46232973bf75ed84f401a2bae6c37",
+    "owned_containers_removed": true,
+    "parity_checked": true
+  },
+  "failure_detection": true
+}

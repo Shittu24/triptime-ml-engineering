@@ -2,7 +2,7 @@
   "updated": "2026-12-30",
   "audience": "Entry-level / new-grad ML engineering portfolio",
   "summary": "TripTime estimates taxi trip duration from pickup zone, intended destination zone, and departure time. The project is designed to demonstrate software engineering, reproducible ML evaluation, and eventual model deployment and operations.",
-  "current_scope": "Milestones 1-4 and 7-10 are complete. The local workflow rejected the neural candidate and restored the verified service after a simulated model file failure. The local browser demo brings predictions, assistant citations and recorded results together. The remaining milestones are temporary AWS deployment and portfolio delivery. A whole-project study guide is planned.",
+  "current_scope": "Milestones 1-4 and 7-10 are complete. Phase 5A verified the repository and GitHub build. Next is a local Kubernetes exercise for the prediction API, followed by temporary AWS deployment using Terraform and final portfolio delivery.",
   "milestones": [
     {
       "number": 1,
@@ -72,8 +72,9 @@
     {
       "number": 5,
       "title": "Cloud deployment and operations",
-      "status": "Planned",
-      "next": "Audit the serving bundle, verify the prediction API on local Kubernetes, then use Terraform for one temporary AWS demo with agreed services, budget and runtime. Verify health, predictions and rollback, record costs, destroy resources and check for residual charges."
+      "status": "In progress",
+      "next": "5A complete. Windows and Linux each passed 64 core tests with five optional skips. GitHub run 52755356559 verified the container with a synthetic model. Local checks confirmed the original predictions. Next, verify the API on local Kubernetes. Agree on services, budget and runtime before deploying a temporary AWS environment with Terraform.",
+      "audit": "reports/milestone-5/audit.json"
     },
     {
       "number": 6,
@@ -187,6 +188,6 @@
   "chat": {
     "title": "10.6. Conversational assistant pilot",
     "report": "reports/milestone-10.6/report.md",
-    "summary": "The browser remembers one topic for follow-ups and shows expandable citations. FLAN-T5 Large drafted responses locally. Across eight visible development questions and two additional examples, six replies used model-selected quotes and four used fallback excerpts. All ten contained the expected facts. None demonstrated free-form paraphrasing. The prediction tool matched the API exactly."
+    "summary": "The browser remembers one topic for follow-ups and keeps successful replies free of source labels. FLAN-T5 Large drafted responses locally. Across eight visible development questions and two additional examples, six replies used model-selected quotes and four used fallback excerpts. All ten contained the expected facts. None demonstrated free-form paraphrasing. The prediction tool matched the API exactly."
   }
 }

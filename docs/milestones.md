@@ -1,12 +1,12 @@
 # Implementation milestones
 
-## Revised execution order (December 22, 2026)
+## Execution order
 
-Milestones 1-4, 7 and 8 are complete. Next: **9 grounded assistant**, followed by **10 local MLOps**, using the existing verified API; AWS deployment (5) and portfolio delivery (6) remain deferred. A comprehensive whole-project study guide is planned for detailed understanding. Milestone numbers preserve existing history. See [extension scope and acceptance criteria](extension-scope.md).
+Milestones 1-4 and 7-10 are complete. Milestone 5 covers repository verification, a local Kubernetes exercise and a temporary Terraform-managed AWS deployment. Portfolio delivery follows in milestone 6. See the [extension scope](extension-scope.md).
 
 ## 1. Reproducible data and baseline
 
-**Completed December 17, 2026.** The CLI ran on January/February 2024 TLC files, produced 100,000-row samples, and measured a 7.890-minute February MAE for the global-median baseline. Fourteen automated tests pass. See [results](../reports/milestone-1/report.md) and [decisions](data-decisions.md). March remains untouched.
+**Completed December 17, 2026.** The CLI ran on January/February 2024 TLC files, produced 100,000-row samples, and measured a 7.890-minute February MAE for the global-median baseline. Fourteen automated tests pass. See [results](../reports/milestone-1/report.md) and [decisions](data-decisions.md). March was reserved at this stage and evaluated in milestone 2.
 
 Implement a CLI for download, validation, preprocessing, and baseline evaluation. Use SQL for selection and aggregation. Downloads must tolerate retries; reruns must not duplicate records or silently overwrite different source content. Store a manifest with source URLs, checksums, schema, row counts, filtering, sampling seed, and split boundaries.
 
@@ -38,7 +38,7 @@ Done when a fresh checkout can build and run the container using documented comm
 
 ## 5. Cloud deployment and operations
 
-**Next milestone. Infrastructure work is planned.**
+**5A complete on December 30, 2026.** [Repository audit](repository-audit.md) and [CI evidence](../reports/milestone-5/audit.json). Next is 5B, the local Kubernetes exercise.
 
 The project owner added Terraform and Kubernetes to Stage 7 for hands-on ML infrastructure practice. The original roadmap covers AWS, Docker, GitHub Actions, MLflow and monitoring. These two additions are specific to TripTime.
 
