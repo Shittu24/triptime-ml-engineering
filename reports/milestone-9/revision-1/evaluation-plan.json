@@ -1,0 +1,13 @@
+{
+  "created_at_utc": "2026-12-24T11:03:31.703250+00:00",
+  "outputs": {
+    "development.json": "a948b4fb8d2edf99e655b87674195c4be7e8dd8551a96fb144485f11708d42a8",
+    "holdout.json": "606fb6d9eaac5698dd302a0c35b44ed5612dc61a5c20f8a116d43f99bb3f9b4a"
+  },
+  "documentation_minimum": 5,
+  "documentation_total": 6,
+  "development_documentation_minimum": 4,
+  "maximum_development_attempts": 2,
+  "maximum_final_attempts": 1,
+  "notes": "Fresh assistant-authored regression cases, not an independent blind benchmark. Two previously observed failures are explicit development regressions; the initial 28/30 result remains unchanged. Requirements were checked against source text before implementation, without executing retrieval. No UID assertion unless asked. Every original gate remains in force. Stop and report if this bounded revision fails."
+}

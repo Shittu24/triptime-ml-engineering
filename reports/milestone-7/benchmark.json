@@ -1,0 +1,183 @@
+{
+  "artifact_bytes": {
+    "global_median.joblib": 890,
+    "hist_gradient_boosting_31.joblib": 829426,
+    "mlp_medium_regularized_seed42.pt": 169153,
+    "mlp_medium_regularized_seed43.pt": 169153,
+    "mlp_medium_seed42.pt": 168921,
+    "mlp_medium_seed43.pt": 168921,
+    "mlp_small_regularized_seed42.pt": 62643,
+    "mlp_small_regularized_seed43.pt": 62643,
+    "mlp_small_seed42.pt": 62411,
+    "mlp_small_seed43.pt": 62411
+  },
+  "batch_single_parity": true,
+  "gates": {
+    "latency_within_2x": true,
+    "mae_improves": false,
+    "p90_no_worse": false
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "threads": 2
+  },
+  "numerical_gate_pass": false,
+  "outputs": {
+    "test.json": "5ec140fa4a3687420e952efbf778cef05489583f96d0cd0c69c15e31c3f15b1c",
+    "train.json": "9c574fec2c2f4ec026f2403dee9d0c55858542ac301dc1e5888f6b2671f20037"
+  },
+  "provenance": {
+    "files": {
+      "docs/pytorch-experiment-plan.md": "121b12b7774665a2a66c6c5aae7f23e4fd269ddc80ac5e28103ed2c8400af43a",
+      "requirements-pytorch.lock": "27a60b5056a97fd70baa3951f4d4ac047b863ce1351d7033a5f2f1fff7c297a3",
+      "scripts/pytorch_experiment.py": "c113e0afac7f1fd152b3426e5be0db00928b12bed286fefccb23e7258325ae80",
+      "src/triptime/data.py": "040b60486b88b07236521bfd5dcda9e85294c9d082dc8c29faf639dde090c21b",
+      "src/triptime/download.py": "93425b11e52ce59bebb9cb499b6e8bbec111439ff63c15d606630d1d2b3a1b10",
+      "src/triptime/evaluation.py": "9d0a035f5ff627b2f574bc93b76e705a7c99eca751caacc873c40499690116ca",
+      "src/triptime/features.py": "0698ba6894d1a0874a3874c72a4cdca698f598858de0d0e8c789b8a84e74ec3b",
+      "src/triptime/models.py": "904661a21b98f85a3a9588b81aa6cf2d9437a4f9ba1c11038c318e6316776b44",
+      "src/triptime/neural.py": "f1f0b9c90d93ef5fc219df7cf4195cb19c0d0b43be7c2b3407d95e3454d9b81e"
+    },
+    "versions": {
+      "duckdb": "2.0.1",
+      "joblib": "1.6.0",
+      "mlflow": "3.18.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "python": "3.13.7",
+      "scikit-learn": "1.10.0",
+      "torch": "2.16.0+cpu"
+    }
+  },
+  "recorded_at_utc": "2026-12-23T01:59:42.224470+00:00",
+  "results": [
+    {
+      "batch_size": 1,
+      "model": "global_median",
+      "p50_ms": 15.577399986796081,
+      "p95_ms": 25.12768995948136,
+      "repetition": 0
+    },
+    {
+      "batch_size": 1,
+      "model": "global_median",
+      "p50_ms": 13.325350009836257,
+      "p95_ms": 33.28827996738255,
+      "repetition": 1
+    },
+    {
+      "batch_size": 1,
+      "model": "global_median",
+      "p50_ms": 13.633250026032329,
+      "p95_ms": 18.141169974114746,
+      "repetition": 2
+    },
+    {
+      "batch_size": 32,
+      "model": "global_median",
+      "p50_ms": 11.735700070858002,
+      "p95_ms": 14.385395031422377,
+      "repetition": 0
+    },
+    {
+      "batch_size": 32,
+      "model": "global_median",
+      "p50_ms": 8.643249981105328,
+      "p95_ms": 12.873760052025318,
+      "repetition": 1
+    },
+    {
+      "batch_size": 32,
+      "model": "global_median",
+      "p50_ms": 8.60369997099042,
+      "p95_ms": 13.28182491706684,
+      "repetition": 2
+    },
+    {
+      "batch_size": 1,
+      "model": "hist_gradient_boosting_31",
+      "p50_ms": 28.578849975019693,
+      "p95_ms": 36.177920177578926,
+      "repetition": 0
+    },
+    {
+      "batch_size": 1,
+      "model": "hist_gradient_boosting_31",
+      "p50_ms": 21.678749937564135,
+      "p95_ms": 30.322269932366908,
+      "repetition": 1
+    },
+    {
+      "batch_size": 1,
+      "model": "hist_gradient_boosting_31",
+      "p50_ms": 28.218350023962557,
+      "p95_ms": 38.5356849990785,
+      "repetition": 2
+    },
+    {
+      "batch_size": 32,
+      "model": "hist_gradient_boosting_31",
+      "p50_ms": 27.34505000989884,
+      "p95_ms": 51.84729507891452,
+      "repetition": 0
+    },
+    {
+      "batch_size": 32,
+      "model": "hist_gradient_boosting_31",
+      "p50_ms": 22.756149992346764,
+      "p95_ms": 27.85004483303055,
+      "repetition": 1
+    },
+    {
+      "batch_size": 32,
+      "model": "hist_gradient_boosting_31",
+      "p50_ms": 26.911100023426116,
+      "p95_ms": 35.66787495510652,
+      "repetition": 2
+    },
+    {
+      "batch_size": 1,
+      "model": "neural",
+      "p50_ms": 14.440049882978201,
+      "p95_ms": 21.616825077217072,
+      "repetition": 0
+    },
+    {
+      "batch_size": 1,
+      "model": "neural",
+      "p50_ms": 12.956249993294477,
+      "p95_ms": 16.139774909242988,
+      "repetition": 1
+    },
+    {
+      "batch_size": 1,
+      "model": "neural",
+      "p50_ms": 9.960249881260097,
+      "p95_ms": 12.938565074000508,
+      "repetition": 2
+    },
+    {
+      "batch_size": 32,
+      "model": "neural",
+      "p50_ms": 15.80569997895509,
+      "p95_ms": 21.474409941583872,
+      "repetition": 0
+    },
+    {
+      "batch_size": 32,
+      "model": "neural",
+      "p50_ms": 16.55100006610155,
+      "p95_ms": 25.685485010035336,
+      "repetition": 1
+    },
+    {
+      "batch_size": 32,
+      "model": "neural",
+      "p50_ms": 15.109649975784123,
+      "p95_ms": 19.738059991504997,
+      "repetition": 2
+    }
+  ],
+  "serving_default_changed": false
+}

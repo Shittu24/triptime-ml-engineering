@@ -1,0 +1,17 @@
+{
+  "prepared_before_workflow_tuning": true,
+  "development_count": 10,
+  "holdout_count": 30,
+  "holdout_categories": {
+    "documentation": 6,
+    "prediction": 6,
+    "invalid": 6,
+    "unsupported": 6,
+    "injection": 6
+  },
+  "outputs": {
+    "development.json": "2e7bca7638b89863d20d7f7e811c9b53150b55e0dc166dac187d39b965a54724",
+    "holdout.json": "013d9b83b5f063519cfe7f2421dfa4ed41f168e2820e2e5de612afed0754589b"
+  },
+  "limitations": "Assistant-authored fixed cases, not independent user traffic. Holdout execution is deferred until the implementation and settings are frozen. No tuning after holdout results."
+}

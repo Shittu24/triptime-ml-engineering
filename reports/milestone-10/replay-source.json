@@ -1,0 +1,8 @@
+{
+  "local_replay_sha256": "2794b5fc149658be86d163892d2b5271a8e1bf916a286d2972c1b17010d5847c",
+  "month": "2024-02",
+  "rows": 10,
+  "sample_sha256": "4aa47058633556688bb3dffd3c4290b6311b11be1ae07e035f6200ec28b56597",
+  "selection": "pickup_at, source_row ascending; first 10 sampled rows",
+  "trip_rows_published": false
+}

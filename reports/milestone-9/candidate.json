@@ -1,0 +1,37 @@
+{
+  "sealed_at_utc": "2026-12-23T23:34:12.772578+00:00",
+  "provenance": {
+    "files": {
+      "scripts/assistant_workflow.py": "443479a36ff6bc4b2163e092d92640a166ddcfef6ee42ce842ec485669e67341",
+      "src/triptime/assistant.py": "5ec47be2485bd8abd7b3f8debd835437024f9afe62b9799ebf8f4ed43987c0a0",
+      "src/triptime/transformer_lab.py": "dc37840c7aa78ba1de7fd02b7e17a3d7011bc10f7d74ffd78fbd50f76b57c219",
+      "requirements-assistant.lock": "b458a7cec241ac12536c03b6532e18e39b10613bd8949dedf5a5d2c958e3c53e",
+      "docs/assistant-plan.md": "a9db69290f3b6f6dcfdc6764119cb32cee2d8c34292a8be276cdf3d8397172be",
+      "artifacts/assistant/milestone9-v2/manifest.json": "abb5f2e1fce88157fd4d67ccd47c2b527f37b19594081028789474fcb971455a",
+      "artifacts/assistant/milestone9-v2/chunks.json": "e54d8ff59f79e4b737366742db4ff7baf85ab4f8a22e11ba51db42cfbf9fa448",
+      "artifacts/assistant/milestone9-v2/vectors.npy": "8e9a2b3f142414615f1136ad742c1496bdf730f8edffaabbf8a5ca8dc7f1369c",
+      "reports/milestone-9/evaluation-plan.json": "7940299da79460072d6ffa13ced4957a55048b3822bcd35c43ecac613bfbf0ff",
+      "reports/milestone-9/development.json": "2e7bca7638b89863d20d7f7e811c9b53150b55e0dc166dac187d39b965a54724",
+      "reports/milestone-9/holdout.json": "013d9b83b5f063519cfe7f2421dfa4ed41f168e2820e2e5de612afed0754589b",
+      "docs/model-card.md": "4de279523e47cc447bcd0ad7b4ebe2aeb218a326dacbf332f2a8fe00146b7da1",
+      "docs/data-decisions.md": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+      "docs/api.md": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+      "docs/container-ci.md": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+      "reports/milestone-7/report.md": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+      "src/triptime/api.py": "96ca2f916447f8f17c46b4f276d17eaebbd15f0eb43f006a0e0424aa402efa79",
+      "src/triptime/features.py": "0698ba6894d1a0874a3874c72a4cdca698f598858de0d0e8c789b8a84e74ec3b",
+      "src/triptime/models.py": "904661a21b98f85a3a9588b81aa6cf2d9437a4f9ba1c11038c318e6316776b44",
+      "src/triptime/data.py": "040b60486b88b07236521bfd5dcda9e85294c9d082dc8c29faf639dde090c21b"
+    },
+    "versions": {
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "numpy": "2.5.5",
+      "langchain-core": "1.9.6",
+      "langgraph": "1.3.6",
+      "pydantic": "2.14.4",
+      "httpx": "0.29.0"
+    }
+  },
+  "development_results_sha256": "d0bd460efa54a49ae0b51efeb0dad430b7ea4123d2d76b4153da26a4c359416d"
+}

@@ -1,0 +1,103 @@
+{
+  "activations": [
+    {
+      "active": "311cbc454e1ec4972e1c981e1a8ebe531913f8e65cb1b28338492a69bbabf5d8",
+      "max_pending": 4,
+      "previous": null
+    },
+    {
+      "active": "f71b5c9f1b0ae4d3781038ed22bf45028f3c40571cc187ee1992253cb031deb7",
+      "max_pending": 2,
+      "previous": "311cbc454e1ec4972e1c981e1a8ebe531913f8e65cb1b28338492a69bbabf5d8"
+    },
+    {
+      "active": "311cbc454e1ec4972e1c981e1a8ebe531913f8e65cb1b28338492a69bbabf5d8",
+      "max_pending": 4,
+      "previous": "f71b5c9f1b0ae4d3781038ed22bf45028f3c40571cc187ee1992253cb031deb7"
+    }
+  ],
+  "alerts": 1,
+  "all_owned_servers_stopped": true,
+  "code": {
+    "docs/mlops-plan.md": "45d7a4e2b23e7db4b3758d9e5e3ec8bdb41cbd6658faba00152f11ae5c4448dc",
+    "scripts/mlops_demo.py": "5b86ccc1c1d96a3cb300274f298403bbe2b601f6e124f79689b0c9c348a786e3",
+    "src/triptime/release_api.py": "e48440520dfd016c675f23d4d8d24378401906ef9739e4878b4860be3e30a66a",
+    "src/triptime/release_ops.py": "e9627a5f898ce7405970a4d582fc292a74f4ccff41a64d7c08a08c20d55ba129",
+    "tests/test_release_ops.py": "bbf963750fc46e2ed005351df781f28fe9941d0410b197f04761f2ea33f6abed"
+  },
+  "completed_at_utc": "2026-12-24T11:33:37.511279+00:00",
+  "faults": 1,
+  "historical_replay_scenarios": 1,
+  "owned_server_processes_stopped": 4,
+  "passed": true,
+  "phases": {
+    "fault_B": {
+      "failed": 2,
+      "liveness_status": 200,
+      "prediction_statuses": [
+        503,
+        503
+      ],
+      "readiness_status": 503,
+      "requests": 2,
+      "successful": 0
+    },
+    "healthy_B": {
+      "exact_prediction_parity": true,
+      "failed": 0,
+      "latency_max_ms": 44.14500000711996,
+      "latency_min_ms": 26.746699993964285,
+      "max_absolute_difference_minutes": 0.0,
+      "release_id": "f71b5c9f1b0ae4d3781038ed22bf45028f3c40571cc187ee1992253cb031deb7",
+      "requests": 10,
+      "successful": 10
+    },
+    "restored_A": {
+      "exact_prediction_parity": true,
+      "failed": 0,
+      "latency_max_ms": 32.112100001540966,
+      "latency_min_ms": 25.984099993365817,
+      "max_absolute_difference_minutes": 0.0,
+      "release_id": "311cbc454e1ec4972e1c981e1a8ebe531913f8e65cb1b28338492a69bbabf5d8",
+      "requests": 10,
+      "successful": 10
+    }
+  },
+  "rejected_candidates": 1,
+  "rollbacks": 1,
+  "service_checks": {
+    "A": {
+      "example_predictions": [
+        13.079699433885159,
+        47.75518994054594
+      ],
+      "max_pending": 4,
+      "model_sha256": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24",
+      "passed": true,
+      "ready_status": 200,
+      "release_id": "311cbc454e1ec4972e1c981e1a8ebe531913f8e65cb1b28338492a69bbabf5d8"
+    },
+    "B": {
+      "example_predictions": [
+        13.079699433885159,
+        47.75518994054594
+      ],
+      "max_pending": 2,
+      "model_sha256": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24",
+      "passed": true,
+      "ready_status": 200,
+      "release_id": "f71b5c9f1b0ae4d3781038ed22bf45028f3c40571cc187ee1992253cb031deb7"
+    },
+    "rollback_A": {
+      "example_predictions": [
+        13.079699433885159,
+        47.75518994054594
+      ],
+      "max_pending": 4,
+      "model_sha256": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24",
+      "passed": true,
+      "ready_status": 200,
+      "release_id": "311cbc454e1ec4972e1c981e1a8ebe531913f8e65cb1b28338492a69bbabf5d8"
+    }
+  }
+}

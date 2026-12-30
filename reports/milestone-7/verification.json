@@ -1,0 +1,103 @@
+{
+  "mlflow_runs": [
+    {
+      "name": "global_median",
+      "phase": "validation",
+      "run_id": "93a197df51764de88066d7869fa7f730",
+      "status": "FINISHED"
+    },
+    {
+      "name": "hist_gradient_boosting_31",
+      "phase": "validation",
+      "run_id": "fbbeb253679b40ca8ab277de0bf248c3",
+      "status": "FINISHED"
+    },
+    {
+      "name": "mlp_medium_regularized_seed42",
+      "phase": "validation",
+      "run_id": "f6bc0449f8f54490b6dab1beb24aa268",
+      "status": "FINISHED"
+    },
+    {
+      "name": "mlp_medium_regularized_seed43",
+      "phase": "validation",
+      "run_id": "fa5a2c069d7d4bd48b83606b9312df05",
+      "status": "FINISHED"
+    },
+    {
+      "name": "mlp_medium_seed42",
+      "phase": "validation",
+      "run_id": "756eac0de9f84244846123a7b3a22ff2",
+      "status": "FINISHED"
+    },
+    {
+      "name": "mlp_medium_seed43",
+      "phase": "validation",
+      "run_id": "8c4b99cae2954487a67087a31cb171bf",
+      "status": "FINISHED"
+    },
+    {
+      "name": "mlp_small_regularized_seed42",
+      "phase": "validation",
+      "run_id": "13d26fe76f71407eaeb9d38100a709ca",
+      "status": "FINISHED"
+    },
+    {
+      "name": "mlp_small_regularized_seed43",
+      "phase": "validation",
+      "run_id": "c0455f37cfd343a6b4fd4120107d9fb6",
+      "status": "FINISHED"
+    },
+    {
+      "name": "mlp_small_seed42",
+      "phase": "validation",
+      "run_id": "f8b5fc2d5650452a9bf752a6ca36499a",
+      "status": "FINISHED"
+    },
+    {
+      "name": "mlp_small_seed43",
+      "phase": "validation",
+      "run_id": "b7a7a03e67b7477c9ab41f1345391f38",
+      "status": "FINISHED"
+    },
+    {
+      "name": "global_median",
+      "phase": "final_test",
+      "run_id": "a1896147fd584c728c55faa8dd6c6399",
+      "status": "FINISHED"
+    },
+    {
+      "name": "hist_gradient_boosting_31",
+      "phase": "final_test",
+      "run_id": "dfaec87712d54b449cf8d7b8544e0a8c",
+      "status": "FINISHED"
+    },
+    {
+      "name": "neural",
+      "phase": "final_test",
+      "run_id": "b9c869c0c6014d7cad14544bbefd94e4",
+      "status": "FINISHED"
+    }
+  ],
+  "original_service_check": {
+    "model_sha256": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24",
+    "predictions": [
+      13.079699433885159,
+      47.75518994054594
+    ],
+    "runtime": "original .venv",
+    "unchanged": true
+  },
+  "passed": true,
+  "protected_source_unchanged": true,
+  "selected_mlflow_checkpoint_sha256": "460c27616da274a04c2a7aaedef9c4c46c8a0b01d14df8e2bc0859ab482800a2",
+  "selection_precedes_holdout_access": true,
+  "verified_at_utc": "2026-12-23T02:00:27.105872+00:00",
+  "verified_stage_sha256": {
+    "benchmark": "a71e4079e9458326ae8b5068d0d114268892271ebd4378547a88106b70eeda06",
+    "pilot": "e61d7d9d42583a510f4730f0bab70a9ba82709b593d4fe96832ffe50f8d19fa3",
+    "prepare-train": "1f03c48f1fd730e469dada1118c49adf01e2c8bd803945541b9a653d8a6d105a",
+    "test": "5ec140fa4a3687420e952efbf778cef05489583f96d0cd0c69c15e31c3f15b1c",
+    "train": "9c574fec2c2f4ec026f2403dee9d0c55858542ac301dc1e5888f6b2671f20037"
+  }
+}

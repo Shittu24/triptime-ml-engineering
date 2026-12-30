@@ -1,0 +1,11 @@
+{"at_utc": "2026-12-24T11:33:10.980136+00:00", "event": "service_started", "phase": "verify-A", "pid": 21624}
+{"at_utc": "2026-12-24T11:33:11.524618+00:00", "event": "release_verified", "label": "A", "release_id": "311cbc454e1ec4972e1c981e1a8ebe531913f8e65cb1b28338492a69bbabf5d8"}
+{"active_unchanged": true, "at_utc": "2026-12-24T11:33:11.555760+00:00", "event": "candidate_rejected", "gates": {"latency_within_2x": true, "mae_improves": false, "p90_no_worse": false}}
+{"at_utc": "2026-12-24T11:33:22.587811+00:00", "event": "service_started", "phase": "verify-B", "pid": 8652}
+{"at_utc": "2026-12-24T11:33:22.670648+00:00", "event": "release_verified", "label": "B", "release_id": "f71b5c9f1b0ae4d3781038ed22bf45028f3c40571cc187ee1992253cb031deb7"}
+{"altered_sha256": "7d54ad8cdac14ddccaa5755c003ee55f8557fec939703d30d2fd0d84bfc96d1c", "at_utc": "2026-12-24T11:33:23.068402+00:00", "event": "fault_injected", "fault_type": "disposable_model_copy_one_byte_corruption", "original_sha256": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24"}
+{"at_utc": "2026-12-24T11:33:25.770791+00:00", "event": "service_started", "phase": "fault-B", "pid": 36144}
+{"at_utc": "2026-12-24T11:33:25.787021+00:00", "condition": "consecutive_prediction_5xx_and_readiness_503", "consecutive_failures": 2, "event": "alert", "release_id": "f71b5c9f1b0ae4d3781038ed22bf45028f3c40571cc187ee1992253cb031deb7", "threshold": 2}
+{"at_utc": "2026-12-24T11:33:36.846561+00:00", "event": "service_started", "phase": "rollback-A", "pid": 31152}
+{"at_utc": "2026-12-24T11:33:37.225878+00:00", "event": "rollback_verified", "recovery_seconds": 11.424826000002213, "release_id": "311cbc454e1ec4972e1c981e1a8ebe531913f8e65cb1b28338492a69bbabf5d8"}
+{"alerts": 1, "at_utc": "2026-12-24T11:33:37.513928+00:00", "event": "demo_complete", "faults": 1, "owned_servers_stopped": 4, "rejected_candidates": 1, "rollbacks": 1}

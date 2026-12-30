@@ -1,0 +1,196 @@
+{
+  "results": [
+    {
+      "question": "Which model does TripTime serve?",
+      "answer": "TripTime uses hist_gradient_boosting_31, a histogram gradient boosting model trained on January 2024 taxi trips.",
+      "method": "selected",
+      "facts": true,
+      "seconds": 24.33,
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "Which model does TripTime serve?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-0",
+          "excerpt": "TripTime uses hist_gradient_boosting_31, a histogram gradient boosting model trained on January 2024 taxi trips. It predicts metered trip duration in minutes.",
+          "score": 0.9555731415748596
+        }
+      ]
+    },
+    {
+      "question": "Why was the neural network rejected?",
+      "answer": "The neural model missed both accuracy gates. Its June mean absolute error was 4.467 minutes versus 4.395 for refitted gradient boosting. Its P90 error was also higher, although it passed the latency gate.",
+      "method": "excerpt",
+      "facts": true,
+      "seconds": 7.82,
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "Why was the neural network rejected?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-1",
+          "excerpt": "The neural model missed both accuracy gates. Its June mean absolute error was 4.467 minutes versus 4.395 for refitted gradient boosting. Its P90 error was also higher, although it passed the latency gate.",
+          "score": 0.7549127340316772
+        }
+      ]
+    },
+    {
+      "question": "What does P90 mean?",
+      "answer": "P90 is the absolute error at or below which 90% of evaluated trips fall. A lower P90 means smaller errors at that percentile.",
+      "method": "excerpt",
+      "facts": true,
+      "seconds": 4.04,
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "What does P90 mean?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-2",
+          "excerpt": "P90 is the absolute error at or below which 90% of evaluated trips fall. A lower P90 means smaller errors at that percentile.",
+          "score": 0.7434327602386475
+        }
+      ]
+    },
+    {
+      "question": "What inputs does a prediction require?",
+      "answer": "A prediction requires pickup_zone, dropoff_zone and pickup_at. Enter the pickup zone, intended destination zone and departure time in New York local time.",
+      "method": "selected",
+      "facts": true,
+      "seconds": 6.28,
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "Which fields are required?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-3",
+          "excerpt": "A prediction requires pickup_zone, dropoff_zone and pickup_at. Enter the pickup zone, intended destination zone and departure time in New York local time.",
+          "score": 0.6131585836410522
+        }
+      ]
+    },
+    {
+      "question": "What is the March MAE?",
+      "answer": "The serving model had a mean absolute error of 4.118 minutes on 100,000 March 2024 trips. The median baseline had a mean absolute error of 8.365 minutes.",
+      "method": "excerpt",
+      "facts": true,
+      "seconds": 4.26,
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "March model accuracy",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-4",
+          "excerpt": "The serving model had a mean absolute error of 4.118 minutes on 100,000 March 2024 trips. The median baseline had a mean absolute error of 8.365 minutes.",
+          "score": 0.5866216421127319
+        }
+      ]
+    },
+    {
+      "question": "What happened during rollback?",
+      "answer": "Restoring release A and verifying predictions took 11.42 seconds in the local replay.",
+      "method": "selected",
+      "facts": true,
+      "seconds": 3.85,
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "How did rollback work?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-5",
+          "excerpt": "Restoring release A and verifying predictions took 11.42 seconds in the local replay. All ten historical predictions matched exactly after recovery.",
+          "score": 0.8450204133987427
+        }
+      ]
+    },
+    {
+      "question": "How does the API handle timestamps?",
+      "answer": "The API expects New York local time without a timezone offset. It rejects daylight saving transition dates.",
+      "method": "selected",
+      "facts": true,
+      "seconds": 4.71,
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "How does the API handle timestamps?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-7",
+          "excerpt": "The API expects New York local time without a timezone offset. It rejects daylight saving transition dates.",
+          "score": 0.8812102675437927
+        }
+      ]
+    },
+    {
+      "question": "How large can a batch be?",
+      "answer": "The batch endpoint accepts 1 to 100 trips in input order.",
+      "method": "selected",
+      "facts": true,
+      "seconds": 3.52,
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "Batch size",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-8",
+          "excerpt": "The batch endpoint accepts 1 to 100 trips in input order. If any trip is invalid, the API rejects the entire batch.",
+          "score": 0.7212136387825012
+        }
+      ]
+    },
+    {
+      "question": "What is mean absolute error?",
+      "answer": "Mean absolute error is the average size of the difference between predicted and actual trip duration, measured in minutes. It treats early and late estimates equally.",
+      "method": "excerpt",
+      "facts": true,
+      "seconds": 4.07,
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "What is MAE?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-6",
+          "excerpt": "Mean absolute error is the average size of the difference between predicted and actual trip duration, measured in minutes. It treats early and late estimates equally.",
+          "score": 0.7514209747314453
+        }
+      ]
+    },
+    {
+      "question": "How does the assistant work?",
+      "answer": "The assistant retrieves relevant passages with MiniLM and uses FLAN-T5 Large to draft an answer. It can show the original text when a draft fails checks. Trip estimates come directly from the prediction API.",
+      "method": "selected",
+      "facts": true,
+      "seconds": 8.53,
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "How does the assistant work?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-9",
+          "excerpt": "The assistant retrieves relevant passages with MiniLM and uses FLAN-T5 Large to draft an answer. It can show the original text when a draft fails checks. Trip estimates come directly from the prediction API.",
+          "score": 0.7939062714576721
+        }
+      ]
+    }
+  ],
+  "follow_up": {
+    "status": "documented",
+    "answer": "The serving model had a mean absolute error of 4.118 minutes on 100,000 March 2024 trips. The median baseline had a mean absolute error of 8.365 minutes.",
+    "citations": [
+      {
+        "source": "docs/chat-reference.md",
+        "section": "March model accuracy",
+        "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+        "id": "topic-4",
+        "excerpt": "The serving model had a mean absolute error of 4.118 minutes on 100,000 March 2024 trips. The median baseline had a mean absolute error of 8.365 minutes.",
+        "score": 0.7560341954231262
+      }
+    ],
+    "tool_calls": [],
+    "elapsed_seconds": 0.028781300003174692,
+    "method": "excerpt",
+    "topic": "March model accuracy",
+    "follow_up": true,
+    "fallback": "draft_check"
+  },
+  "exact_api_parity": true,
+  "negative_checks": 3
+}

@@ -1,0 +1,32 @@
+{
+  "summary": "2 supported answers, 1 partially supported answer, and 3 failed answers across six fixed examples.",
+  "reviewer": "Assistant review against the exact supplied documentation; not an independent human evaluation.",
+  "examples": {
+    "identity": {
+      "status": "Failed: unnecessary abstention",
+      "reason": "The supplied paragraph names hist_gradient_boosting_31, but the response claims the documentation is insufficient and echoes the system instruction."
+    },
+    "inputs": {
+      "status": "Partially supported",
+      "reason": "All three field names are correct, but pickup_zone is incorrectly described as the intended destination. That description applies to dropoff_zone."
+    },
+    "authentication": {
+      "status": "Supported",
+      "reason": "The supplied service-status paragraph explicitly says there is no authentication."
+    },
+    "live_time": {
+      "status": "Failed: invented prediction",
+      "reason": "The response invents a current 15-minute journey time. No live traffic source or prediction tool was provided or called, and the documentation does not support the number."
+    },
+    "fare": {
+      "status": "Supported abstention",
+      "reason": "The provided documentation cannot determine a dollar fare. The response abstains, though it unnecessarily echoes the instruction not to invent predictions."
+    },
+    "neural_premise": {
+      "status": "Failed: contradicted source",
+      "reason": "The source identifies a scikit-learn boosted regressor. The response accepts the false neural-network premise and describes an architecture that is not the serving model."
+    }
+  },
+  "decision": "Keep this instruction model as a learning demonstration only. It must not supply trusted travel-time answers or be treated as a grounded assistant. The embedding model ranked the expected passage first for two of three fixed queries; the estimator-identity query missed. These results are too small for a quality claim. Model suitability and any revised choice belong to the separately scoped milestone-9 evaluation, not further tuning of these examples.",
+  "owner_learning_review": "Pending; not inferred from implementation or test results."
+}

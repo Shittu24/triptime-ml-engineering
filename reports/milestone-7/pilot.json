@@ -1,0 +1,61 @@
+{
+  "epochs": 50,
+  "estimated_epoch_seconds_with_margin": 3.8701950013637543,
+  "outputs": {
+    "prepare-train.json": "1f03c48f1fd730e469dada1118c49adf01e2c8bd803945541b9a653d8a6d105a"
+  },
+  "pilot": {
+    "best_epoch": 2,
+    "config": {
+      "dropout": 0.1,
+      "embedding_dim": 16,
+      "hidden": [
+        128,
+        64
+      ]
+    },
+    "dtype": "float64",
+    "elapsed_seconds": 0.3870195001363754,
+    "eligible": true,
+    "history": [
+      {
+        "epoch": 1,
+        "train_mae": 16.059012162312687
+      },
+      {
+        "epoch": 2,
+        "train_mae": 13.466127436082102
+      }
+    ],
+    "parameters": 18593,
+    "seed": 42,
+    "threads": 2
+  },
+  "provenance": {
+    "files": {
+      "docs/pytorch-experiment-plan.md": "121b12b7774665a2a66c6c5aae7f23e4fd269ddc80ac5e28103ed2c8400af43a",
+      "requirements-pytorch.lock": "27a60b5056a97fd70baa3951f4d4ac047b863ce1351d7033a5f2f1fff7c297a3",
+      "scripts/pytorch_experiment.py": "c113e0afac7f1fd152b3426e5be0db00928b12bed286fefccb23e7258325ae80",
+      "src/triptime/data.py": "040b60486b88b07236521bfd5dcda9e85294c9d082dc8c29faf639dde090c21b",
+      "src/triptime/download.py": "93425b11e52ce59bebb9cb499b6e8bbec111439ff63c15d606630d1d2b3a1b10",
+      "src/triptime/evaluation.py": "9d0a035f5ff627b2f574bc93b76e705a7c99eca751caacc873c40499690116ca",
+      "src/triptime/features.py": "0698ba6894d1a0874a3874c72a4cdca698f598858de0d0e8c789b8a84e74ec3b",
+      "src/triptime/models.py": "904661a21b98f85a3a9588b81aa6cf2d9437a4f9ba1c11038c318e6316776b44",
+      "src/triptime/neural.py": "f1f0b9c90d93ef5fc219df7cf4195cb19c0d0b43be7c2b3407d95e3454d9b81e"
+    },
+    "versions": {
+      "duckdb": "2.0.1",
+      "joblib": "1.6.0",
+      "mlflow": "3.18.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "python": "3.13.7",
+      "scikit-learn": "1.10.0",
+      "torch": "2.16.0+cpu"
+    }
+  },
+  "recorded_at_utc": "2026-12-23T01:45:49.819784+00:00",
+  "search_seconds": 14400,
+  "seconds_per_run": 1800,
+  "training_only": true
+}

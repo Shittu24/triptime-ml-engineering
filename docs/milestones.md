@@ -1,5 +1,9 @@
 # Implementation milestones
 
+## Revised execution order (December 22, 2026)
+
+Milestones 1-4, 7 and 8 are complete. Next: **9 grounded assistant**, followed by **10 local MLOps**, using the existing verified API; AWS deployment (5) and portfolio delivery (6) remain deferred. A comprehensive whole-project study guide is planned for detailed understanding. Milestone numbers preserve existing history. See [extension scope and acceptance criteria](extension-scope.md).
+
 ## 1. Reproducible data and baseline
 
 **Completed December 17, 2026.** The CLI ran on January/February 2024 TLC files, produced 100,000-row samples, and measured a 7.890-minute February MAE for the global-median baseline. Fourteen automated tests pass. See [results](../reports/milestone-1/report.md) and [decisions](data-decisions.md). March remains untouched.
@@ -34,18 +38,45 @@ Done when a fresh checkout can build and run the container using documented comm
 
 ## 5. Cloud deployment and operations
 
-Choose an AWS deployment based on the small service's requirements and an explicit budget. Use least-privilege identity, external configuration, bounded logging, and reproducible infrastructure. Document creation and teardown.
+**Next milestone. Infrastructure work is planned.**
 
-Monitor request errors and latency, input quality, feature distribution changes, and model error when labels arrive. Data drift alone must not trigger automatic promotion. Use historical replay to demonstrate these flows.
+The project owner added Terraform and Kubernetes to Stage 7 for hands-on ML infrastructure practice. The original roadmap covers AWS, Docker, GitHub Actions, MLflow and monitoring. These two additions are specific to TripTime.
 
-Done when a deployed version can be identified, smoke-tested, and rolled back to a prior artifact. Demonstrate a bad data batch being rejected and a candidate failing a release gate.
+1. Audit the repository and verify the image, dependency locks and model checksum. Confirm which components can run in the serving image. The browser assistant currently uses a separate Python environment.
+2. Run one local Kubernetes exercise with the prediction API. Use a Deployment and internal Service, CPU and memory limits, a read-only model mount and the existing health and readiness endpoints. Verify the model identity and saved predictions through the Service, then remove the demo resources. Record the manifests and checks. No hosted cluster is planned.
+3. Define the temporary AWS resources in Terraform. Review formatting, validation, a sanitized plan, cost estimate and teardown steps before provisioning. Keep credentials, state, saved plans and trained artifacts out of Git. Use GitHub Actions for offline checks and record MLflow run and model identities with the deployment evidence.
+
+Deploy only the components required for the final demonstration in one temporary AWS environment, with an explicit budget and maximum runtime. Use least-privilege identity, external configuration and bounded logging. Reuse milestone 10's release and rollback procedure.
+
+Do not build a second monitoring platform or repeat the local replay suite as a new cloud workstream. Assistant hosting is conditional on demo requirements and measured cost/resource suitability.
+
+Done when the demo's access controls, health, version identity, responses and reused rollback procedure are verified, demo/cost evidence is captured, and the temporary resources are torn down. Check for residual billable resources; retain them only with explicit user agreement. A permanently running service is not required.
 
 ## 6. Portfolio delivery
+
+**Deferred until deployment.** Ongoing documentation and milestone PDF updates continue.
 
 Produce an architecture diagram, brief demo video, model/data documentation, benchmark report, cost notes, and a runbook. Describe measured achievements honestly and distinguish replayed behavior from real production traffic.
 
 Done when another person can reproduce the local workflow and the author can explain data leakage, deployment tradeoffs, failure handling, and rollback without relying on the demo UI.
 
+## 7-10. Learning extensions
+
+7. PyTorch predictor (**completed December 22, 2026**): isolated CPU environment, four configurations/two seeds, April training and May selection, sealed June evaluation, MLflow checkpoints/curves, direct inference benchmark and regression checks. June MAE was 4.467 minutes for the selected MLP versus 4.395 for April-refitted boosting; the neural candidate fails the predefined accuracy gates. Retain boosting and preserve the original API artifact. All 58 optional-environment tests pass locally; core CI skips neural tests without PyTorch. See [frozen protocol](pytorch-experiment-plan.md), [measured report](../reports/milestone-7/report.md), and [learning review](pytorch-workflow.md). Owner mastery is not inferred from engineering completion.
+8. Transformers/Hugging Face (**completed December 23, 2026 by user agreement**): one pinned local instruction model and embedding model; recorded tokens, attention masks, sentence vectors, six generated examples, three similarity queries, timings/memory and offline replay. All 60 isolated-environment tests pass. The generator invented a travel time and accepted a false neural-model premise; it remains a learning demonstration. Two answers were supported, one partially supported and three failed in this small fixed exercise. See [evidence](../reports/milestone-8/report.md) and [review questions](transformers-workflow.md). Detailed understanding will be addressed through the planned comprehensive whole-project study guide; completion does not assert demonstrated mastery.
+9. Grounded assistant (**completed locally December 24, 2026**): revised extractive documentation retrieval with citations and one validated prediction call. All 77 isolated-environment tests pass; core environment has 52 passes and four optional skips. The sealed revision passed all 30 fresh cases: 6/6 documentation (gate 5/6), 6/6 exact API predictions and 18/18 negative cases. Preserved the original 28/30 failure and its source/index/output identities. Two known failures were promoted to development; no final cases were rescored or tuned after access. See [revision evidence](../reports/milestone-9/revision-1/report.md), [original result](../reports/milestone-9/report.md), and [workflow](assistant-workflow.md). This is a small visible regression suite, not broad reliability certification. Detailed understanding belongs in the whole-project study guide.
+10. Local MLOps. **Completed locally December 24, 2026.** The release workflow rejected the neural candidate on two accuracy gates. Corruption of a disposable model copy triggered one alert after two consecutive HTTP 503 responses. Restoring release A and verifying all ten replay predictions took 11.42 seconds. The two configurations shared the same model. See the [evidence](../reports/milestone-10/report.md) and [runbook](../docs/mlops-workflow.md).
+
+Detailed inclusions, exclusions, learning mappings and completion gates are in [extension-scope.md](extension-scope.md).
+
+## 10.5. Local demonstration interface
+
+Completed December 30, 2026 as a supplement to the ten milestones. User-approved HTML, CSS and vanilla JavaScript expose the existing FastAPI and retrieval workflows via [the browser demo](../README.md#local-browser-demo). [Browser checks](../reports/milestone-10.5/report.md) cover the example prediction, citation, validation and mobile navigation. The local interface is separate from the frozen evaluation.
+
+## 10.6. Conversational assistant pilot
+
+The local chat adds one-turn topic memory, FLAN-T5 Large generation, citations and fallback to the existing MiniLM, LangChain and LangGraph workflow. The prediction API remains the sole source of duration estimates. See the [pilot checks and limits](../reports/milestone-10.6/report.md).
+
 ## Deliberate scope
 
-One prediction task, one cloud, CPU training, and a simple API first. Kubernetes, Kafka, a feature-store service, deep learning, and elaborate dashboards are optional later work justified by measured needs.
+One prediction task, one bounded neural experiment, one small read-only assistant, and local operations before cloud deployment. No Spark rewrite, repeated data-engineering coursework, Kafka, Kubernetes, unrestricted SQL, or paid compute in the extension phase.

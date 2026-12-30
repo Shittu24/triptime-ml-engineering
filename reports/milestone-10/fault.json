@@ -1,0 +1,7 @@
+{
+  "altered_sha256": "7d54ad8cdac14ddccaa5755c003ee55f8557fec939703d30d2fd0d84bfc96d1c",
+  "at_utc": "2026-12-24T11:33:23.068402+00:00",
+  "event": "fault_injected",
+  "fault_type": "disposable_model_copy_one_byte_corruption",
+  "original_sha256": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24"
+}

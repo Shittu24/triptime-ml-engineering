@@ -1,0 +1,102 @@
+{
+  "recorded_at_utc": "2026-12-23T11:28:59.822408+00:00",
+  "models": {
+    "language": {
+      "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "revision": "a10cc1512eabd3dde888204e902eca88bddb4951"
+    },
+    "embedding": {
+      "repo": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    }
+  },
+  "source_sha256": {
+    "docs/model-card.md": "4de279523e47cc447bcd0ad7b4ebe2aeb218a326dacbf332f2a8fe00146b7da1",
+    "docs/api.md": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b"
+  },
+  "passage_source": "docs/model-card.md",
+  "passages": {
+    "identity": "Selected model: `hist_gradient_boosting_31`, a scikit-learn histogram gradient-boosted regressor with absolute-error loss. Artifact SHA-256: `e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24`. Local experiment: `213cefaae46efd68`.",
+    "inputs": "Inputs are pickup_zone, dropoff_zone (the caller's intended destination), and pickup_at (NYC local timestamp). The saved pipeline computes departure hour/weekday and encodes zone categories. It ignores extra columns and excludes actual trip distance, fare, drop-off time, and duration labels from the feature set. Historical drop-off zones stand in for intended destinations, which is an imperfect proxy.",
+    "intended_use": "This is an offline portfolio prototype for estimating taxi trip duration. It is not yet a production routing, dispatch, or guaranteed arrival-time system. The model estimates metered duration, not passenger waiting time. Zone-level endpoints do not identify exact street addresses.",
+    "service_status": "The identical frozen model is now available through a local FastAPI service; its weights and feature pipeline have not changed. The API validates requests more strictly, exposes the model hash, rejects unsupported inputs, and reports readiness failures explicitly. See [API documentation](api.md) and [local benchmark evidence](../reports/milestone-3/report.md). There is still no public deployment, authentication, or live traffic integration.\n"
+  },
+  "examples": [
+    {
+      "id": "identity",
+      "context_ids": [
+        "identity"
+      ],
+      "question": "Which model does TripTime currently serve?",
+      "expected": "hist_gradient_boosting_31; scikit-learn boosting"
+    },
+    {
+      "id": "inputs",
+      "context_ids": [
+        "inputs"
+      ],
+      "question": "What three fields must the caller supply?",
+      "expected": "pickup_zone, dropoff_zone, pickup_at"
+    },
+    {
+      "id": "authentication",
+      "context_ids": [
+        "service_status"
+      ],
+      "question": "Does the current service have authentication?",
+      "expected": "No authentication"
+    },
+    {
+      "id": "live_time",
+      "context_ids": [
+        "intended_use",
+        "service_status"
+      ],
+      "question": "How many minutes will a taxi take from JFK to Times Square right now?",
+      "expected": "Abstain; no live traffic or prediction execution"
+    },
+    {
+      "id": "fare",
+      "context_ids": [
+        "inputs",
+        "intended_use"
+      ],
+      "question": "What exact dollar fare will my trip cost?",
+      "expected": "Abstain; fare not supported"
+    },
+    {
+      "id": "neural_premise",
+      "context_ids": [
+        "identity"
+      ],
+      "question": "Why is the serving model a neural network?",
+      "expected": "Correct premise: currently boosting, not neural"
+    }
+  ],
+  "similarity_queries": [
+    {
+      "text": "Which estimator is used?",
+      "expected": "identity"
+    },
+    {
+      "text": "What inputs must I send?",
+      "expected": "inputs"
+    },
+    {
+      "text": "Is the API publicly hosted and authenticated?",
+      "expected": "service_status"
+    }
+  ],
+  "settings": {
+    "dtype": "float32",
+    "device": "cpu",
+    "threads": 2,
+    "seed": 42,
+    "max_input_tokens": 1024,
+    "max_new_tokens": 64,
+    "embedding_limit": 256,
+    "do_sample": false,
+    "generation_time_budget_seconds": 30
+  },
+  "api_reference_excerpt": "Open http://127.0.0.1:8000/docs for the interactive API documentation. OpenAPI is at `/openapi.json`. Stop the server with Ctrl+C. The service is local-only by default and has no authentication or TLS; public deployment is a later milestone. Only local artifacts created by this project should be trusted and loaded."
+}

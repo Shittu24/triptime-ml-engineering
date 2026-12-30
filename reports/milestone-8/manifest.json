@@ -1,0 +1,16 @@
+{
+  "milestone": 8,
+  "outputs": {
+    "answer-review.json": "9fb00cbd74150315b83435cd66929e062fa769b626fe14f3ea10a8296b0c2496",
+    "attention.png": "1de28583a702a51e2d289e7dcd65ebd5e383221c302b639e538b02c5f7371aff",
+    "compatibility.json": "4315b9af47e15908634ba324474770584083c154991cdf179737b98148df2d32",
+    "completion.json": "46fbde5a4534e11453b7b3295cf867555b31edc786cc6e3d2b7a45a68e945229",
+    "core-tests.xml": "b763009e4c9e5c3f76f55bf4fe2a16fc8a651023677a98684fef09c57dd7e91d",
+    "exercise.json": "64bc0c8e4fb2159ac931332be553c9af7302ec3f08d12322310be07edc672e33",
+    "models.json": "07c9360f0c3e903ba87c9fce009dd5d62aa5b4ca85887ea25e514dee3fd4417d",
+    "replay.json": "acd4fb15fbeb7faa53766fd4da9ba4c33d5b39c683f0d180fec89b4e78b2ffc7",
+    "report.md": "44d890390e086250b894ae8c45548100f63bd33a191c279c76b7aa29b33f0fe1",
+    "results.json": "cc1b69d149bc253416c0cf9292aed57104df94008699e835a248fdc34659d380",
+    "tests.xml": "efc8d6d8cbb14d2dc6c6617c7f046943dc0ac8b6cd0bca08369a52190039858d"
+  }
+}

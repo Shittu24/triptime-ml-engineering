@@ -1,0 +1,10 @@
+[
+ ["Which model does TripTime serve?", "hist_gradient_boosting_31"],
+ ["Why was the neural network rejected?", "4.467", "4.395"],
+ ["What does P90 mean?", "90%"],
+ ["What inputs does a prediction require?", "pickup_zone","pickup_at","dropoff_zone"],
+ ["What is the March MAE?", "4.118"],
+ ["What happened during rollback?", "11.42"],
+ ["How does the API handle timestamps?", "local"],
+ ["How large can a batch be?", "100"]
+]

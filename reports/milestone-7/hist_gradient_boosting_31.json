@@ -1,0 +1,218 @@
+{
+  "by_departure_hour": [
+    {
+      "departure_hour": 0,
+      "mae_minutes": 3.1275540255912397,
+      "median_absolute_error_minutes": 2.258650572101681,
+      "p90_absolute_error_minutes": 6.769678340677599,
+      "rows": 2673
+    },
+    {
+      "departure_hour": 1,
+      "mae_minutes": 3.047263367161104,
+      "median_absolute_error_minutes": 1.9947769658644177,
+      "p90_absolute_error_minutes": 6.550159482869511,
+      "rows": 1659
+    },
+    {
+      "departure_hour": 2,
+      "mae_minutes": 2.723547721386844,
+      "median_absolute_error_minutes": 1.9454887314366847,
+      "p90_absolute_error_minutes": 5.497832511050878,
+      "rows": 1023
+    },
+    {
+      "departure_hour": 3,
+      "mae_minutes": 2.9274359609236122,
+      "median_absolute_error_minutes": 2.0344976121663123,
+      "p90_absolute_error_minutes": 6.447240038305523,
+      "rows": 671
+    },
+    {
+      "departure_hour": 4,
+      "mae_minutes": 3.768431305536403,
+      "median_absolute_error_minutes": 2.3747270443470443,
+      "p90_absolute_error_minutes": 8.389130583359297,
+      "rows": 504
+    },
+    {
+      "departure_hour": 5,
+      "mae_minutes": 5.075374066517826,
+      "median_absolute_error_minutes": 2.114170644731967,
+      "p90_absolute_error_minutes": 11.353656044699473,
+      "rows": 622
+    },
+    {
+      "departure_hour": 6,
+      "mae_minutes": 4.430483187008689,
+      "median_absolute_error_minutes": 2.0994704684366763,
+      "p90_absolute_error_minutes": 9.995913427089484,
+      "rows": 1423
+    },
+    {
+      "departure_hour": 7,
+      "mae_minutes": 5.035297158370761,
+      "median_absolute_error_minutes": 2.537855599970767,
+      "p90_absolute_error_minutes": 10.838431213984254,
+      "rows": 2973
+    },
+    {
+      "departure_hour": 8,
+      "mae_minutes": 4.744220214153759,
+      "median_absolute_error_minutes": 2.8560627544154293,
+      "p90_absolute_error_minutes": 10.25661249447185,
+      "rows": 3975
+    },
+    {
+      "departure_hour": 9,
+      "mae_minutes": 4.673735701791018,
+      "median_absolute_error_minutes": 2.9716754027905585,
+      "p90_absolute_error_minutes": 9.802629859161085,
+      "rows": 4334
+    },
+    {
+      "departure_hour": 10,
+      "mae_minutes": 4.884232825024447,
+      "median_absolute_error_minutes": 3.049965522406943,
+      "p90_absolute_error_minutes": 10.877799420376046,
+      "rows": 4511
+    },
+    {
+      "departure_hour": 11,
+      "mae_minutes": 4.934863868956509,
+      "median_absolute_error_minutes": 3.2488081525830697,
+      "p90_absolute_error_minutes": 10.762084737596359,
+      "rows": 4850
+    },
+    {
+      "departure_hour": 12,
+      "mae_minutes": 5.09384677790187,
+      "median_absolute_error_minutes": 3.341647169091618,
+      "p90_absolute_error_minutes": 11.3523327432177,
+      "rows": 5323
+    },
+    {
+      "departure_hour": 13,
+      "mae_minutes": 4.852018080870841,
+      "median_absolute_error_minutes": 3.181122877018276,
+      "p90_absolute_error_minutes": 10.908771039862668,
+      "rows": 5420
+    },
+    {
+      "departure_hour": 14,
+      "mae_minutes": 5.5344605743454895,
+      "median_absolute_error_minutes": 3.3934181562038415,
+      "p90_absolute_error_minutes": 12.78533443633197,
+      "rows": 6119
+    },
+    {
+      "departure_hour": 15,
+      "mae_minutes": 5.903703074077361,
+      "median_absolute_error_minutes": 3.482245361820395,
+      "p90_absolute_error_minutes": 13.552030905940114,
+      "rows": 6146
+    },
+    {
+      "departure_hour": 16,
+      "mae_minutes": 5.919979928615985,
+      "median_absolute_error_minutes": 3.5062735925537645,
+      "p90_absolute_error_minutes": 13.34407278920428,
+      "rows": 6242
+    },
+    {
+      "departure_hour": 17,
+      "mae_minutes": 5.1844776596553706,
+      "median_absolute_error_minutes": 3.2114030629792687,
+      "p90_absolute_error_minutes": 11.939461872021734,
+      "rows": 6929
+    },
+    {
+      "departure_hour": 18,
+      "mae_minutes": 4.271108814220601,
+      "median_absolute_error_minutes": 2.8109612961619987,
+      "p90_absolute_error_minutes": 9.320439544571164,
+      "rows": 7091
+    },
+    {
+      "departure_hour": 19,
+      "mae_minutes": 3.855453201355171,
+      "median_absolute_error_minutes": 2.5841183885584034,
+      "p90_absolute_error_minutes": 8.39005874568454,
+      "rows": 6264
+    },
+    {
+      "departure_hour": 20,
+      "mae_minutes": 3.447033975189766,
+      "median_absolute_error_minutes": 2.372458177039899,
+      "p90_absolute_error_minutes": 7.435891847661352,
+      "rows": 5449
+    },
+    {
+      "departure_hour": 21,
+      "mae_minutes": 3.296076885607296,
+      "median_absolute_error_minutes": 2.302615046105786,
+      "p90_absolute_error_minutes": 6.917509501657842,
+      "rows": 5998
+    },
+    {
+      "departure_hour": 22,
+      "mae_minutes": 3.2950889540466357,
+      "median_absolute_error_minutes": 2.2967275433614613,
+      "p90_absolute_error_minutes": 7.10946168412643,
+      "rows": 5481
+    },
+    {
+      "departure_hour": 23,
+      "mae_minutes": 3.5413732749596494,
+      "median_absolute_error_minutes": 2.4275975262871228,
+      "p90_absolute_error_minutes": 7.42444151049381,
+      "rows": 4320
+    }
+  ],
+  "by_individual_zone_coverage": [
+    {
+      "group": "known_zones",
+      "mae_minutes": 4.520758367241704,
+      "median_absolute_error_minutes": 2.801357135040476,
+      "p90_absolute_error_minutes": 9.914093155938577,
+      "rows": 99981
+    },
+    {
+      "group": "at_least_one_unseen_zone",
+      "mae_minutes": 19.70254625690991,
+      "median_absolute_error_minutes": 15.751646517364179,
+      "p90_absolute_error_minutes": 39.16609231844755,
+      "rows": 19
+    }
+  ],
+  "by_training_route_frequency": [
+    {
+      "mae_minutes": 3.8332059703953374,
+      "median_absolute_error_minutes": 2.54598378692452,
+      "p90_absolute_error_minutes": 8.245490427171267,
+      "route_frequency": "frequent_20_plus",
+      "rows": 76137
+    },
+    {
+      "mae_minutes": 5.670125438326315,
+      "median_absolute_error_minutes": 3.648582544672486,
+      "p90_absolute_error_minutes": 12.844033295663685,
+      "route_frequency": "rare_1_to_19",
+      "rows": 20653
+    },
+    {
+      "mae_minutes": 13.52348506178534,
+      "median_absolute_error_minutes": 8.56207349661686,
+      "p90_absolute_error_minutes": 31.98217585548158,
+      "route_frequency": "unseen",
+      "rows": 3210
+    }
+  ],
+  "fit_seconds": 4.473127800039947,
+  "overall": {
+    "mae_minutes": 4.523642906940741,
+    "median_absolute_error_minutes": 2.8019440120848014,
+    "p90_absolute_error_minutes": 9.921055860361077,
+    "rows": 100000
+  }
+}

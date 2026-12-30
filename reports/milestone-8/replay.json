@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "original_results_sha256": "cc1b69d149bc253416c0cf9292aed57104df94008699e835a248fdc34659d380",
+  "recorded_at_utc": "2026-12-23T11:34:05.742774+00:00",
+  "offline": true,
+  "exact_generated_ids": true,
+  "embedding_atol": 1e-06,
+  "provenance": {
+    "scripts/transformers_experiment.py": "22a630a75b9477fec314e9b14a87f6da48b802ed1f153dccb4857524ba3bc03a",
+    "src/triptime/transformer_lab.py": "dc37840c7aa78ba1de7fd02b7e17a3d7011bc10f7d74ffd78fbd50f76b57c219",
+    "requirements-transformers.lock": "a769fc9f9573787634a84a9b3b516e65b1bc301abf5428487932be528eb3748c",
+    "docs/transformers-experiment-plan.md": "11c9eb9a994703a8791613883e17f5b4e827a11a093c6c46d6cb9bf54d108d36",
+    "reports/milestone-8/exercise.json": "64bc0c8e4fb2159ac931332be553c9af7302ec3f08d12322310be07edc672e33",
+    "reports/milestone-8/models.json": "07c9360f0c3e903ba87c9fce009dd5d62aa5b4ca85887ea25e514dee3fd4417d"
+  }
+}

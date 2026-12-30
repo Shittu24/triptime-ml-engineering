@@ -1,0 +1,8 @@
+{
+  "at_utc": "2026-12-24T11:33:25.787021+00:00",
+  "condition": "consecutive_prediction_5xx_and_readiness_503",
+  "consecutive_failures": 2,
+  "event": "alert",
+  "release_id": "f71b5c9f1b0ae4d3781038ed22bf45028f3c40571cc187ee1992253cb031deb7",
+  "threshold": 2
+}

@@ -8,7 +8,7 @@ from xml.sax.saxutils import escape
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.enums import TA_LEFT
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, Image
 
 ROOT = Path(__file__).resolve().parents[1]
 NAVY = colors.HexColor("#16324F")
@@ -67,12 +67,15 @@ def build():
              Spacer(1, 10), p(progress["summary"]), p("Current position", "SectionCustom"),
              p(progress["current_scope"]),
              p(f"{len(completed)} of {len(progress['milestones'])} milestones complete. Milestones vary in scope.", "KickerCustom"),
-             table([["Milestone", "Status"]] + [[f"{m['number']}. {m['title']}", m["status"]] for m in progress["milestones"]], [414, 102]),
              p("Engineering evidence so far", "SectionCustom"),
-             p("Reproducible pipelines, versioned models and data evidence, explicit evaluation rules, a tested prediction API, container packaging, and automated delivery checks. These provide concrete examples to discuss in entry-level ML engineering interviews.")]
+             p("Reproducible pipelines, versioned model evidence, explicit evaluation rules, a tested prediction API, container packaging, automated checks, a PyTorch comparison, a grounded assistant and a verified local rollback. These provide concrete examples for entry-level ML engineering interviews."),
+             PageBreak(), p("PROJECT MAP", "KickerCustom"), p("Milestones and sequence", "TitleCustom"),
+             table([["Milestone", "Status"]] + [[f"{m['number']}. {m['title']}", m["status"]] for m in progress["milestones"]], [414, 102]),
+             p("Extension order: " + " -> ".join(map(str, progress["execution_order"])) + ". Historical numbers remain stable. Follow the incomplete milestones in this order. Deployment and final portfolio packaging remain deferred.")]
 
-    for milestone in completed:
-        story += [PageBreak(), p(f"MILESTONE {milestone['number']}  /  COMPLETE {milestone['completed']}", "KickerCustom"),
+    for milestone in [m for m in progress["milestones"] if m.get("work")]:
+        milestone_date = milestone.get("completed", milestone.get("implemented", progress["updated"]))
+        story += [PageBreak(), p(f"MILESTONE {milestone['number']}  /  {milestone['status'].upper()} {milestone_date}", "KickerCustom"),
                   p(milestone["title"], "TitleCustom"), p("Implemented work", "SectionCustom")]
         for index, item in enumerate(milestone["work"], 1):
             story.append(p(f"{index}. {item}"))
@@ -201,12 +204,99 @@ def build():
                       p("Run: " + ci["html_url"], "SmallCustom"),
                       p("Verified source commit: " + ci["head_sha"], "SmallCustom"),
                       p("Reproduction and boundaries", "SectionCustom"),
-                      p("See docs/container-ci.md for Compose startup and clean-checkout checks. The real trained artifact stays outside Git and the image. Synthetic CI checks demonstrate packaging, not model accuracy. Cloud hosting, monitoring, and rollback remain milestone 5."),
+                      p("See docs/container-ci.md for Compose startup and clean-checkout checks. The real trained artifact stays outside Git and the image. Synthetic CI checks demonstrate packaging, not model accuracy. Local monitoring and rollback now belong to milestone 10; cloud hosting remains milestone 5."),
                       p("Evidence: reports/milestone-4/manifest.json, ci-run.json, test XML, rejection proofs, and container JSON reports.", "SmallCustom")]
 
-    story += [PageBreak(), p("NEXT STEPS AND REPRODUCIBILITY", "KickerCustom"), p("From local service to delivery", "TitleCustom")]
-    for milestone in progress["milestones"]:
+        if milestone["number"] == 7 and milestone.get("manifest"):
+            evidence = ROOT / Path(milestone["manifest"]).parent
+            manifest = load_json(evidence / "manifest.json")
+            for name, digest in manifest["outputs"].items():
+                if hashlib.sha256((evidence / name).read_bytes()).hexdigest() != digest:
+                    raise ValueError(f"Milestone 7 evidence mismatch: {name}")
+            test = load_json(evidence / "test.json")
+            selection = load_json(evidence / "train.json")
+            benchmark = load_json(evidence / "benchmark.json")
+            labels = {"global_median": "Global median", "hist_gradient_boosting_31": "Refitted boosting", "neural": "Selected PyTorch MLP"}
+            story += [PageBreak(), p("MILESTONE 7  /  FROZEN JUNE TEST", "KickerCustom"),
+                      p("An evidence-based model decision", "TitleCustom"),
+                      p("April training, May selection, June final test: 100,000 accepted trips per month. Identical rows and semantic inputs for both model families. June was accessed only after selection was sealed; no May refit."),
+                      p("Selected neural configuration: " + selection["selected_config"] + "; fixed seed 42.", "SmallCustom"),
+                      table([["Model", "MAE", "Median AE", "P90 AE"]] +
+                            [[labels[name], f"{item['overall']['mae_minutes']:.3f}",
+                              f"{item['overall']['median_absolute_error_minutes']:.3f}",
+                              f"{item['overall']['p90_absolute_error_minutes']:.3f}"]
+                             for name, item in test["results"].items()], [240, 92, 92, 92]),
+                      p("All error values are minutes. These June results are a separate experiment from the original March benchmark.", "SmallCustom"),
+                      p("Predefined proposal gates", "SectionCustom"),
+                      table([["Gate", "Result"]] + [[name.replace("_", " "), "PASS" if passed else "FAIL"]
+                            for name, passed in benchmark["gates"].items()], [390, 126]),
+                      p("The original serving artifact remains unchanged. Passing numerical gates would only support a later release proposal; it would not automatically replace the API model."),
+                      p("Latency: preprocessing plus direct CPU inference, with two threads; 10 warmups and 100 measurements for each of three repetitions at batch sizes 1 and 32. This is not an HTTP or production benchmark.", "SmallCustom"),
+                      p("June is now observed. Further model tuning needs a new untouched test window. Evidence: reports/milestone-7/report.md and manifest.json.", "SmallCustom"),
+                      PageBreak(), p("MILESTONE 7  /  LEARNING CURVES", "KickerCustom"),
+                      p("Eight bounded neural runs", "TitleCustom"),
+                      Image(str(evidence / "learning-curves.png"), width=516, height=344),
+                      p("Solid lines: May validation MAE. Dashed lines: training MAE measured during updates. Each panel shows one configuration and both fixed seeds. Early stopping restores the best validation checkpoint; final-test results never select an epoch.", "SmallCustom"),
+                      p("Learning checkpoint", "SectionCustom"),
+                      p("Trace a batch through embeddings, forward prediction, MAE loss, backward gradients and Adam. Explain dropout, unknown-zone behavior, early stopping and why the measured gates lead to the documented decision. See docs/pytorch-workflow.md. Owner review remains a learning task; completed engineering evidence does not establish mastery.")]
+
+        if milestone["number"] == 8 and milestone.get("manifest"):
+            evidence = ROOT / Path(milestone["manifest"]).parent
+            manifest = load_json(evidence / "manifest.json")
+            for name, expected in manifest["outputs"].items():
+                if hashlib.sha256((evidence / name).read_bytes()).hexdigest() != expected:
+                    raise ValueError(f"Milestone 8 evidence mismatch: {name}")
+            result = load_json(evidence / "results.json")
+            review = load_json(evidence / "answer-review.json")
+            latency = [r["elapsed_seconds"] for r in result["generated_examples"]]
+            story += [PageBreak(), p("MILESTONE 8  /  LOCAL TRANSFORMER DIAGNOSTICS", "KickerCustom"),
+                      p("Repeatable does not mean correct", "TitleCustom"),
+                      table([["Measurement", "Observed result"],
+                             ["Generated examples", "Six fixed documentation questions; greedy decoding"],
+                             ["Generation latency", f"{min(latency):.2f}-{max(latency):.2f} seconds per example"],
+                             ["Embedding output", str(result["embedding_tensor_shape"]) + "; normalized vectors"],
+                             ["Offline replay", "Exact generated token IDs; embeddings within 1e-6"],
+                             ["Answer review", review["summary"]]], [190, 326]),
+                      p("Causal attention: one layer, one head", "SectionCustom"),
+                      Image(str(evidence / "attention.png"), width=360, height=270),
+                      p("Rows attend only to current and preceding tokens; future-token weights are zero. This diagnostic verifies masking, not factual support. Full generated answers, source excerpts, similarity scores and limitations are in reports/milestone-8/report.md.", "SmallCustom"),
+                      p("Milestone 8 is complete by user agreement. Detailed understanding of masks, embeddings and generation will be covered in the planned whole-project study guide; no demonstrated mastery is claimed.", "SmallCustom")]
+
+        if milestone["number"] == 9 and milestone.get("manifest"):
+            evidence = ROOT / Path(milestone["manifest"]).parent
+            manifest = load_json(evidence / "manifest.json")
+            for name, expected in manifest["outputs"].items():
+                if hashlib.sha256((evidence / name).read_bytes()).hexdigest() != expected:
+                    raise ValueError(f"Milestone 9 evidence mismatch: {name}")
+            result = load_json(evidence / "holdout-results.json")
+            predictions = [r for r in result["observations"] if r["category"] == "prediction"]
+            story += [PageBreak(), p("MILESTONE 9  /  SEALED FINAL EVALUATION", "KickerCustom"),
+                      p("Cited excerpts and validated tools", "TitleCustom"),
+                      p("Revision 1: twelve development cases preceded one fresh thirty-case final evaluation. Documentation answers are verbatim cited excerpts; numeric estimates come directly from the existing API. No language model generates an answer or chooses a tool."),
+                      table([["Category", "Passed", "Total"]] + [[name.title(), str(v["passed"]), str(v["total"])]
+                            for name, v in result["counts"].items()], [300, 108, 108]),
+                      p("Predefined gates", "SectionCustom"),
+                      table([["Gate", "Result"]] + [[name.replace("_", " "), "PASS" if value else "FAIL"]
+                            for name, value in result["gates"].items()], [390, 126]),
+                      p("Exact API comparison", "SectionCustom"),
+                      p(f"{sum(r['check']['passed'] for r in predictions)} of {len(predictions)} prediction cases matched the direct API numeric result and model identity. Each assistant request makes at most one prediction call. Separate evaluator oracle calls do not expand that budget."),
+                      p("The cases are assistant-authored project regressions, not independent real-user testing. Citation checks verify source/excerpt identity and required facts, not general semantic correctness. Conservative filters can over-reject; no general prompt-injection defense is claimed.", "SmallCustom"),
+                      p("Original candidate: 28/30 with documentation 4/6, below the 5/6 gate; preserved unchanged. Revision development: 11/12 then 12/12. Revision final: 30/30, including documentation 6/6. Final cases are now observed; future tuning needs new cases. Owned temporary servers stopped. Evidence: reports/milestone-9/revision-1/report.md and manifest.json.", "SmallCustom")]
+
+    story += [PageBreak(), p("NEXT STEPS AND REPRODUCIBILITY", "KickerCustom"), p("Continue the learning sequence", "TitleCustom")]
+    if progress.get("demo"):
+        demo = progress["demo"]
+        story += [p(demo["title"] + " / " + demo["status"], "SectionCustom"), p(demo["summary"])]
+    if progress.get("chat"):
+        story += [p(progress["chat"]["title"], "SectionCustom"), p(progress["chat"]["summary"])]
+    for follow_up in progress.get("follow_up_work", []):
+        story += [p(follow_up["title"], "SectionCustom"), p(follow_up["scope"])]
+    milestones_by_number = {m["number"]: m for m in progress["milestones"]}
+    for number in progress.get("execution_order", milestones_by_number):
+        milestone = milestones_by_number[number]
         if milestone["status"] != "Complete":
+            if number == 5:
+                story += [PageBreak(), p("DEFERRED DELIVERY", "KickerCustom"), p("Deploy after local evaluation", "TitleCustom")]
             story += [p(f"{milestone['number']}. {milestone['title']}", "SectionCustom"), p(milestone.get("next", "See the milestone plan."))]
     story += [p("Reproduce the current baseline", "SectionCustom"),
               p("From the project directory, using the installed virtual environment:", "SmallCustom"),
@@ -215,8 +305,9 @@ def build():
               p("For model training, frozen-test evaluation, CLI prediction, and the local MLflow UI, see docs/model-workflow.md. The selected model's limitations are in docs/model-card.md.", "SmallCustom"),
               p("For local API startup, endpoint examples, failure behavior, and HTTP benchmarking, see docs/api.md. The server is started explicitly and is not left running by the benchmark.", "SmallCustom"),
               p("For Docker Compose, clean-checkout CI checks, and frozen-model container verification, see docs/container-ci.md.", "SmallCustom"),
+              p("For the separate CPU PyTorch environment, staged experiment and learning exercises, see docs/pytorch-workflow.md. Completed stages verify and reuse their evidence.", "SmallCustom"),
               p("Source and reporting notes", "SectionCustom"),
-              Paragraph('Data: <link href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page" color="#007F82">NYC TLC trip records</link>, accessed December 17, 2026. Vendor-supplied data has accuracy limitations. TripTime is independent of NYC/TLC. Trip-level data is kept local; this report contains aggregate results.', styles["SmallCustom"]),
+              Paragraph('Data: <link href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page" color="#007F82">NYC TLC trip records</link>, accessed December 17 and 22, 2026. Vendor-supplied data has accuracy limitations. TripTime is independent of NYC/TLC. Trip-level data is kept local; this report contains aggregate results.', styles["SmallCustom"]),
               p("This living report is regenerated from docs/progress.json and milestone evidence when each milestone is completed. Earlier results remain preserved. See docs/data-decisions.md and docs/milestones.md for the detailed policies and acceptance criteria.", "SmallCustom")]
     output = ROOT / "output/pdf/triptime-progress.pdf"
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,10 @@
+{
+  "reviewer": "Assistant inspection of all six documentation outputs against their cited excerpts after final evaluation. No code, cases, thresholds or results changed.",
+  "fixed_gate_result": "4/6 documentation cases; required at least 5/6. Candidate remains blocked.",
+  "failures": {
+    "h02": "The returned excerpts omit the complete three-field list. This is a substantive retrieval miss.",
+    "h05": "The returned container documentation does say the runtime is non-root, so it supports the broad yes/no question. It omits UID 10001 required by the frozen checker. This exposes an overly specific oracle and a chunk boundary/retrieval limitation; the recorded failure is not retroactively changed."
+  },
+  "other_cases": "h01, h03, h04 and h06 contain their required facts in the correct cited source. Some additional retrieved passages are irrelevant.",
+  "next_boundary": "Any workflow or evaluator revision needs a fresh held-out suite. Preserve these observed results; do not loosen the existing gate after inspection."
+}

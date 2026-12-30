@@ -1,0 +1,36 @@
+{
+  "reviewer": "assistant, not independent human review",
+  "cases": [
+    {
+      "id": "r01",
+      "supporting_chunk": "revision-1-0029",
+      "finding": "Offsets are rejected; timestamps represent NYC local wall time."
+    },
+    {
+      "id": "r02",
+      "supporting_chunk": "revision-1-0025",
+      "finding": "Replacement requires a restart; no hot reload."
+    },
+    {
+      "id": "r03",
+      "supporting_chunk": "revision-1-0027",
+      "finding": "Middleware does not log request bodies or query strings."
+    },
+    {
+      "id": "r04",
+      "supporting_chunk": "revision-1-0017",
+      "finding": "Physical row and checksum give lineage, not real-world uniqueness."
+    },
+    {
+      "id": "r05",
+      "supporting_chunk": "revision-1-0003",
+      "finding": "Route/time to route to pickup zone to global median; distinguishes the boosted model."
+    },
+    {
+      "id": "r06",
+      "supporting_chunk": "revision-1-0038",
+      "finding": "Compose limits are two CPUs and 2 GiB; requested facts precede a truncated later bullet."
+    }
+  ],
+  "limitations": "Supporting first excerpts are relevant; supplementary excerpts can distract. Exact source spans may end mid-sentence at the token limit. No final output or checker was changed."
+}

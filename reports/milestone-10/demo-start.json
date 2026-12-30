@@ -1,0 +1,30 @@
+{
+  "at_utc": "2026-12-24T11:32:49.951580+00:00",
+  "code": {
+    "docs/mlops-plan.md": "45d7a4e2b23e7db4b3758d9e5e3ec8bdb41cbd6658faba00152f11ae5c4448dc",
+    "scripts/mlops_demo.py": "5b86ccc1c1d96a3cb300274f298403bbe2b601f6e124f79689b0c9c348a786e3",
+    "src/triptime/release_api.py": "e48440520dfd016c675f23d4d8d24378401906ef9739e4878b4860be3e30a66a",
+    "src/triptime/release_ops.py": "e9627a5f898ce7405970a4d582fc292a74f4ccff41a64d7c08a08c20d55ba129",
+    "tests/test_release_ops.py": "bbf963750fc46e2ed005351df781f28fe9941d0410b197f04761f2ea33f6abed"
+  },
+  "plan_sha256": "8bb40582ac758f0c4758623c84b47ec3b9e6e1da74ea6751f823699e4bb1661e",
+  "previous_manifests": {
+    "reports/milestone-7/manifest.json": "fff31e8f6506db27e1595d47e55326959631960f07502809964758da9c4b63c9",
+    "reports/milestone-8/manifest.json": "82a8cd9d714eef2c1f6172db28af1988fe8aea0ecfd1d38ca8fb8dd9914ee426",
+    "reports/milestone-9/manifest.json": "543e0b358b2d42776ec30888ee754533dc8d0b8d1b78f48e85b918b94f03f73e",
+    "reports/milestone-9/revision-1/manifest.json": "cd7a090592fccfa49d599fb633751b1347dc97f5a3ec6558e25ded417fe64a22"
+  },
+  "runtime": {
+    "duckdb": "2.0.1",
+    "fastapi": "0.168.1",
+    "joblib": "1.6.0",
+    "mlflow": "3.18.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pydantic": "2.14.4",
+    "python": "3.13.7",
+    "scikit-learn": "1.10.0",
+    "threadpoolctl": "3.8.0",
+    "uvicorn": "0.58.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "original_model_sha256": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24",
+  "original_example_predictions": [
+    13.079699433885159,
+    47.75518994054594
+  ],
+  "verified_previous_manifests": {
+    "reports/milestone-7/manifest.json": "fff31e8f6506db27e1595d47e55326959631960f07502809964758da9c4b63c9",
+    "reports/milestone-8/manifest.json": "82a8cd9d714eef2c1f6172db28af1988fe8aea0ecfd1d38ca8fb8dd9914ee426",
+    "reports/milestone-9/manifest.json": "543e0b358b2d42776ec30888ee754533dc8d0b8d1b78f48e85b918b94f03f73e"
+  },
+  "original_and_revised_candidate_files_unchanged": true
+}

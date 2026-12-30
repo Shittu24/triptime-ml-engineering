@@ -1,0 +1,24 @@
+{
+  "milestone": 9,
+  "revision": 1,
+  "outputs": {
+    "assistant-tests.xml": "f36f3b42c1aff5b507a8df65a034856e1ba7e694b34e8cb0071c4c12a6427e58",
+    "candidate.json": "5dbf9964e6f3ca612972ee663afa16b1257441bfb9f6e01b7b165ac50c6fd7c4",
+    "compatibility.json": "f4d2d9910c9db3d0eceee07f9c640f5cfa0649f8c95d4e90099cb7ef7b9f0f00",
+    "core-tests.xml": "e721a81056905d50e0f9c061f95473915501fdd42ba62acfeb4f0aed36664241",
+    "development-attempt-1-source.json": "24e82bb98301e58ba7b6e3bb1510b89b23d6eb4e5e03d87ca914504a7585bfc3",
+    "development-attempt-1.json": "d6d925802bb9de5be7b81a84dc45d85202bf4190cd5fae5de866af4b27a0b0c5",
+    "development-results.json": "aab8694973150eaa1b47a9ab803d0bf9c597507ce5ae1056f2e20cd55f6d32a6",
+    "development.json": "a948b4fb8d2edf99e655b87674195c4be7e8dd8551a96fb144485f11708d42a8",
+    "documentation-review.json": "8b5b4decf1c056f192471b5e97e4a42ee01e44f673d6313873207f6c12efb761",
+    "evaluation-plan.json": "d781b071307b2bcbcfebdd7c203ebda45f38267d37f1a9ba114b290c339ec041",
+    "holdout-access.json": "d55e54c64115871ba683b4f3e1465b538b795239ab6d965b45a93c808e7980f0",
+    "holdout-results.json": "018ea4fd63dd76c717329101c20b3d78936344540ca517c2d7b564be2a6116d6",
+    "holdout.json": "606fb6d9eaac5698dd302a0c35b44ed5612dc61a5c20f8a116d43f99bb3f9b4a",
+    "report.md": "68909df0a59ab829e1f65163101eff51ed1bd78db7111f20c81066922db4f6ef",
+    "source-chunks.json": "9d438d3ff64e382dd26963e289a51213cbba6923508044082a2c9b179af34c66",
+    "source-index.json": "ac980381a4e4c81c228a0072c3ed09ca08cb69a6ddbf073b5d4bcce04e52d3a2",
+    "tests-attempt-1.xml": "084f66dbc640f5aaebf1dc1c8c9d4c19ef8876d6447f931bd2ab9eb6cbafd801",
+    "tests.xml": "7aef7c06cde5af616446a13aa07776bc13be4eaa91ae0e3a420a0642240aeb57"
+  }
+}

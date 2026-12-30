@@ -1,0 +1,124 @@
+{
+  "final_test_month": "2024-06",
+  "outputs": {
+    "global_median.json": "88d92527813461b70de246439ef2a151f5fe9ad15c0f0221c244298595b4ba20",
+    "hist_gradient_boosting_31.json": "b4f3fbc767d244892eee2de4c3d249972ab7843a93f8e8596bf8a885453b831b",
+    "mlp_medium_regularized_seed42.json": "464132275b0f7c735d75e78522abf258e95864438f1e0e17b2b6f271d827ce68",
+    "mlp_medium_regularized_seed43.json": "c55457fe95d6a985c6801f3f5303647e7c80f2b28f0a47eadfdeeee9a1852dd8",
+    "mlp_medium_seed42.json": "8104505c8355abc1aec349863a20b866e0c44f316e6a7861e5a62509c7eb615b",
+    "mlp_medium_seed43.json": "c8263523a3b99c07a96cee123742c2b19f37783170d9bb309d8a61f85b161e52",
+    "mlp_small_regularized_seed42.json": "a2d4f6043a7936fda20d90ee9917415db619eba93fbc517c897306cb4be8dbb7",
+    "mlp_small_regularized_seed43.json": "cd5df558afd288a557d3c89e41b11fb8ae2fb2513210dfd7af23c952a786f637",
+    "mlp_small_seed42.json": "2976dcc96a273318a38320ca3a4d23c620891ed65f4172725f99a20f14653522",
+    "mlp_small_seed43.json": "43e6e9062a6c2c4de4c74a5db9be9a9343141f103424f496db740e466c028da2",
+    "models/global_median.joblib": "3f57a90f55c993a0d386d42e5bcef2ac78d28164947acafd0cd087863a1d327a",
+    "models/hist_gradient_boosting_31.joblib": "333703f1fc57b9b09a4de3d8ce4780f56d554cf88464838bd9b38be9487640df",
+    "models/mlp_medium_regularized_seed42.pt": "460c27616da274a04c2a7aaedef9c4c46c8a0b01d14df8e2bc0859ab482800a2",
+    "models/mlp_medium_regularized_seed43.pt": "a426d6c3d551d356e96909961124e34c647aef1fedafe484038d38c398d8e795",
+    "models/mlp_medium_seed42.pt": "91220f7c91186da718e45b64b590d8236028e2d057a3e1be48c8e2d68ffdc814",
+    "models/mlp_medium_seed43.pt": "62647f4610ee553159592a1dd3aec0aa07b868bf26b6a54423b12a4ca86d7618",
+    "models/mlp_small_regularized_seed42.pt": "0d99988cc03f65dedee6e4a4b6bae8266b121dbff1eb7981fc28b3d7851c3261",
+    "models/mlp_small_regularized_seed43.pt": "591595c73df3ab9798ca2cc8d28f6c410c94cdecf1cd64fd0e3aa7d0524de979",
+    "models/mlp_small_seed42.pt": "d22cae10067491648504e129cdd00adc8bfa7a10368e676bffa62ec089edeb80",
+    "models/mlp_small_seed43.pt": "11fe082a02041945583ea9dcd44b5a72cc0c0a605af7fb0adbe6b667adc48cbf",
+    "pilot.json": "e61d7d9d42583a510f4730f0bab70a9ba82709b593d4fe96832ffe50f8d19fa3",
+    "search-start.json": "13e12e1f2e138441d2258fb199c5263f3ddaa1bc69da5cd35819010e866debac",
+    "train.parquet": "dd0daeab4af6c5e806decd61bb34e0269d978aa6066c35df2a376c089b0d9ed0",
+    "validation.json": "efea12439e15d216e13b3b3a0f9b5fbfebf052e8a3d6cdd138865ea2b06d834e",
+    "validation.parquet": "94024e7e6f2529e7461afd2e3583df3c8f1e3a332df2c4d185fb9f5f7c8725c2"
+  },
+  "provenance": {
+    "files": {
+      "docs/pytorch-experiment-plan.md": "121b12b7774665a2a66c6c5aae7f23e4fd269ddc80ac5e28103ed2c8400af43a",
+      "requirements-pytorch.lock": "27a60b5056a97fd70baa3951f4d4ac047b863ce1351d7033a5f2f1fff7c297a3",
+      "scripts/pytorch_experiment.py": "c113e0afac7f1fd152b3426e5be0db00928b12bed286fefccb23e7258325ae80",
+      "src/triptime/data.py": "040b60486b88b07236521bfd5dcda9e85294c9d082dc8c29faf639dde090c21b",
+      "src/triptime/download.py": "93425b11e52ce59bebb9cb499b6e8bbec111439ff63c15d606630d1d2b3a1b10",
+      "src/triptime/evaluation.py": "9d0a035f5ff627b2f574bc93b76e705a7c99eca751caacc873c40499690116ca",
+      "src/triptime/features.py": "0698ba6894d1a0874a3874c72a4cdca698f598858de0d0e8c789b8a84e74ec3b",
+      "src/triptime/models.py": "904661a21b98f85a3a9588b81aa6cf2d9437a4f9ba1c11038c318e6316776b44",
+      "src/triptime/neural.py": "f1f0b9c90d93ef5fc219df7cf4195cb19c0d0b43be7c2b3407d95e3454d9b81e"
+    },
+    "versions": {
+      "duckdb": "2.0.1",
+      "joblib": "1.6.0",
+      "mlflow": "3.18.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "python": "3.13.7",
+      "scikit-learn": "1.10.0",
+      "torch": "2.16.0+cpu"
+    }
+  },
+  "ranking": [
+    [
+      4.586271142984684,
+      20481,
+      "mlp_medium_regularized"
+    ],
+    [
+      4.635139538150507,
+      20481,
+      "mlp_medium"
+    ],
+    [
+      5.000378421800997,
+      7169,
+      "mlp_small"
+    ],
+    [
+      5.171125058336268,
+      7169,
+      "mlp_small_regularized"
+    ]
+  ],
+  "recorded_at_utc": "2026-12-23T01:57:49.199316+00:00",
+  "selected_config": "mlp_medium_regularized",
+  "selected_seed": 42,
+  "test_access": "not yet accessed by this experiment",
+  "training_refit_on_validation": false,
+  "validation_metadata": {
+    "source": {
+      "bytes": 62553128,
+      "sha256": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-05.parquet"
+    },
+    "split": {
+      "accepted_fraction": 0.9773034934703033,
+      "label_available_before": "2024-06-01",
+      "month": "2024-05",
+      "pickup_end_exclusive": "2024-06-01",
+      "pickup_start_inclusive": "2024-05-01",
+      "quality_counts": {
+        "accepted": 3639315,
+        "duration_out_of_scope": 43805,
+        "invalid_zone": 38701,
+        "label_after_split_boundary": 1979,
+        "outside_pickup_month": 33
+      },
+      "raw_rows": 3723833,
+      "sample_rows": 100000,
+      "schema": {
+        "Airport_fee": "DOUBLE",
+        "DOLocationID": "INTEGER",
+        "PULocationID": "INTEGER",
+        "RatecodeID": "BIGINT",
+        "VendorID": "INTEGER",
+        "congestion_surcharge": "DOUBLE",
+        "extra": "DOUBLE",
+        "fare_amount": "DOUBLE",
+        "improvement_surcharge": "DOUBLE",
+        "mta_tax": "DOUBLE",
+        "passenger_count": "BIGINT",
+        "payment_type": "BIGINT",
+        "store_and_fwd_flag": "VARCHAR",
+        "tip_amount": "DOUBLE",
+        "tolls_amount": "DOUBLE",
+        "total_amount": "DOUBLE",
+        "tpep_dropoff_datetime": "TIMESTAMP",
+        "tpep_pickup_datetime": "TIMESTAMP",
+        "trip_distance": "DOUBLE"
+      }
+    }
+  }
+}

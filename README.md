@@ -12,9 +12,67 @@ The project will demonstrate reproducible data processing, honest model evaluati
 
 ## Current status
 
-**Milestones 1-4 complete:** reproducible data processing, tracked models, final March evaluation, a FastAPI service, and Docker packaging. All 52 tests pass on Windows and Linux. The frozen model's container predictions match the saved examples. [GitHub Actions passed](https://github.com/Shittu24/triptime-ml-engineering/actions/runs/50220882326): lint, tests, failure detection, and synthetic container checks. Cloud deployment remains upcoming.
+**Milestones 1-4 and 7-10 complete:** reproducible data processing, tracked models, final March evaluation, a FastAPI service, Docker packaging, and a separate bounded PyTorch experiment. The original 52-test suite passed on Windows and Linux in milestone 4; the current optional PyTorch suite passes all 58 tests locally on Windows. The frozen model's container predictions match the saved examples. [Milestone 4 GitHub Actions passed](https://github.com/Shittu24/triptime-ml-engineering/actions/runs/50220882326): lint, tests, failure detection, and synthetic container checks. The new neural tests have not been verified in hosted CI. Cloud deployment remains deferred.
 
 See the [API guide](docs/api.md), [service benchmark and tests](reports/milestone-3/report.md), [model comparison](reports/milestone-2/report.md), [model card](docs/model-card.md), and [implementation milestones](docs/milestones.md).
+
+## Local browser demo
+
+From the triptime directory, use the [assistant environment and index](docs/assistant-workflow.md) with the frozen model and project reports already present.
+
+```powershell
+.\.venv-assistant\Scripts\python.exe -E scripts/frontend.py
+```
+
+Open [TripTime](http://127.0.0.1:8010/) once startup finishes. Stop with Ctrl+C. The single local server hosts the dashboard, predictor, assistant, evaluation and MLOps views. The assistant loads MiniLM on first use. The API indicator polls readiness every 30 seconds. Evaluation and rollback evidence comes from saved runs. Zone names come from the [NYC TLC lookup](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv) with the API limited to IDs 1 through 263.
+
+## Conversational assistant
+
+Open [TripTime chat](http://127.0.0.1:8010/#assistant) after starting the browser demo. Ask which model TripTime serves, then ask how accurate it is. Select New chat to clear the visible conversation and previous topic. The browser keeps up to 20 messages in memory and passes only the last documentation topic for simple follow-ups. The trip form uses the validated API and never asks the language model to estimate a duration.
+
+The chat pilot uses the existing assistant environment and a locally cached [FLAN-T5 Large](https://huggingface.co/google/flan-t5-large) snapshot at revision `0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a` (Apache 2.0). The model is outside Git. Startup requires the existing MiniLM assets and revised index. If the generator is unavailable, the app can still return cited excerpts. The original CLI remains available.
+
+See the [chat pilot evaluation](reports/milestone-10.6/report.md). The original 30-case result covers only the earlier retrieval workflow.
+
+## Next work
+
+Milestone 5 begins with repository checks, followed by a local Kubernetes exercise and a temporary Terraform-managed AWS deployment. Cloud resources require an agreed budget and runtime. Portfolio delivery and a whole-project study guide follow.
+
+The Docker runtime serves the prediction API and expects a trusted model mount. The browser and chat demo requires the separate assistant environment, local model files, index and reports. A fresh clone can run the core tests with synthetic fixtures. See the [repository audit](docs/repository-audit.md).
+
+## Local MLOps (milestone 10)
+
+**Completed locally December 24, 2026.** The release workflow rejected the neural candidate on two accuracy gates. Corruption of a disposable model copy triggered one alert after two consecutive HTTP 503 responses. Restoring release A and verifying all ten replay predictions took 11.42 seconds. The two configurations shared the same model. See the [evidence](reports/milestone-10/report.md) and [runbook](docs/mlops-workflow.md).
+
+## Grounded assistant (milestone 9)
+
+**Complete locally, December 24, 2026.** An extractive assistant returns versioned documentation excerpts with citations or makes one validated prediction API call. It reuses MiniLM embeddings, NumPy, LangChain Core and the fixed LangGraph workflow. The small language generator remains a learning artifact. All **77 assistant-environment tests pass**; the serving environment passes 52 tests with four optional modules skipped.
+
+Revision 1 passed **30/30 fresh final cases**: documentation **6/6**, exact API prediction parity **6/6**, and invalid/unsupported/injection cases **18/18**. Section-aware source windows keep related context together. The original **28/30 failed candidate** and its 4/6 documentation gate remain unchanged; its known failures became development regressions rather than being rescored as fresh tests. No tuning followed revision final access.
+
+These are small assistant-authored regression suites, not independent blind or real-user validation. Extra passages can be distracting, bounded excerpts may cut off later sentences, and wording filters can over-reject. This is extractive retrieval with a structured API tool, not generative RAG or a production release.
+
+See the [revision evidence](reports/milestone-9/revision-1/report.md), [preserved original result](reports/milestone-9/report.md), and [current local CLI](docs/assistant-workflow.md). The original API/model and earlier evidence remain unchanged.
+
+## Transformer learning lab (milestone 8)
+
+**Complete.** Detailed learning review will be covered in the planned whole-project study guide, as agreed with the user. An isolated CPU environment runs one pinned small instruction model and one sentence-embedding model. The exercise records tokens, padding/causal masks, attention, normalized embeddings, six generated answers, resource measurements and an offline replay. All 60 tests pass in this environment; the original serving suite passes 52 tests with two optional modules skipped.
+
+The small language model is **not suitable as a trusted assistant in this configuration**: it invented a live travel time and incorrectly described the serving model as neural. Of six fixed examples, review found two supported answers, one partial answer and three failures. This is a small learning exercise, not a reliability benchmark. The embedding example ranked the expected passage first for two of three queries. No prediction tool was called, and no model was promoted.
+
+See the [measured outputs and review](reports/milestone-8/report.md) and [walkthrough with learning questions](docs/transformers-workflow.md). Passing tests and deterministic generation do not imply factual correctness or owner mastery.
+
+## PyTorch experiment (milestone 7)
+
+Trained eight fixed CPU MLP runs using April 2024, selected a configuration using May, and evaluated the fixed seed-42 checkpoint on 100,000 accepted June trips only after selection was sealed. The comparison uses an April-refitted boosted model on identical rows and semantic features; it is separate from the original March benchmark below.
+
+| June model | MAE (minutes) | P90 absolute error (minutes) |
+|---|---:|---:|
+| Global median | 8.973 | 19.883 |
+| April-refitted boosting | **4.395** | **9.491** |
+| Selected PyTorch MLP | 4.467 | 9.560 |
+
+**Decision: retain boosting.** The neural candidate fails the predefined MAE and P90 proposal gates. The original serving artifact remains unchanged. The experiment demonstrates training loops, embeddings, deterministic checks, checkpointing, MLflow tracking, slice evaluation and measured CPU inference. June is now observed; no further tuning uses it. See the [full report](reports/milestone-7/report.md) and [isolated environment and learning walkthrough](docs/pytorch-workflow.md). This bounded result does not establish that all neural approaches would lose.
 
 ## Start with Docker
 
@@ -94,7 +152,7 @@ Source: [NYC TLC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-recor
 
 ## Planned stack
 
-Python, DuckDB/SQL, scikit-learn, FastAPI, pytest, MLflow, Docker, GitHub Actions, and AWS. Add dependencies at the milestone that needs them and record reproducible versions. Cloud resource selection and cost estimates will precede deployment.
+Python, DuckDB/SQL, scikit-learn, FastAPI, pytest, MLflow, Docker, GitHub Actions, and optional isolated CPU PyTorch. AWS remains planned. Add dependencies at the milestone that needs them and record reproducible versions. Cloud resource selection and cost estimates will precede deployment.
 
 ## Run locally
 

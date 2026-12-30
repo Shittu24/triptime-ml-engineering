@@ -1,0 +1,668 @@
+[
+  {
+    "id": "revision-1-0000",
+    "source": "docs/model-card.md",
+    "source_sha256": "4de279523e47cc447bcd0ad7b4ebe2aeb218a326dacbf332f2a8fe00146b7da1",
+    "section": "Identity and intended use",
+    "text": "Selected model: `hist_gradient_boosting_31`, a scikit-learn histogram gradient-boosted regressor with absolute-error loss. Artifact SHA-256: `e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24`. Local experiment: `213cefaae46efd68`.\n\nThis is an offline portfolio prototype for estimating taxi trip duration. It is not yet a production routing, dispatch, or guaranteed arrival-time system. The model estimates metered duration, not passenger waiting time. Zone-level endpoints do not identify exact street addresses.",
+    "source_start": 67,
+    "source_end": 596
+  },
+  {
+    "id": "revision-1-0001",
+    "source": "docs/model-card.md",
+    "source_sha256": "4de279523e47cc447bcd0ad7b4ebe2aeb218a326dacbf332f2a8fe00146b7da1",
+    "section": "Identity and intended use",
+    "text": "This is an offline portfolio prototype for estimating taxi trip duration. It is not yet a production routing, dispatch, or guaranteed arrival-time system. The model estimates metered duration, not passenger waiting time. Zone-level endpoints do not identify exact street addresses.",
+    "source_start": 315,
+    "source_end": 596
+  },
+  {
+    "id": "revision-1-0002",
+    "source": "docs/model-card.md",
+    "source_sha256": "4de279523e47cc447bcd0ad7b4ebe2aeb218a326dacbf332f2a8fe00146b7da1",
+    "section": "Training and inputs",
+    "text": "Training: 100,000 accepted January 2024 NYC TLC yellow taxi trips, sampled deterministically using seed 42. Validation: 100,000 February trips. Final test: 100,000 March trips, accessed only after selecting and freezing the January-fitted model. No refit on February.\n\nInputs are pickup_zone, dropoff_zone (the caller's intended destination), and pickup_at (NYC local timestamp). The saved pipeline computes departure hour/weekday and encodes zone categories. It ignores extra columns and excludes actual trip distance, fare, drop-off time, and duration labels from the feature set. Historical drop-off zones stand in for intended destinations, which is an imperfect proxy.\n\nThe route/time median alternative uses a 3-hour bucket and minimum five observations, with fallback from route/time to route to pickup zone to global median. The selected boosted model instead uses learned category splits; unseen zone categories follow the estimator's missing-category behavior, not the route baseline's fallback chain.",
+    "source_start": 622,
+    "source_end": 1633
+  },
+  {
+    "id": "revision-1-0003",
+    "source": "docs/model-card.md",
+    "source_sha256": "4de279523e47cc447bcd0ad7b4ebe2aeb218a326dacbf332f2a8fe00146b7da1",
+    "section": "Training and inputs",
+    "text": "The route/time median alternative uses a 3-hour bucket and minimum five observations, with fallback from route/time to route to pickup zone to global median. The selected boosted model instead uses learned category splits; unseen zone categories follow the estimator's missing-category behavior, not the route baseline's fallback chain.",
+    "source_start": 1297,
+    "source_end": 1633
+  },
+  {
+    "id": "revision-1-0004",
+    "source": "docs/model-card.md",
+    "source_sha256": "4de279523e47cc447bcd0ad7b4ebe2aeb218a326dacbf332f2a8fe00146b7da1",
+    "section": "Evaluation",
+    "text": "| Metric | February validation | March final test |\n|---|---:|---:|\n| MAE, minutes | 3.816 | 4.118 |\n| Median absolute error, minutes | 2.463 | 2.560 |\n| P90 absolute error, minutes | 8.068 | 8.947 |\n\nThe March global-median baseline MAE was 8.365 minutes: a 50.8% relative reduction. March selected-model MAE was 3.488 minutes on frequent routes, 4.968 on rare routes, and 13.021 on routes unseen in the January sample. On unseen routes, the P90 absolute error was 30.109 minutes. These group definitions refer to training-sample frequency, not city-wide demand.",
+    "source_start": 1650,
+    "source_end": 2213
+  },
+  {
+    "id": "revision-1-0005",
+    "source": "docs/model-card.md",
+    "source_sha256": "4de279523e47cc447bcd0ad7b4ebe2aeb218a326dacbf332f2a8fe00146b7da1",
+    "section": "Evaluation",
+    "text": "The March global-median baseline MAE was 8.365 minutes: a 50.8% relative reduction. March selected-model MAE was 3.488 minutes on frequent routes, 4.968 on rare routes, and 13.021 on routes unseen in the January sample. On unseen routes, the P90 absolute error was 30.109 minutes. These group definitions refer to training-sample frequency, not city-wide demand.",
+    "source_start": 1851,
+    "source_end": 2213
+  },
+  {
+    "id": "revision-1-0006",
+    "source": "docs/model-card.md",
+    "source_sha256": "4de279523e47cc447bcd0ad7b4ebe2aeb218a326dacbf332f2a8fe00146b7da1",
+    "section": "Limits and exclusions",
+    "text": "- Evaluations retain known zone IDs 1-263 and observed durations of 1-120 minutes. Actual duration is unknown at request time, so measured accuracy is conditional on a target-based scope restriction.\n- Naive timestamps cannot reliably disambiguate DST transition hours. The pipeline conservatively excludes entire transition dates at either trip endpoint, and inference rejects departures on those dates. March retained 94.96% of raw records; 106,527 records were attributed to the DST exclusion.\n- Data covers only three consecutive 2024 months. It does not establish year-round or present-day accuracy. The increase in March error is not a causal diagnosis of drift.\n- No live traffic, weather, road network, precise address, or recent-trip feature is used. Unfamiliar and sparse routes remain weak areas.\n- No calibrated uncertainty interval, subgroup fairness study, production load test, or model monitoring has been completed. Milestone 3 adds a local HTTP benchmark and tested API; these are not production load-test results.\n- March has now been evaluated. Future model selection must use a new untouched final holdout.",
+    "source_start": 2241,
+    "source_end": 3368
+  },
+  {
+    "id": "revision-1-0007",
+    "source": "docs/model-card.md",
+    "source_sha256": "4de279523e47cc447bcd0ad7b4ebe2aeb218a326dacbf332f2a8fe00146b7da1",
+    "section": "Reproduction and ownership",
+    "text": "See [model workflow](model-workflow.md), [predeclared experiment plan](model-plan.md), and [aggregate evidence](../reports/milestone-2/report.md). Model binaries include preprocessing and are logged as MLflow artifacts; source snapshots, data manifests, dependency pins, parameters, and code hashes accompany them. Local joblib artifacts must be trusted before loading. This milestone does not include a model registry or production release.\n\nData is supplied through the [NYC TLC trip-record page](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page); original vendor accuracy limitations and [data decisions](data-decisions.md) apply. TripTime is independent of NYC/TLC.",
+    "source_start": 3401,
+    "source_end": 4082
+  },
+  {
+    "id": "revision-1-0008",
+    "source": "docs/model-card.md",
+    "source_sha256": "4de279523e47cc447bcd0ad7b4ebe2aeb218a326dacbf332f2a8fe00146b7da1",
+    "section": "Reproduction and ownership",
+    "text": "Data is supplied through the [NYC TLC trip-record page](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page); original vendor accuracy limitations and [data decisions](data-decisions.md) apply. TripTime is independent of NYC/TLC.",
+    "source_start": 3844,
+    "source_end": 4082
+  },
+  {
+    "id": "revision-1-0009",
+    "source": "docs/model-card.md",
+    "source_sha256": "4de279523e47cc447bcd0ad7b4ebe2aeb218a326dacbf332f2a8fe00146b7da1",
+    "section": "Serving status after milestone 3",
+    "text": "The identical frozen model is now available through a local FastAPI service; its weights and feature pipeline have not changed. The API validates requests more strictly, exposes the model hash, rejects unsupported inputs, and reports readiness failures explicitly. See [API documentation](api.md) and [local benchmark evidence](../reports/milestone-3/report.md). There is still no public deployment, authentication, or live traffic integration.",
+    "source_start": 4121,
+    "source_end": 4565
+  },
+  {
+    "id": "revision-1-0010",
+    "source": "docs/data-decisions.md",
+    "source_sha256": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "section": "Source and attribution",
+    "text": "NYC Taxi and Limousine Commission (TLC), yellow taxi trip records, January and February 2024. Accessed December 17, 2026 through the official [trip-record page](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page). Download URLs and SHA-256 checksums are saved in each run manifest. The [yellow taxi dictionary](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf) defines meter engagement/disengagement timestamps and pickup/drop-off zones; its current revision also contains fields absent from these older files.",
+    "source_start": 73,
+    "source_end": 629
+  },
+  {
+    "id": "revision-1-0011",
+    "source": "docs/data-decisions.md",
+    "source_sha256": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "section": "Source and attribution",
+    "text": "The TLC states that vendors supplied the data and does not warrant its accuracy. See the source page and [NYC terms of use](https://www.nyc.gov/main/terms-of-use) for applicable notices and conditions. We do not assert a blanket public-domain or CC license. This repository contains code and aggregate results; raw and processed trip-level data stay local and are not redistributed. TripTime is independent of the TLC and City of New York.",
+    "source_start": 631,
+    "source_end": 1070
+  },
+  {
+    "id": "revision-1-0012",
+    "source": "docs/data-decisions.md",
+    "source_sha256": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "section": "Prediction and target",
+    "text": "Predict duration in minutes from pickup zone, caller-supplied destination zone, departure hour, and ISO weekday (Monday=1). Historical drop-off zone is a proxy for the caller's intended destination; the data cannot establish whether riders changed their destination. The global baseline uses no input features and predicts the median training duration.\n\n`duration_minutes` is strictly a label. `source_row` and `pickup_at` are lineage/split metadata. The feature allowlist is `FEATURE_COLUMNS` in `data.py`. Downstream models must select that list rather than treating every numeric column as a feature. Fare, actual distance, and drop-off timestamp are never retained as candidate features.",
+    "source_start": 1098,
+    "source_end": 1789
+  },
+  {
+    "id": "revision-1-0013",
+    "source": "docs/data-decisions.md",
+    "source_sha256": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "section": "Prediction and target",
+    "text": "`duration_minutes` is strictly a label. `source_row` and `pickup_at` are lineage/split metadata. The feature allowlist is `FEATURE_COLUMNS` in `data.py`. Downstream models must select that list rather than treating every numeric column as a feature. Fare, actual distance, and drop-off timestamp are never retained as candidate features.",
+    "source_start": 1452,
+    "source_end": 1789
+  },
+  {
+    "id": "revision-1-0014",
+    "source": "docs/data-decisions.md",
+    "source_sha256": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "section": "Frozen initial filters",
+    "text": "Apply these rules in order; each rejected row is counted under only its first failure:\n\n1. Reject missing pickup or drop-off timestamps.\n2. Reject pickups outside the named file's calendar month (start inclusive, next month exclusive).\n3. Reject drop-offs at or beyond the next month boundary so training labels are available at the split point.\n4. Reject trips with either endpoint on a NYC daylight-saving transition date. Naive local timestamps lack enough information to reliably resolve transition-hour ambiguity. Excluding whole transition dates is intentionally conservative. Only 2007+ US rules are supported. January/February 2024 have no such dates.\n5. Reject null zone IDs or IDs outside 1\u2013263. IDs 264/265 are not treated as usable geographic destinations. Zone 1 (Newark) remains included; this is a TLC-zone service, not a strict city-boundary filter.\n6. Restrict the target population to trips lasting 1\u2013120 minutes inclusive. Trips outside this window are out of this initial model's scope, not proven erroneous.",
+    "source_start": 1818,
+    "source_end": 2846
+  },
+  {
+    "id": "revision-1-0015",
+    "source": "docs/data-decisions.md",
+    "source_sha256": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "section": "Frozen initial filters",
+    "text": "1. Reject missing pickup or drop-off timestamps.\n2. Reject pickups outside the named file's calendar month (start inclusive, next month exclusive).\n3. Reject drop-offs at or beyond the next month boundary so training labels are available at the split point.\n4. Reject trips with either endpoint on a NYC daylight-saving transition date. Naive local timestamps lack enough information to reliably resolve transition-hour ambiguity. Excluding whole transition dates is intentionally conservative. Only 2007+ US rules are supported. January/February 2024 have no such dates.\n5. Reject null zone IDs or IDs outside 1\u2013263. IDs 264/265 are not treated as usable geographic destinations. Zone 1 (Newark) remains included; this is a TLC-zone service, not a strict city-boundary filter.\n6. Restrict the target population to trips lasting 1\u2013120 minutes inclusive. Trips outside this window are out of this initial model's scope, not proven erroneous.",
+    "source_start": 1906,
+    "source_end": 2846
+  },
+  {
+    "id": "revision-1-0016",
+    "source": "docs/data-decisions.md",
+    "source_sha256": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "section": "Frozen initial filters",
+    "text": "The target-based duration filter narrows reported performance: at request time we cannot know whether a real trip will be outside this window. Metrics are conditional on this scope and are not all-trip accuracy claims. Filters were selected before inspecting baseline metrics. Future scope changes require a separately identified experiment.\n\nThere is no reliable trip identifier in the selected fields. We retain source records, including equal-looking records that may represent distinct trips. The immutable source checksum plus physical row number provides lineage; it does not prove real-world uniqueness. Reruns replace neither sources nor prior runs and do not append duplicate data.",
+    "source_start": 2848,
+    "source_end": 3538
+  },
+  {
+    "id": "revision-1-0017",
+    "source": "docs/data-decisions.md",
+    "source_sha256": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "section": "Frozen initial filters",
+    "text": "There is no reliable trip identifier in the selected fields. We retain source records, including equal-looking records that may represent distinct trips. The immutable source checksum plus physical row number provides lineage; it does not prove real-world uniqueness. Reruns replace neither sources nor prior runs and do not append duplicate data.",
+    "source_start": 3191,
+    "source_end": 3538
+  },
+  {
+    "id": "revision-1-0018",
+    "source": "docs/data-decisions.md",
+    "source_sha256": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "section": "Sampling and split policy",
+    "text": "Validate the complete file first. Rank accepted rows by `MD5(seed:physical_source_row)` with the row number as a tie-break, and take at most 100,000 per month with seed 42. This is deterministic for fixed source bytes and independent of parallel scan order. Sampling is for local development; no claim is made that every route is represented. Reproducibility includes pinned DuckDB and recorded Python versions.\n\nTrain on January and evaluate on February. Fit the median and route-frequency groups using January only. Rare routes have 1\u201319 occurrences in the training sample; frequent routes have at least 20; unseen routes have none. The group definition is descriptive, not a tuned prediction rule. March was reserved at milestone 1 and is not downloaded by the default baseline command. At milestone 2 it was evaluated through the separate frozen-model test command; it is now an observed holdout.",
+    "source_start": 3570,
+    "source_end": 4470
+  },
+  {
+    "id": "revision-1-0019",
+    "source": "docs/data-decisions.md",
+    "source_sha256": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "section": "Sampling and split policy",
+    "text": "Train on January and evaluate on February. Fit the median and route-frequency groups using January only. Rare routes have 1\u201319 occurrences in the training sample; frequent routes have at least 20; unseen routes have none. The group definition is descriptive, not a tuned prediction rule. March was reserved at milestone 1 and is not downloaded by the default baseline command. At milestone 2 it was evaluated through the separate frozen-model test command; it is now an observed holdout.",
+    "source_start": 3983,
+    "source_end": 4470
+  },
+  {
+    "id": "revision-1-0020",
+    "source": "docs/data-decisions.md",
+    "source_sha256": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "section": "Failure handling and reproducibility",
+    "text": "Downloads stream to temporary files, retry transient failures up to three times, and validate content length when present. Source receipts contain URLs, byte counts, and SHA-256 hashes. Cached bytes are rehashed before use. Incomplete or changed caches fail explicitly. These hashes detect changes relative to the first download; they are not publisher-provided authenticity checks. To adopt a revised source, preserve the old run and use a separate data directory.\n\nThe pipeline rejects incompatible required-column types instead of silently converting bad data. A workspace lock prevents concurrent writers. Derived files are staged and published together after successful evaluation. The run ID depends on source hashes, configuration, code fingerprint, and runtime versions. Repeating the same run verifies output checksums and reuses it. A crash may leave a stale lock; check that no pipeline is running before removing that specific lock file.",
+    "source_start": 4513,
+    "source_end": 5462
+  },
+  {
+    "id": "revision-1-0021",
+    "source": "docs/data-decisions.md",
+    "source_sha256": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "section": "Failure handling and reproducibility",
+    "text": "The pipeline rejects incompatible required-column types instead of silently converting bad data. A workspace lock prevents concurrent writers. Derived files are staged and published together after successful evaluation. The run ID depends on source hashes, configuration, code fingerprint, and runtime versions. Repeating the same run verifies output checksums and reuses it. A crash may leave a stale lock; check that no pipeline is running before removing that specific lock file.\n\nTests use synthetic local Parquet files and mocked HTTP responses. They cover filtering, duration precision, split leakage, DST dates, sampling stability, training-only fitting, download retries, cache tampering, and whole-pipeline reuse. Pytest temporary files live under `.pytest_cache/tmp` because the machine's shared pytest temp directory was not writable.",
+    "source_start": 4980,
+    "source_end": 5825
+  },
+  {
+    "id": "revision-1-0022",
+    "source": "docs/data-decisions.md",
+    "source_sha256": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "section": "Failure handling and reproducibility",
+    "text": "Tests use synthetic local Parquet files and mocked HTTP responses. They cover filtering, duration precision, split leakage, DST dates, sampling stability, training-only fitting, download retries, cache tampering, and whole-pipeline reuse. Pytest temporary files live under `.pytest_cache/tmp` because the machine's shared pytest temp directory was not writable.",
+    "source_start": 5464,
+    "source_end": 5825
+  },
+  {
+    "id": "revision-1-0023",
+    "source": "docs/api.md",
+    "source_sha256": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+    "section": "Start locally",
+    "text": "Use the project virtual environment and trusted milestone 2 artifact. In PowerShell, from the project root:\n\n```powershell\n$env:TRIPTIME_EXPERIMENT_DIR = (Resolve-Path artifacts/experiments/213cefaae46efd68).Path\n.\\.venv\\Scripts\\python.exe -m uvicorn triptime.api:create_app --factory --host 127.0.0.1 --port 8000 --workers 1 --no-access-log\n```\n\nOpen http://127.0.0.1:8000/docs for the interactive API documentation. OpenAPI is at `/openapi.json`. Stop the server with Ctrl+C. The service is local-only by default and has no authentication or TLS; public deployment is a later milestone. Only local artifacts created by this project should be trusted and loaded.",
+    "source_start": 40,
+    "source_end": 703
+  },
+  {
+    "id": "revision-1-0024",
+    "source": "docs/api.md",
+    "source_sha256": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+    "section": "Start locally",
+    "text": "Open http://127.0.0.1:8000/docs for the interactive API documentation. OpenAPI is at `/openapi.json`. Stop the server with Ctrl+C. The service is local-only by default and has no authentication or TLS; public deployment is a later milestone. Only local artifacts created by this project should be trusted and loaded.\n\nThe environment variable is read once at startup. The service verifies source compatibility, dependency versions, artifact checksums, and a smoke prediction before becoming ready. It does not train, download data, or contact a remote tracking server. Model replacement requires a restart; there is no hot reload.",
+    "source_start": 387,
+    "source_end": 1017
+  },
+  {
+    "id": "revision-1-0025",
+    "source": "docs/api.md",
+    "source_sha256": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+    "section": "Start locally",
+    "text": "The environment variable is read once at startup. The service verifies source compatibility, dependency versions, artifact checksums, and a smoke prediction before becoming ready. It does not train, download data, or contact a remote tracking server. Model replacement requires a restart; there is no hot reload.",
+    "source_start": 705,
+    "source_end": 1017
+  },
+  {
+    "id": "revision-1-0026",
+    "source": "docs/api.md",
+    "source_sha256": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+    "section": "Endpoints",
+    "text": "| Method and route | Behavior |\n|---|---|\n| `GET /health` | Process liveness, even when a model cannot load |\n| `GET /ready` | 200 only after successful model initialization; otherwise 503 |\n| `GET /model` | Frozen model identity, version hash, input contract, limits, and scope |\n| `POST /predict` | Predict one trip; return minutes, model name/hash, and request ID |\n| `POST /predict/batch` | Predict 1-100 trips in input order; validation is all-or-nothing |\n\nEach HTTP response carries `X-Request-ID` and `X-Process-Time-Ms`. The latter is server middleware elapsed time, not end-to-end client latency. Request logs contain a generated ID, method, matched route, status, and duration; request bodies and query strings are not logged by this middleware. The example startup command disables Uvicorn's separate access log.",
+    "source_start": 1033,
+    "source_end": 1857
+  },
+  {
+    "id": "revision-1-0027",
+    "source": "docs/api.md",
+    "source_sha256": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+    "section": "Endpoints",
+    "text": "Each HTTP response carries `X-Request-ID` and `X-Process-Time-Ms`. The latter is server middleware elapsed time, not end-to-end client latency. Request logs contain a generated ID, method, matched route, status, and duration; request bodies and query strings are not logged by this middleware. The example startup command disables Uvicorn's separate access log.",
+    "source_start": 1496,
+    "source_end": 1857
+  },
+  {
+    "id": "revision-1-0028",
+    "source": "docs/api.md",
+    "source_sha256": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+    "section": "Request examples",
+    "text": "Single trip:\n\n```json\n{\"pickup_zone\":161,\"dropoff_zone\":236,\"pickup_at\":\"2024-04-15T08:30:00\"}\n```\n\nBatch:\n\n```json\n{\"trips\":[\n  {\"pickup_zone\":161,\"dropoff_zone\":236,\"pickup_at\":\"2024-04-15T08:30:00\"},\n  {\"pickup_zone\":132,\"dropoff_zone\":161,\"pickup_at\":\"2024-04-15T17:00:00\"}\n]}\n```\n\nPowerShell request, in another terminal:",
+    "source_start": 1880,
+    "source_end": 2206
+  },
+  {
+    "id": "revision-1-0029",
+    "source": "docs/api.md",
+    "source_sha256": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+    "section": "Request examples",
+    "text": "PowerShell request, in another terminal:\n\n```powershell\n$tripRequest = '{\"pickup_zone\":161,\"dropoff_zone\":236,\"pickup_at\":\"2024-04-15T08:30:00\"}'\nInvoke-RestMethod -Uri http://127.0.0.1:8000/predict -Method Post -ContentType application/json -Body $tripRequest\n```\n\nZone fields must be JSON integers 1-263; booleans, numeric strings, unknown zone IDs, and fractional numbers are rejected. `dropoff_zone` means intended destination. Timestamps require an ISO string with `T`, a year from 2007 through 2099, and no timezone suffix/offset. They represent NYC local wall time. Numeric epochs, date-only values, nonexistent/ambiguous DST transition dates, missing fields, and extra fields are rejected. The API is deliberately stricter about extra fields than the underlying training transformer.",
+    "source_start": 2166,
+    "source_end": 2957
+  },
+  {
+    "id": "revision-1-0030",
+    "source": "docs/api.md",
+    "source_sha256": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+    "section": "Request examples",
+    "text": "Zone fields must be JSON integers 1-263; booleans, numeric strings, unknown zone IDs, and fractional numbers are rejected. `dropoff_zone` means intended destination. Timestamps require an ISO string with `T`, a year from 2007 through 2099, and no timezone suffix/offset. They represent NYC local wall time. Numeric epochs, date-only values, nonexistent/ambiguous DST transition dates, missing fields, and extra fields are rejected. The API is deliberately stricter about extra fields than the underlying training transformer.\n\nThe API rejects the entire NYC DST transition date, matching the initial modeling scope. The saved pipeline still derives features; API validation does not replace or duplicate model feature engineering. Predictions are not clipped or rounded to claim extra accuracy. See [the model card](model-card.md) for conditional 1-120 minute evaluation scope and unseen-route limitations.",
+    "source_start": 2432,
+    "source_end": 3338
+  },
+  {
+    "id": "revision-1-0031",
+    "source": "docs/api.md",
+    "source_sha256": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+    "section": "Request examples",
+    "text": "The API rejects the entire NYC DST transition date, matching the initial modeling scope. The saved pipeline still derives features; API validation does not replace or duplicate model feature engineering. Predictions are not clipped or rounded to claim extra accuracy. See [the model card](model-card.md) for conditional 1-120 minute evaluation scope and unseen-route limitations.",
+    "source_start": 2959,
+    "source_end": 3338
+  },
+  {
+    "id": "revision-1-0032",
+    "source": "docs/api.md",
+    "source_sha256": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+    "section": "Failure and capacity behavior",
+    "text": "- Invalid inputs: 422 with field-level errors; error responses omit the original body values.\n- Bodies larger than 256 KiB: 413, including chunked requests without Content-Length.\n- Missing, corrupted, or incompatible artifacts: startup logs the diagnostic; readiness, metadata, and prediction return 503. Liveness stays 200. Fix configuration/artifacts and restart.\n- Unexpected prediction failure or non-finite output: 500, then the model is marked unavailable and readiness returns 503. Restart after investigating. Public responses omit internal stack traces and paths.\n- Four inference requests at most may be outstanding per process (one executing, up to three queued). Excess requests return 503 with `Retry-After: 1`.\n- CPU inference runs in one executor thread with two native computation threads. The event loop remains available for health checks. A disconnected caller does not prematurely release the inference slot while CPU work continues.\n- A batch counts as one outstanding request. Large batches can delay single predictions; the cap limits that tradeoff, but this is not a fairness or SLA guarantee.",
+    "source_start": 3374,
+    "source_end": 4492
+  },
+  {
+    "id": "revision-1-0033",
+    "source": "docs/api.md",
+    "source_sha256": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+    "section": "Verification and benchmarking",
+    "text": "```powershell\n.\\.venv\\Scripts\\python.exe -m pytest -q\n.\\.venv\\Scripts\\python.exe scripts/benchmark_api.py --experiment artifacts/experiments/213cefaae46efd68\n```\n\nThe benchmark creates its own temporary loopback Uvicorn process, checks HTTP predictions against the frozen artifact, measures warm single/batch workloads, writes evidence under `reports/milestone-3/`, then stops its owned server. It does not leave a public or background service running. See `benchmark.json` for hardware, runtime, exact request counts, concurrency, warmups, model/source hashes, and latency definitions. The load is repeated synthetic examples and does not represent production traffic. It does not re-evaluate or tune model accuracy against March.",
+    "source_start": 4528,
+    "source_end": 5259
+  },
+  {
+    "id": "revision-1-0034",
+    "source": "docs/api.md",
+    "source_sha256": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+    "section": "Verification and benchmarking",
+    "text": "The benchmark creates its own temporary loopback Uvicorn process, checks HTTP predictions against the frozen artifact, measures warm single/batch workloads, writes evidence under `reports/milestone-3/`, then stops its owned server. It does not leave a public or background service running. See `benchmark.json` for hardware, runtime, exact request counts, concurrency, warmups, model/source hashes, and latency definitions. The load is repeated synthetic examples and does not represent production traffic. It does not re-evaluate or tune model accuracy against March.",
+    "source_start": 4691,
+    "source_end": 5259
+  },
+  {
+    "id": "revision-1-0035",
+    "source": "docs/container-ci.md",
+    "source_sha256": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+    "section": "Start from the Projects folder",
+    "text": "These commands work from the parent `Projects` directory, where the `triptime` folder lives:\n\n```powershell\ndocker compose -f .\\triptime\\compose.yaml up --build -d\ndocker compose -f .\\triptime\\compose.yaml ps\n```\n\nOpen http://127.0.0.1:8000/docs. If the earlier Python/Uvicorn process still uses port 8000, stop it first or set `$env:TRIPTIME_PORT = '8001'` before the Compose command and use port 8001. To stop only this Compose project:\n\n```powershell\ndocker compose -f .\\triptime\\compose.yaml down\n```",
+    "source_start": 85,
+    "source_end": 589
+  },
+  {
+    "id": "revision-1-0036",
+    "source": "docs/container-ci.md",
+    "source_sha256": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+    "section": "Start from the Projects folder",
+    "text": "```powershell\ndocker compose -f .\\triptime\\compose.yaml down\n```\n\nFrom inside `triptime`, the shorter `docker compose up --build -d` works. Compose resolves the default model path relative to its own file, so it does not depend on PowerShell's current directory. `TRIPTIME_MODEL_DIR` can point to another trusted artifact directory. The default frozen model is local and Git-ignored; fresh clones need either an independently reproduced model or a synthetic smoke artifact for packaging verification.",
+    "source_start": 525,
+    "source_end": 1025
+  },
+  {
+    "id": "revision-1-0037",
+    "source": "docs/container-ci.md",
+    "source_sha256": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+    "section": "Start from the Projects folder",
+    "text": "From inside `triptime`, the shorter `docker compose up --build -d` works. Compose resolves the default model path relative to its own file, so it does not depend on PowerShell's current directory. `TRIPTIME_MODEL_DIR` can point to another trusted artifact directory. The default frozen model is local and Git-ignored; fresh clones need either an independently reproduced model or a synthetic smoke artifact for packaging verification.",
+    "source_start": 591,
+    "source_end": 1025
+  },
+  {
+    "id": "revision-1-0038",
+    "source": "docs/container-ci.md",
+    "source_sha256": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+    "section": "Image design",
+    "text": "- The official Python 3.13.7 slim Debian base is pinned by digest to match the frozen model's Python version. Numerical/ML dependency versions are preserved across Windows and Linux.\n- `requirements-linux.lock` omits Windows-only pywin32 and includes the compatible Linux-only Gunicorn dependency required by MLflow. `pip check` validates package metadata during builds. Native `libgomp1` supplies OpenMP support.\n- The runtime runs as UID/GID 10001, with an externally mounted read-only model directory. Source code is installed into an immutable container filesystem. The image does not bake in real model binaries, taxi data, `.env` files, local environments, or reports; the build context is allowlisted.\n- Compose and smoke checks use a read-only root filesystem, temporary `/tmp`, dropped capabilities, no-new-privileges, two CPUs, and a 2 GiB memory limit. Loopback port binding keeps this local by default.\n- Docker health checks call `/ready`. A missing or",
+    "source_start": 1044,
+    "source_end": 2009
+  },
+  {
+    "id": "revision-1-0039",
+    "source": "docs/container-ci.md",
+    "source_sha256": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+    "section": "Image design",
+    "text": "corrupted model keeps `/health` alive but `/ready` and predictions unavailable.\n- The `checks` build target adds test and lint tools and uses synthetic fixtures. The default build target produces the non-root runtime. There is no registry push or deployment in this milestone.\n\nDependency versions and the base digest are pinned, but package hashes and Debian repository snapshots are not: this is not a claim of byte-for-byte reproducible builds. The runtime currently includes the full MLflow stack because artifact loading shares that environment with training. Splitting out a smaller serving-only environment is future work, not a prerequisite for this capstone.",
+    "source_start": 2010,
+    "source_end": 2677
+  },
+  {
+    "id": "revision-1-0040",
+    "source": "docs/container-ci.md",
+    "source_sha256": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+    "section": "Image design",
+    "text": "Dependency versions and the base digest are pinned, but package hashes and Debian repository snapshots are not: this is not a claim of byte-for-byte reproducible builds. The runtime currently includes the full MLflow stack because artifact loading shares that environment with training. Splitting out a smaller serving-only environment is future work, not a prerequisite for this capstone.",
+    "source_start": 2288,
+    "source_end": 2677
+  },
+  {
+    "id": "revision-1-0041",
+    "source": "docs/container-ci.md",
+    "source_sha256": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+    "section": "Run the same checks locally",
+    "text": "From `triptime`:\n\n```powershell\ndocker build --target checks -t triptime:checks .\ndocker run --rm triptime:checks\ndocker build --target runtime -t triptime:local .\n.\\.venv\\Scripts\\python.exe scripts/container_smoke.py\n```\n\nThe smoke driver creates and removes uniquely named containers. It generates a small synthetic median model, then checks healthy startup, single/batch predictions, invalid-input rejection, non-root UID, read-only mounts, and missing/corrupted artifact behavior. It does not download taxi data or leave a server running.\n\nTo check the actual frozen artifact against its earlier HTTP predictions:",
+    "source_start": 2711,
+    "source_end": 3328
+  },
+  {
+    "id": "revision-1-0042",
+    "source": "docs/container-ci.md",
+    "source_sha256": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+    "section": "Run the same checks locally",
+    "text": "To check the actual frozen artifact against its earlier HTTP predictions:\n\n```powershell\n.\\.venv\\Scripts\\python.exe scripts/container_smoke.py --artifact artifacts/experiments/213cefaae46efd68 --expected reports/milestone-3/example-response.json --output reports/milestone-4/real-model-container.json\n```\n\nHost checks are also available with `python scripts/ci_check.py`. Ruff checks syntax, undefined names and selected error classes, plus unused imports. One narrow existing unused-import exemption preserves the byte-identical `models.py` required by the frozen prediction-code hash; it does not exempt new modules.",
+    "source_start": 3255,
+    "source_end": 3873
+  },
+  {
+    "id": "revision-1-0043",
+    "source": "docs/container-ci.md",
+    "source_sha256": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+    "section": "Run the same checks locally",
+    "text": "Host checks are also available with `python scripts/ci_check.py`. Ruff checks syntax, undefined names and selected error classes, plus unused imports. One narrow existing unused-import exemption preserves the byte-identical `models.py` required by the frozen prediction-code hash; it does not exempt new modules.",
+    "source_start": 3561,
+    "source_end": 3873
+  },
+  {
+    "id": "revision-1-0044",
+    "source": "docs/container-ci.md",
+    "source_sha256": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+    "section": "GitHub Actions",
+    "text": "`.github/workflows/ci.yml` runs on pushes, pull requests, and manual dispatch. It builds the Linux checks image, runs the shared lint/test gate, verifies the gate rejects an intentional failed test in an isolated copy, builds the runtime image, and performs synthetic container smoke checks. It uploads JUnit and JSON evidence for 14 days, even on failures. Third-party actions are pinned by commit, permissions are read-only, and obsolete runs on the same ref are cancelled.\n\nThe workflow requires no secrets, no cloud account, and no committed model binary. The synthetic artifact proves packaging and inference wiring, not model accuracy. The real model is verified locally and its aggregate evidence can be committed separately.",
+    "source_start": 3894,
+    "source_end": 4626
+  },
+  {
+    "id": "revision-1-0045",
+    "source": "docs/container-ci.md",
+    "source_sha256": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+    "section": "GitHub Actions",
+    "text": "The workflow requires no secrets, no cloud account, and no committed model binary. The synthetic artifact proves packaging and inference wiring, not model accuracy. The real model is verified locally and its aggregate evidence can be committed separately.\n\n`scripts/prove_ci_failure.py` copies source/tests into its own temporary directory, adds one failing assertion, runs the actual CI entrypoint, and succeeds only if that gate rejects it. The original tests remain unchanged. Local evidence and hosted evidence are preserved separately. [Run 50220882326](https://github.com/Shittu24/triptime-ml-engineering/actions/runs/50220882326) passed on source commit `30e41972e0c188c9f7a3a1b0a4f2646b8edf85f2`. See [milestone results](../reports/milestone-4/report.md).",
+    "source_start": 4371,
+    "source_end": 5134
+  },
+  {
+    "id": "revision-1-0046",
+    "source": "docs/container-ci.md",
+    "source_sha256": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+    "section": "GitHub Actions",
+    "text": "`scripts/prove_ci_failure.py` copies source/tests into its own temporary directory, adds one failing assertion, runs the actual CI entrypoint, and succeeds only if that gate rejects it. The original tests remain unchanged. Local evidence and hosted evidence are preserved separately. [Run 50220882326](https://github.com/Shittu24/triptime-ml-engineering/actions/runs/50220882326) passed on source commit `30e41972e0c188c9f7a3a1b0a4f2646b8edf85f2`. See [milestone results](../reports/milestone-4/report.md).",
+    "source_start": 4628,
+    "source_end": 5134
+  },
+  {
+    "id": "revision-1-0047",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Milestone 7: bounded PyTorch experiment",
+    "text": "Completed December 22, 2026 (local date).",
+    "source_start": 43,
+    "source_end": 84
+  },
+  {
+    "id": "revision-1-0048",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Decision",
+    "text": "Retain boosting. The selected neural model does not meet every predefined proposal gate.\n\nJune MAE: neural **4.467 min**, refitted boosting **4.395 min**. Neural MAE changed by +1.6% relative to boosting. The original January-trained API artifact is unchanged.",
+    "source_start": 99,
+    "source_end": 359
+  },
+  {
+    "id": "revision-1-0049",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Decision",
+    "text": "June MAE: neural **4.467 min**, refitted boosting **4.395 min**. Neural MAE changed by +1.6% relative to boosting. The original January-trained API artifact is unchanged.",
+    "source_start": 189,
+    "source_end": 359
+  },
+  {
+    "id": "revision-1-0050",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Capability and roadmap fit",
+    "text": "Built a CPU PyTorch regression training loop with zone embeddings, autograd/Adam, early stopping, deterministic seeds and portable checkpoints. This maps to roadmap Stage 4, reuses Stage 2 evaluation, prior DuckDB/SQL skills, and existing Stage 7 MLflow/testing practices. No additional data-engineering curriculum or cloud service was introduced.",
+    "source_start": 392,
+    "source_end": 739
+  },
+  {
+    "id": "revision-1-0051",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Frozen protocol and access order",
+    "text": "The user confirmed no prior exploration outside this workspace. The April-May-June protocol and implementation were fixed before April access; the April preparation record captures their hashes. A 10,000-row April-only two-epoch pilot fixed the common 50-epoch ceiling before May access. Four configurations, two seeds each; 30 minutes per run and four hours total maximum. All eight runs completed within limits. No extra configurations were tried.\n\nSelection sealed: `2026-12-23T01:57:49.199316+00:00`. June access began: `2026-12-23T01:58:19.777264+00:00`. Selection used mean May MAE across seeds, then parameter count and name for ties; the primary neural checkpoint always uses seed 42. Weights and vocabularies use April only. June was evaluated once after selection; it is now observed and cannot be reused for tuning.",
+    "source_start": 778,
+    "source_end": 1604
+  },
+  {
+    "id": "revision-1-0052",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Frozen protocol and access order",
+    "text": "Selection sealed: `2026-12-23T01:57:49.199316+00:00`. June access began: `2026-12-23T01:58:19.777264+00:00`. Selection used mean May MAE across seeds, then parameter count and name for ties; the primary neural checkpoint always uses seed 42. Weights and vocabularies use April only. June was evaluated once after selection; it is now observed and cannot be reused for tuning.\n\n| Split | Raw rows | Accepted | Sample |\n| --- | --- | --- | --- |\n| April training | 3,514,289 | 3,437,704 | 100,000 |\n| May validation | 3,723,833 | 3,639,315 | 100,000 |\n| June final test | 3,539,193 | 3,457,473 | 100,000 |",
+    "source_start": 1229,
+    "source_end": 1832
+  },
+  {
+    "id": "revision-1-0053",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Frozen protocol and access order",
+    "text": "| Split | Raw rows | Accepted | Sample |\n| --- | --- | --- | --- |\n| April training | 3,514,289 | 3,437,704 | 100,000 |\n| May validation | 3,723,833 | 3,639,315 | 100,000 |\n| June final test | 3,539,193 | 3,457,473 | 100,000 |\n\nExisting quality rules and deterministic sampling seed 42 are unchanged. Four semantic inputs: pickup zone, destination zone, departure hour and weekday. The comparison refits the original boosted recipe on April, so training rows/features are shared. The original March results are historical evidence, not a direct benchmark against June.",
+    "source_start": 1606,
+    "source_end": 2174
+  },
+  {
+    "id": "revision-1-0054",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Frozen protocol and access order",
+    "text": "Existing quality rules and deterministic sampling seed 42 are unchanged. Four semantic inputs: pickup zone, destination zone, departure hour and weekday. The comparison refits the original boosted recipe on April, so training rows/features are shared. The original March results are historical evidence, not a direct benchmark against June.",
+    "source_start": 1834,
+    "source_end": 2174
+  },
+  {
+    "id": "revision-1-0055",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "May validation and learning curves",
+    "text": "| Candidate | May MAE (min) | Best epoch | Epochs run | Fit seconds |\n| --- | --- | --- | --- | --- |\n| global_median | 9.2504 | n/a | n/a | 0.8 |\n| hist_gradient_boosting_31 | 4.5236 | n/a | n/a | 4.5 |\n| mlp_medium_regularized_seed42 | 4.5889 | 49 | 50 | 94.1 |\n| mlp_medium_regularized_seed43 | 4.5836 | 50 | 50 | 98.9 |\n| mlp_medium_seed42 | 4.6611 | 50 | 50 | 71.2 |\n| mlp_medium_seed43 | 4.6092 | 50 | 50 | 70.9 |\n| mlp_small_regularized_seed42 | 5.2026 | 50 | 50 | 64.6 |\n| mlp_small_regularized_seed43 |",
+    "source_start": 2215,
+    "source_end": 2726
+  },
+  {
+    "id": "revision-1-0056",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "May validation and learning curves",
+    "text": "5.1397 | 50 | 50 | 65.6 |\n| mlp_small_seed42 | 5.0020 | 50 | 50 | 47.3 |\n| mlp_small_seed43 | 4.9988 | 50 | 50 | 62.9 |\n\nClassical fit timing includes validation evaluation; neural fit timing includes training and epoch validation. These timings are descriptive, not a speed comparison gate.\n\n| Configuration | Mean May MAE | Parameters |\n| --- | --- | --- |\n| mlp_medium_regularized | 4.5863 | 20481 |\n| mlp_medium | 4.6351 | 20481 |\n| mlp_small | 5.0004 | 7169 |\n| mlp_small_regularized | 5.1711 | 7169 |\n\nSelected configuration: **mlp_medium_regularized**, fixed seed **42**. No refit on May.\n\n![Training and validation learning curves](learning-curves.png)",
+    "source_start": 2727,
+    "source_end": 3387
+  },
+  {
+    "id": "revision-1-0057",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "May validation and learning curves",
+    "text": "![Training and validation learning curves](learning-curves.png)\n\nSolid curves are May MAE; dashed curves are training MAE accumulated during weight updates with dropout active where configured. They are not identical measurement conditions. The minimum actual validation MAE checkpoint is restored; a 0.001-minute improvement threshold governs five-epoch patience.",
+    "source_start": 3324,
+    "source_end": 3688
+  },
+  {
+    "id": "revision-1-0058",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "May validation and learning curves",
+    "text": "Solid curves are May MAE; dashed curves are training MAE accumulated during weight updates with dropout active where configured. They are not identical measurement conditions. The minimum actual validation MAE checkpoint is restored; a 0.001-minute improvement threshold governs five-epoch patience.",
+    "source_start": 3389,
+    "source_end": 3688
+  },
+  {
+    "id": "revision-1-0059",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Frozen June comparison",
+    "text": "| Model | MAE (min) | Median AE (min) | P90 AE (min) |\n| --- | --- | --- | --- |\n| global_median | 8.973 | 5.900 | 19.883 |\n| hist_gradient_boosting_31 | 4.395 | 2.748 | 9.491 |\n| neural | 4.467 | 2.861 | 9.560 |",
+    "source_start": 3717,
+    "source_end": 3929
+  },
+  {
+    "id": "revision-1-0060",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Route frequency slices",
+    "text": "| Model | April route group | June rows | MAE (min) |\n| --- | --- | --- | --- |\n| global_median | frequent_20_plus | 75510 | 7.648 |\n| global_median | rare_1_to_19 | 21042 | 11.702 |\n| global_median | unseen | 3448 | 21.324 |\n| hist_gradient_boosting_31 | frequent_20_plus | 75510 | 3.734 |\n| hist_gradient_boosting_31 | rare_1_to_19 | 21042 | 5.348 |\n| hist_gradient_boosting_31 | unseen | 3448 | 13.062 |\n| neural | frequent_20_plus | 75510 | 3.859 |\n| neural | rare_1_to_19 | 21042 | 5.371 |\n| neural | unseen | 3448 | 12.259 |",
+    "source_start": 3959,
+    "source_end": 4489
+  },
+  {
+    "id": "revision-1-0061",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Individual-zone coverage",
+    "text": "| Model | April zone coverage | June rows | MAE (min) |\n| --- | --- | --- | --- |\n| global_median | known_zones | 99978 | 8.971 |\n| global_median | at_least_one_unseen_zone | 22 | 18.543 |\n| hist_gradient_boosting_31 | known_zones | 99978 | 4.392 |\n| hist_gradient_boosting_31 | at_least_one_unseen_zone | 22 | 19.303 |\n| neural | known_zones | 99978 | 4.464 |\n| neural | at_least_one_unseen_zone | 22 | 18.190 |\n\nAn unseen route is a new pickup/destination combination; an unseen individual zone lacks a training vocabulary entry. These are different cases. Full departure-hour metrics and slice P90/median errors are retained in test.json; small slices are descriptive and uncertain.",
+    "source_start": 4521,
+    "source_end": 5206
+  },
+  {
+    "id": "revision-1-0062",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Individual-zone coverage",
+    "text": "An unseen route is a new pickup/destination combination; an unseen individual zone lacks a training vocabulary entry. These are different cases. Full departure-hour metrics and slice P90/median errors are retained in test.json; small slices are descriptive and uncertain.",
+    "source_start": 4935,
+    "source_end": 5206
+  },
+  {
+    "id": "revision-1-0063",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Direct CPU inference and artifact size",
+    "text": "| Model | Batch size | p50 range (ms) | p95 range (ms) |\n| --- | --- | --- | --- |\n| global_median | 1 | 13.325-15.577 | 18.141-33.288 |\n| global_median | 32 | 8.604-11.736 | 12.874-14.385 |\n| hist_gradient_boosting_31 | 1 | 21.679-28.579 | 30.322-38.536 |\n| hist_gradient_boosting_31 | 32 | 22.756-27.345 | 27.850-51.847 |\n| neural | 1 | 9.960-14.440 | 12.939-21.617 |\n| neural | 32 | 15.110-16.551 | 19.738-25.685 |",
+    "source_start": 5251,
+    "source_end": 5668
+  },
+  {
+    "id": "revision-1-0064",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Direct CPU inference and artifact size",
+    "text": "Three repetitions per workload, 10 warmups and 100 measured calls each. Fixed April requests, two threads, preprocessing plus inference; ranges are not confidence intervals. The gate uses the worst p95 repetition at both sizes. This is not the previous HTTP benchmark or a production capacity estimate.\n\nMachine: Windows-11-10.0.26300-SP0; AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD.",
+    "source_start": 5670,
+    "source_end": 6060
+  },
+  {
+    "id": "revision-1-0065",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Direct CPU inference and artifact size",
+    "text": "Machine: Windows-11-10.0.26300-SP0; AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD.\n\n| Artifact | Bytes |\n| --- | --- |\n| global_median.joblib | 890 |\n| hist_gradient_boosting_31.joblib | 829426 |\n| mlp_medium_regularized_seed42.pt | 169153 |\n| mlp_medium_regularized_seed43.pt | 169153 |\n| mlp_medium_seed42.pt | 168921 |\n| mlp_medium_seed43.pt | 168921 |\n| mlp_small_regularized_seed42.pt | 62643 |\n| mlp_small_regularized_seed43.pt | 62643 |\n| mlp_small_seed42.pt | 62411 |\n| mlp_small_seed43.pt | 62411 |\n\nCheckpoint sizes include preprocessing metadata. They exclude the installed runtime; compare sizes cautiously because serialization formats differ.",
+    "source_start": 5974,
+    "source_end": 6634
+  },
+  {
+    "id": "revision-1-0066",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Direct CPU inference and artifact size",
+    "text": "Checkpoint sizes include preprocessing metadata. They exclude the installed runtime; compare sizes cautiously because serialization formats differ.",
+    "source_start": 6487,
+    "source_end": 6634
+  },
+  {
+    "id": "revision-1-0067",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Predefined gates",
+    "text": "| Gate | Result |\n| --- | --- |\n| latency_within_2x | PASS |\n| mae_improves | FAIL |\n| p90_no_worse | FAIL |\n\nAll contract checks must also pass. A gate failure is a valid experiment outcome; it does not trigger more tuning. This comparison is not milestone 10's release/rollback demonstration.",
+    "source_start": 6657,
+    "source_end": 6951
+  },
+  {
+    "id": "revision-1-0068",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Predefined gates",
+    "text": "All contract checks must also pass. A gate failure is a valid experiment outcome; it does not trigger more tuning. This comparison is not milestone 10's release/rollback demonstration.",
+    "source_start": 6767,
+    "source_end": 6951
+  },
+  {
+    "id": "revision-1-0069",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Verification and tracking",
+    "text": "Core serving environment: **52 passed, 1 skipped**. Isolated PyTorch environment: **58 passed, 0 skipped**. Ruff passed. Tests cover training-only vocabulary, unknown valid zones, invalid input, deterministic fitting, positive finite output, reload/single-batch parity, timeout rejection and staged holdout access. The original API regression tests remain included. One upstream test-client deprecation warning remains.\n\nVerified 13 finished MLflow runs: ten validation comparisons and three final-test records. Parameters, data/source identities, epoch metrics and checkpoints remain in separate local tracking. The selected checkpoint downloaded from MLflow matches its frozen local checksum. Completed stage reuse verified all provenance and output hashes.\n\nThe original serving artifact checksum and saved example predictions still match. No API replacement, cloud deployment, model publication or new hosted CI run is claimed for this milestone.",
+    "source_start": 6983,
+    "source_end": 7933
+  },
+  {
+    "id": "revision-1-0070",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Verification and tracking",
+    "text": "The original serving artifact checksum and saved example predictions still match. No API replacement, cloud deployment, model publication or new hosted CI run is claimed for this milestone.",
+    "source_start": 7744,
+    "source_end": 7933
+  },
+  {
+    "id": "revision-1-0071",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Limitations and learning review",
+    "text": "Results cover samples of accepted April-June 2024 trips lasting 1-120 minutes, not all trips, all seasons or live traffic. Historical drop-off zone proxies intended destination; actual distance/fare/drop-off time are excluded. Unknown-zone groups can be very small. CPU determinism was checked in this Windows environment; cross-platform PyTorch reproducibility is not established. Neural tests are optional and skipped by core CI without PyTorch.\n\n8 of eight runs reached the fixed 50-epoch ceiling. This is a bounded comparison of the declared recipes, not proof that all neural architectures or longer training would lose. The ceiling is not increased after observing validation or test results.\n\nThe learning walkthrough covers tensor shapes, embedding lookup, forward/loss/backward/update, train/eval behavior and the model decision. The owner should work through it before milestone 8; engineering completion does not claim that the owner has demonstrated mastery.",
+    "source_start": 7971,
+    "source_end": 8941
+  },
+  {
+    "id": "revision-1-0072",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Limitations and learning review",
+    "text": "The learning walkthrough covers tensor shapes, embedding lookup, forward/loss/backward/update, train/eval behavior and the model decision. The owner should work through it before milestone 8; engineering completion does not claim that the owner has demonstrated mastery.",
+    "source_start": 8671,
+    "source_end": 8941
+  },
+  {
+    "id": "revision-1-0073",
+    "source": "reports/milestone-7/report.md",
+    "source_sha256": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f",
+    "section": "Reproduce and inspect",
+    "text": "See [workflow and learning guide](../../docs/pytorch-workflow.md), [frozen protocol](../../docs/pytorch-experiment-plan.md), and [bounded extension scope](../../docs/extension-scope.md). `scripts/build_pytorch_report.py` renders these aggregate results without training. `manifest.json` checksums this evidence snapshot. Raw trips, model binaries and tracking databases stay local and ignored by Git.",
+    "source_start": 8969,
+    "source_end": 9369
+  }
+]

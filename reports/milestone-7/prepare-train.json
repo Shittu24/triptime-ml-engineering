@@ -1,0 +1,71 @@
+{
+  "outputs": {
+    "train.parquet": "dd0daeab4af6c5e806decd61bb34e0269d978aa6066c35df2a376c089b0d9ed0"
+  },
+  "provenance": {
+    "files": {
+      "docs/pytorch-experiment-plan.md": "121b12b7774665a2a66c6c5aae7f23e4fd269ddc80ac5e28103ed2c8400af43a",
+      "requirements-pytorch.lock": "27a60b5056a97fd70baa3951f4d4ac047b863ce1351d7033a5f2f1fff7c297a3",
+      "scripts/pytorch_experiment.py": "c113e0afac7f1fd152b3426e5be0db00928b12bed286fefccb23e7258325ae80",
+      "src/triptime/data.py": "040b60486b88b07236521bfd5dcda9e85294c9d082dc8c29faf639dde090c21b",
+      "src/triptime/download.py": "93425b11e52ce59bebb9cb499b6e8bbec111439ff63c15d606630d1d2b3a1b10",
+      "src/triptime/evaluation.py": "9d0a035f5ff627b2f574bc93b76e705a7c99eca751caacc873c40499690116ca",
+      "src/triptime/features.py": "0698ba6894d1a0874a3874c72a4cdca698f598858de0d0e8c789b8a84e74ec3b",
+      "src/triptime/models.py": "904661a21b98f85a3a9588b81aa6cf2d9437a4f9ba1c11038c318e6316776b44",
+      "src/triptime/neural.py": "f1f0b9c90d93ef5fc219df7cf4195cb19c0d0b43be7c2b3407d95e3454d9b81e"
+    },
+    "versions": {
+      "duckdb": "2.0.1",
+      "joblib": "1.6.0",
+      "mlflow": "3.18.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "python": "3.13.7",
+      "scikit-learn": "1.10.0",
+      "torch": "2.16.0+cpu"
+    }
+  },
+  "recorded_at_utc": "2026-12-23T01:45:27.655023+00:00",
+  "source": {
+    "bytes": 59133625,
+    "sha256": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-04.parquet"
+  },
+  "split": {
+    "accepted_fraction": 0.9782075407002668,
+    "label_available_before": "2024-05-01",
+    "month": "2024-04",
+    "pickup_end_exclusive": "2024-05-01",
+    "pickup_start_inclusive": "2024-04-01",
+    "quality_counts": {
+      "accepted": 3437704,
+      "duration_out_of_scope": 40107,
+      "invalid_zone": 35731,
+      "label_after_split_boundary": 738,
+      "outside_pickup_month": 9
+    },
+    "raw_rows": 3514289,
+    "sample_rows": 100000,
+    "schema": {
+      "Airport_fee": "DOUBLE",
+      "DOLocationID": "INTEGER",
+      "PULocationID": "INTEGER",
+      "RatecodeID": "BIGINT",
+      "VendorID": "INTEGER",
+      "congestion_surcharge": "DOUBLE",
+      "extra": "DOUBLE",
+      "fare_amount": "DOUBLE",
+      "improvement_surcharge": "DOUBLE",
+      "mta_tax": "DOUBLE",
+      "passenger_count": "BIGINT",
+      "payment_type": "BIGINT",
+      "store_and_fwd_flag": "VARCHAR",
+      "tip_amount": "DOUBLE",
+      "tolls_amount": "DOUBLE",
+      "total_amount": "DOUBLE",
+      "tpep_dropoff_datetime": "TIMESTAMP",
+      "tpep_pickup_datetime": "TIMESTAMP",
+      "trip_distance": "DOUBLE"
+    }
+  }
+}

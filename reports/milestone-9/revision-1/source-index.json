@@ -1,0 +1,18 @@
+{
+  "source_sha256": {
+    "docs/model-card.md": "4de279523e47cc447bcd0ad7b4ebe2aeb218a326dacbf332f2a8fe00146b7da1",
+    "docs/data-decisions.md": "a39e6ee38e3a3574103d2409d6f587bc1adb74334f220d8bc5c2ce71333c3d5a",
+    "docs/api.md": "caac2294c5dcdb67de6606487e7ba9daac947c2fcb99079868e2f3f5c5cfe29b",
+    "docs/container-ci.md": "13a64ffbcd585cf537576bdcace42911b9f4235031fc8d4806bdb7fe70dd3e00",
+    "reports/milestone-7/report.md": "d03211a48e5e0152e33b00e2ab347719e6b31a8956dd719efb79bc829a696d6f"
+  },
+  "chunks": 74,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "max_chars": 1200,
+  "max_tokens": 250,
+  "outputs": {
+    "chunks.json": "9d438d3ff64e382dd26963e289a51213cbba6923508044082a2c9b179af34c66",
+    "vectors.npy": "c9c98c1cd0f18a17b97479f2618f30348fa1f42c9c8ad8af32ce4e02ed5f43c1"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "recorded_at_utc": "2026-12-23T00:11:46.288073+00:00",
+  "scope": "TripTime workspace metadata only; no new trip records read",
+  "observed_months": [
+    "2024-01",
+    "2024-02",
+    "2024-03"
+  ],
+  "proposed_splits": {
+    "training": "2024-04",
+    "validation": "2024-05",
+    "final_test": "2024-06"
+  },
+  "external_access_confirmation": "User confirmed no exploration outside this workspace on 2026-12-22.",
+  "source_receipts": [
+    {
+      "path": "data/raw/yellow_tripdata_2024-01.parquet.json",
+      "sha256": "ab3d2e31b16fb34c8dcb4fec58a4f0146fd0614e46de1d71a43523e661a83344"
+    },
+    {
+      "path": "data/raw/yellow_tripdata_2024-02.parquet.json",
+      "sha256": "19dd0a759304c99d0eb9ba5594b347239b915c7ef65f7143c08075877cb18f7f"
+    },
+    {
+      "path": "data/raw/yellow_tripdata_2024-03.parquet.json",
+      "sha256": "ec3d2eb6832c0456aa3b0ea67353d535a3e646434bcc08b484c00bd737020bf8"
+    }
+  ],
+  "protected_source_sha256": {
+    "data.py": "040b60486b88b07236521bfd5dcda9e85294c9d082dc8c29faf639dde090c21b",
+    "features.py": "0698ba6894d1a0874a3874c72a4cdca698f598858de0d0e8c789b8a84e74ec3b",
+    "models.py": "904661a21b98f85a3a9588b81aa6cf2d9437a4f9ba1c11038c318e6316776b44"
+  },
+  "plan_sha256": "e16b9e09963739c3a4bb2f3b2f376a56dc6e87a16eea41bd6052e8fe3bc63c0d",
+  "status": "Access confirmed; implementation proceeding. Original plan hash records the earlier planning checkpoint."
+}

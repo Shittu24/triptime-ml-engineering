@@ -1,0 +1,24 @@
+{
+  "active_state": {
+    "active": "311cbc454e1ec4972e1c981e1a8ebe531913f8e65cb1b28338492a69bbabf5d8",
+    "max_pending": 4,
+    "previous": "f71b5c9f1b0ae4d3781038ed22bf45028f3c40571cc187ee1992253cb031deb7"
+  },
+  "from_release": "f71b5c9f1b0ae4d3781038ed22bf45028f3c40571cc187ee1992253cb031deb7",
+  "historical_requests_verified": 10,
+  "passed": true,
+  "recovery_seconds": 11.424826000002213,
+  "replay_exact_match": true,
+  "to_release": "311cbc454e1ec4972e1c981e1a8ebe531913f8e65cb1b28338492a69bbabf5d8",
+  "verification": {
+    "example_predictions": [
+      13.079699433885159,
+      47.75518994054594
+    ],
+    "max_pending": 4,
+    "model_sha256": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24",
+    "passed": true,
+    "ready_status": 200,
+    "release_id": "311cbc454e1ec4972e1c981e1a8ebe531913f8e65cb1b28338492a69bbabf5d8"
+  }
+}

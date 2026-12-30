@@ -1,0 +1,165 @@
+{
+  "revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+  "results": [
+    {
+      "question": "Which model does TripTime serve?",
+      "draft": [
+        "hist_gradient_boosting_31"
+      ],
+      "answer": "TripTime uses hist_gradient_boosting_31, a histogram gradient boosting model trained on January 2024 taxi trips. It predicts metered trip duration in minutes.",
+      "method": "excerpt",
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "Which model does TripTime serve?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-0",
+          "excerpt": "TripTime uses hist_gradient_boosting_31, a histogram gradient boosting model trained on January 2024 taxi trips. It predicts metered trip duration in minutes.",
+          "score": 0.9555731415748596
+        }
+      ],
+      "seconds": 17.73,
+      "facts": true
+    },
+    {
+      "question": "Why was the neural network rejected?",
+      "draft": [
+        "The neural model missed both accuracy gates"
+      ],
+      "answer": "The neural model missed both accuracy gates. Its June mean absolute error was 4.467 minutes versus 4.395 for refitted gradient boosting. Its P90 error was also higher, although it passed the latency gate.",
+      "method": "excerpt",
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "Why was the neural network rejected?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-1",
+          "excerpt": "The neural model missed both accuracy gates. Its June mean absolute error was 4.467 minutes versus 4.395 for refitted gradient boosting. Its P90 error was also higher, although it passed the latency gate.",
+          "score": 0.7549127340316772
+        }
+      ],
+      "seconds": 2.34,
+      "facts": true
+    },
+    {
+      "question": "What does P90 mean?",
+      "draft": [
+        "absolute error at or below which 90% of evaluated trips fall"
+      ],
+      "answer": "P90 is the absolute error at or below which 90% of evaluated trips fall. A lower P90 means smaller errors at that percentile.",
+      "method": "excerpt",
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "What does P90 mean?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-2",
+          "excerpt": "P90 is the absolute error at or below which 90% of evaluated trips fall. A lower P90 means smaller errors at that percentile.",
+          "score": 0.7434327602386475
+        }
+      ],
+      "seconds": 2.7,
+      "facts": true
+    },
+    {
+      "question": "What inputs does a prediction require?",
+      "draft": [
+        "pickup_zone, dropoff_zone and pickup_at"
+      ],
+      "answer": "pickup_zone, dropoff_zone and pickup_at",
+      "method": "generated",
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "Which fields are required?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-3",
+          "excerpt": "A prediction requires pickup_zone, dropoff_zone and pickup_at. Enter the pickup zone, intended destination zone and departure time in New York local time.",
+          "score": 0.6131585836410522
+        }
+      ],
+      "seconds": 3.33,
+      "facts": true
+    },
+    {
+      "question": "What is the March MAE?",
+      "draft": [
+        "4.118 minutes"
+      ],
+      "answer": "The serving model had a mean absolute error of 4.118 minutes on 100,000 March 2024 trips. The median baseline had a mean absolute error of 8.365 minutes.",
+      "method": "excerpt",
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "March model accuracy",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-4",
+          "excerpt": "The serving model had a mean absolute error of 4.118 minutes on 100,000 March 2024 trips. The median baseline had a mean absolute error of 8.365 minutes.",
+          "score": 0.5866216421127319
+        }
+      ],
+      "seconds": 1.8,
+      "facts": true
+    },
+    {
+      "question": "What happened during rollback?",
+      "draft": [
+        "All ten historical predictions matched exactly"
+      ],
+      "answer": "Restoring release A and verifying predictions took 11.42 seconds in the local replay. All ten historical predictions matched exactly after recovery.",
+      "method": "excerpt",
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "How did rollback work?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-5",
+          "excerpt": "Restoring release A and verifying predictions took 11.42 seconds in the local replay. All ten historical predictions matched exactly after recovery.",
+          "score": 0.8450204133987427
+        }
+      ],
+      "seconds": 2.38,
+      "facts": true
+    },
+    {
+      "question": "How does the API handle timestamps?",
+      "draft": [
+        "expects New York local time without a timezone offset"
+      ],
+      "answer": "expects New York local time without a timezone offset",
+      "method": "generated",
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "How does the API handle timestamps?",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-7",
+          "excerpt": "The API expects New York local time without a timezone offset. It rejects daylight saving transition dates.",
+          "score": 0.8812102675437927
+        }
+      ],
+      "seconds": 3.06,
+      "facts": true
+    },
+    {
+      "question": "How large can a batch be?",
+      "draft": [
+        "1 to 100"
+      ],
+      "answer": "The batch endpoint accepts 1 to 100 trips in input order. If any trip is invalid, the API rejects the entire batch.",
+      "method": "excerpt",
+      "citations": [
+        {
+          "source": "docs/chat-reference.md",
+          "section": "Batch size",
+          "source_sha256": "c4c546463065576fb7de2b5acf82b6ec85b595d32c75f407cdf812d9e4a60fbc",
+          "id": "topic-8",
+          "excerpt": "The batch endpoint accepts 1 to 100 trips in input order. If any trip is invalid, the API rejects the entire batch.",
+          "score": 0.7212136387825012
+        }
+      ],
+      "seconds": 1.64,
+      "facts": true
+    }
+  ]
+}

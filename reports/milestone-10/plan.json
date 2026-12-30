@@ -1,0 +1,10 @@
+{
+  "plan": "docs/mlops-plan.md",
+  "sha256": "45d7a4e2b23e7db4b3758d9e5e3ec8bdb41cbd6658faba00152f11ae5c4448dc",
+  "previous_model_sha256": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24",
+  "replay_rows": 10,
+  "alert_consecutive_failures": 2,
+  "release_a_max_pending": 4,
+  "release_b_max_pending": 2,
+  "latency_multiplier": 2.0
+}
