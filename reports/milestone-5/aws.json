@@ -1,0 +1,40 @@
+{
+  "model_name": "hist_gradient_boosting_31",
+  "model_version": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24",
+  "http": {
+    "/health": 200,
+    "/ready": 200,
+    "/model": 200,
+    "/predict/batch": 200
+  },
+  "matches": 2,
+  "uid": 10001,
+  "max_absolute_error_minutes": 0.0,
+  "read_only_mounts": [
+    "/",
+    "/models/experiment"
+  ],
+  "date": "2026-12-31",
+  "region": "us-east-1",
+  "mlflow_run_id": "a9f349a3213f454a8a452794d693c2b8",
+  "reference_release": "311cbc454e1ec4972e1c981e1a8ebe531913f8e65cb1b28338492a69bbabf5d8",
+  "tunnel_docs_http": 200,
+  "tunnel_batch_ms_single_observation": 189,
+  "instances_launched": 2,
+  "first_instance": "Guest shutdown after Windows CLI encoding failure",
+  "second_instance": "Retried deployment step after SSH disconnect and verified Docker image digest",
+  "terraform_destroyed_entries": 4,
+  "terraform_state_empty": true,
+  "remaining_tagged_resources": {
+    "instances": 0,
+    "volumes": 0,
+    "security_groups": 0,
+    "key_pairs": 0
+  },
+  "post_destroy_plan": {
+    "add": 4,
+    "change": 0,
+    "destroy": 0
+  },
+  "billing": "Not reconciled"
+}

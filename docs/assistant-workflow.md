@@ -1,6 +1,6 @@
 # Local TripTime assistant
 
-Roadmap: Hugging Face embeddings, LangChain retrieval/tools and LangGraph workflow control. The assistant is local and stateless. It returns source excerpts with citations or calls the existing prediction API once after validation. The milestone-8 instruction model is not used to write answers because its evaluation exposed fabricated claims. This is an extractive assistant, not a generative chatbot or an autonomous agent.
+The workflow uses Hugging Face embeddings, LangChain retrieval and tools, and LangGraph routing. The assistant is local and stateless. It returns source excerpts with citations or calls the existing prediction API once after validation. The milestone-8 instruction model is not used to write answers because its evaluation exposed fabricated claims. This is an extractive assistant, not a generative chatbot or an autonomous agent.
 
 ## Environment and assets
 
@@ -75,5 +75,3 @@ The current twelve development and thirty fresh final cases live in `reports/mil
 Recorded result files are protected from overwrite. Preserve historical runs; use a separate checkout for reproduction. Development/final evaluation start an owned temporary server with the original serving environment, compare prediction values and identity with direct API oracle calls, then terminate only that server. Oracle calls belong to the evaluator and do not expand the assistant's one-call budget.
 
 The final candidate seal records source, index, model-related configuration, dependency identities and case checksums. Final-test failures remain failures; the original result is not overwritten. Future implementation changes require new final cases rather than treating the now-observed cases as untouched evidence. The measured report records gates and limitations. This milestone does not implement milestone 10's release/rollback workflow or authorize deployment.
-
-Detailed explanation of retrieval, cosine similarity, schema validation, graph routing, tool boundaries and the measured failures belongs in the planned whole-project study guide.

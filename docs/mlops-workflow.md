@@ -41,5 +41,3 @@ The driver saves public aggregate phase counts, one alert, one rejection and one
 ## Limits and finish line
 
 One operational fault demonstrates only artifact-corruption detection and recovery. This does not cover statistical drift, delayed labels, production availability, concurrency, cloud capacity, online accuracy, retraining or external notifications. The failure monitor is a small stateful counter with a fixed condition, not a monitoring platform. Recovery timing includes a local process restart and verification; it is not an SLA.
-
-Completion requires one rejected model, one historical replay scenario, one detected fault/alert and one verified rollback. Stop after the evidence and progress PDF are updated. Deployment is milestone 5 and requires a separately agreed temporary AWS design, budget and runtime. The planned study guide will explain release identity, gate enforcement, readiness versus liveness, replay limits and rollback.

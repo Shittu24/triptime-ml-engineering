@@ -1,6 +1,6 @@
 # Milestone 5A | Repository audit
 
-The repository contains source, dependency locks, test fixtures, aggregate reports and the progress PDF. The NYC zone lookup is public reference data. The example requests and assistant cases are synthetic. Historical replay rows, trained models, local environments, tracking stores and infrastructure state stay outside Git.
+The repository contains source, dependency locks, test fixtures and aggregate reports. The NYC zone lookup is public reference data. The example requests and assistant cases are synthetic. Historical replay rows, trained models, local environments, tracking stores and infrastructure state stay outside Git.
 
 For publication, the new JUnit reports use a generic hostname and relative project paths. The Python package inventory uses a relative editable-install location. The original byte streams remain in the ignored local archive. Published checksums and dependent manifest references reflect those metadata edits and one Markdown whitespace cleanup. Two checksum-sensitive files retain their original line endings via .gitattributes. Model decisions, numerical results and sealed candidate code were preserved.
 

@@ -1,4 +1,4 @@
-# Local Transformer lab and learning review
+# Local Transformer evaluation
 
 This is milestone 8's bounded learning exercise. It does not replace the prediction service, execute prediction requests, or establish a reliable assistant. See the [fixed plan](transformers-experiment-plan.md). The two pretrained models map to the roadmap's PyTorch and Hugging Face topics; no extra data-engineering course or cloud service is required.
 
@@ -38,14 +38,3 @@ Downloads can require substantial time and roughly a gigabyte of model storage, 
 6. **Generation:** the causal language model predicts the next token, appends it, then predicts again. Greedy decoding chooses the largest next-token score. A fixed output can still be wrong; deterministic output is not factual correctness. Generation stops at an end token, the token ceiling or the time budget.
 
 Follow `src/triptime/transformer_lab.py` for the pooling and generation helpers; `scripts/transformers_experiment.py` handles the fixed local exercise and evidence. The tiny synthetic tests instantiate a small randomly initialized encoder without downloading pretrained models; the real-model run checks the selected assets separately.
-
-## Study-guide review (follow-up)
-
-Use the actual report to answer these in your own words:
-
-- Why is an attention mask needed when sentences in the same batch have different lengths? How is it different from the causal mask?
-- What are token embeddings versus the 384-dimensional sentence embeddings, and why normalize the latter?
-- Which generated example is unsupported or misleading, and why does repeatability fail to make it reliable?
-- Why does this exercise not yet qualify as the milestone-9 grounded assistant?
-
-The user accepted milestone 8 as complete on December 23, 2026 and deferred detailed review to a comprehensive whole-project study guide. These questions remain follow-up learning material, not a completion blocker. No new milestone-9 model search, prompt tuning or held-out evaluation is implied by completing this lab.

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TripTime · NYC Taxi Intelligence</title><link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/app.js"></script></head>
 <body><header><div class="wrap top"><a class="brand" href="#dashboard"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#ffc544"/><path d="M10 29v-5q0-4 5-4h10q5 0 5-5v-4" fill="none" stroke="#111c32" stroke-width="3"/><g fill="#111c32"><circle cx="10" cy="29" r="4"/><circle cx="30" cy="11" r="4"/></g></svg>TripTime</a><nav aria-label="Main"></nav><span id="health" role="status">Checking API</span></div></header>
-<main class="wrap"><div class="heading"><div><h1></h1><p id="intro"></p></div><a class="button outline" href="/progress.pdf" target="_blank"><i data-icon="file"></i>Progress report<i data-icon="external"></i></a></div>
+<main class="wrap"><div class="heading"><div><h1></h1><p id="intro"></p></div><a class="button outline" href="/model" target="_blank"><i data-icon="file"></i>Model metadata<i data-icon="external"></i></a></div>
 <p id="error" role="alert"></p>
 <section id="dashboard"><div class="stats"></div>
 <div class="grid"><article><div class="row"><h2>Prediction error by hour</h2><select id="metric" aria-label="Error metric"><option value="mae_minutes">Mean absolute error</option><option value="p90_absolute_error_minutes">90th percentile error</option><option value="median_absolute_error_minutes">Median absolute error</option></select></div>

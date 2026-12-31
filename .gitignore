@@ -39,3 +39,17 @@ reports/ci/
 .pytest-tmp/
 
 .venv-assistant/
+
+/deploy/aws/local_override.tf.json
+
+# Local study materials and reporting tools
+/AGENTS.md
+/docs/milestones.md
+/docs/progress.json
+/docs/study-guide.md
+/docs/labs/
+/output/pdf/
+/scripts/build_progress_pdf.py
+/scripts/build_study_guide.py
+/requirements-report.txt
+/scripts/snapshot_model_report.py

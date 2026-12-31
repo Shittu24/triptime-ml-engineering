@@ -2,225 +2,98 @@
 
 [![TripTime CI](https://github.com/Shittu24/triptime-ml-engineering/actions/workflows/ci.yml/badge.svg)](https://github.com/Shittu24/triptime-ml-engineering/actions/workflows/ci.yml)
 
-A trip-duration prediction service built to demonstrate entry-level machine learning engineering skills.
+**How long will a taxi ride take?** TripTime estimates metered travel time from a pickup zone, an intended destination and a New York departure time. On 100,000 held-out March 2024 trips, its mean absolute error was **4.118 minutes**, down **50.8%** from a training-median baseline.
 
-## Product
+[Watch the captioned demo](https://github.com/Shittu24/triptime-ml-engineering/raw/refs/heads/main/reports/milestone-6/triptime.webm) · [Run locally](docs/runbook.md) · [Review benchmarks](docs/portfolio.md) · [Inspect the model card](docs/model-card.md)
 
-Given a NYC taxi pickup zone, intended destination zone, and departure time, estimate the trip duration in minutes. The intended destination is supplied by the caller. Historical drop-off zones are used as a proxy for that intended destination during training.
+![Local dashboard with model error by departure hour and the prediction form](docs/dashboard.png)
 
-The project will demonstrate reproducible data processing, honest model evaluation, a tested prediction API, container deployment, and model lifecycle management.
+The dashboard combines a live local predictor and assistant with saved evaluation and recovery results. The AWS demonstration has been torn down. There is no public inference endpoint.
 
-## Current status
+## Architecture
 
-**Milestones 1-4 and 7-10 are complete.** The project includes a frozen prediction API, Docker packaging, a PyTorch comparison, a local assistant and a verified rollback exercise.
+![Offline training, online inference and separate local and cloud deployments](docs/architecture.svg)
 
-**5A completed December 30, 2026.** [GitHub Actions passed](https://github.com/Shittu24/triptime-ml-engineering/actions/runs/52755356559) on `701cbfb`. The core suite passed 64 tests on Windows and Linux with five optional modules skipped. CI verified the runtime with a synthetic fixture. Local checks confirmed the real model's saved predictions. [Audit evidence](reports/milestone-5/audit.json).
+| Component | Implementation | Engineering decision |
+|---|---|---|
+| Data | DuckDB, SQL, Parquet | Validate source files, reject labels crossing the split boundary and sample deterministically. |
+| Training | scikit-learn, MLflow, PyTorch | Fit preprocessing on training data and track each candidate. Require a challenger to pass every release gate. |
+| Serving | FastAPI, Docker | Load a verified read-only model, validate requests and bound outstanding inference work. |
+| Assistant | MiniLM, LangChain, LangGraph, FLAN-T5 | Retrieve project evidence locally. Route numeric estimates through the prediction API. |
+| Delivery | GitHub Actions, pytest, Ruff | Test the core service and containers without private data. Check Terraform using a mock provider. |
+| Infrastructure | kind, Kubernetes, Terraform, EC2 | Exercise probes and Service routing locally. Use one temporary EC2 host for a private cloud demo. |
 
-See the [API guide](docs/api.md), [service benchmark and tests](reports/milestone-3/report.md), [model comparison](reports/milestone-2/report.md), [model card](docs/model-card.md), and [implementation milestones](docs/milestones.md).
+## Reproduce the service checks
+
+From the repository root, with Docker running Linux containers and Python 3.13 installed:
+
+```sh
+docker build --target runtime -t triptime:local .
+docker build --target checks -t triptime:checks .
+docker run --rm triptime:checks python scripts/ci_check.py
+python -E scripts/container_smoke.py
+```
+
+These commands use a **synthetic model** that returns 15 minutes. They check packaging, input validation, readiness and failure handling without AWS, taxi files or a pretrained model. See the [synthetic results](reports/milestone-6/smoke.json) and [separate frozen-model results](reports/milestone-6/frozen.json).
+
+For real estimates, follow the [training and serving runbook](docs/runbook.md) to download public data, train the pipeline and start Compose. Use the experiment directory printed by training. Fitted models, credentials and trip-level data stay outside Git.
+
+## Prediction API
+
+With the trained service running, open [interactive API docs](http://127.0.0.1:8000/docs). This example uses a Monday morning trip from Midtown Center to Upper East Side North.
+
+```http
+POST /predict HTTP/1.1
+Content-Type: application/json
+
+{"pickup_zone":161,"dropoff_zone":236,"pickup_at":"2024-04-15T08:30:00"}
+```
+
+The original model returned **13.08 minutes** rounded for display. The response includes the model version and a request ID. [Batch inference](docs/api.md) accepts up to 100 trips. Compare the [example requests](examples/trips.json) with the [recorded response](reports/milestone-3/example-response.json).
+
+## Model selection and limits
+
+The project uses [NYC TLC yellow taxi records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page). Training uses historical drop-off zone as a proxy for intended destination. Fare, actual trip distance and drop-off time are unavailable at prediction time and excluded from inputs.
+
+| Evaluation | Baseline or comparator MAE | Candidate MAE | Decision |
+|---|---:|---:|---|
+| [March holdout](reports/milestone-2/report.md) | Median 8.365 min | Boosting 4.118 min | Serve the January fit selected in February |
+| [June holdout](reports/milestone-7/report.md) | Refit boosting 4.395 min | PyTorch MLP 4.467 min | Retain the original serving model |
+
+The neural challenger passed the CPU latency gate but missed both error gates. Its April training and May selection used a separate timeline. Comparing March and June directly would mix different test populations.
+
+**Route coverage.** March MAE rose from 3.488 minutes on frequent routes to 13.021 on unseen pairs. Results cover eligible trips lasting 1–120 minutes. The service cannot account for live congestion, exact street addresses or pickup wait. See [data rules](docs/data-decisions.md) and [experiment tracking](docs/model-workflow.md).
 
 ## Local browser demo
 
-From the triptime directory, use the [assistant environment and index](docs/assistant-workflow.md) with the frozen model and project reports already present.
+The optional dashboard requires the [assistant environment and index](docs/assistant-workflow.md), [local embedding assets](docs/transformers-workflow.md) and the trusted original experiment. The source-only checkout supports the synthetic checks above. The full browser demo uses the recorded artifact identity.
 
 ```powershell
 .\.venv-assistant\Scripts\python.exe -E scripts/frontend.py
 ```
 
-Open [TripTime](http://127.0.0.1:8010/) once startup finishes. Stop with Ctrl+C. The single local server hosts the dashboard, predictor, assistant, evaluation and MLOps views. The assistant loads MiniLM on first use. The API indicator polls readiness every 30 seconds. Evaluation and rollback evidence comes from saved runs. Zone names come from the [NYC TLC lookup](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv) with the API limited to IDs 1 through 263.
+Open [TripTime](http://127.0.0.1:8010/). Ask what TripTime does, then ask how accuracy was measured. Use the structured form for an estimate. The browser remembers the previous documentation topic for short follow-ups.
 
-## Conversational assistant
+The [original retrieval workflow](reports/milestone-9/report.md) missed its documentation gate. Grouping adjacent paragraphs and filtering unsuitable supplementary passages before selection helped the [revision](reports/milestone-9/revision-1/report.md) pass 30/30 authored regression cases. The [chat pilot](reports/milestone-10.6/report.md) was evaluated separately. All ten reviewed responses used source wording. These checks do not establish general chatbot accuracy.
 
-Open [TripTime chat](http://127.0.0.1:8010/#assistant) after starting the browser demo. Ask which model TripTime serves, then ask how accurate it is. Select New chat to clear the visible conversation and previous topic. The browser keeps up to 20 messages in memory and passes only the last documentation topic for simple follow-ups. The trip form uses the validated API and never asks the language model to estimate a duration.
+## Reliability and deployment
 
-The chat pilot uses the existing assistant environment and a locally cached [FLAN-T5 Large](https://huggingface.co/google/flan-t5-large) snapshot at revision `0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a` (Apache 2.0). The model is outside Git. Startup requires the existing MiniLM assets and revised index. If the generator is unavailable, the app can still return source excerpts. The original CLI remains available.
+| Check | Observed result |
+|---|---|
+| [Local API benchmark](reports/milestone-3/report.md) | 1,050 successful requests. Single-client p95 ranged from 39.72 to 45.65 ms across three warm runs. |
+| [Container failure handling](reports/milestone-6/frozen.json) | Missing and corrupted artifacts left liveness available while readiness and predictions returned 503. |
+| [Release recovery](reports/milestone-10/report.md) | A deliberately corrupted runtime copy triggered one alert. Local rollback restored ten replayed predictions in 11.42 seconds. |
+| [Local Kubernetes](deploy/local/README.md) | Verified the model digest and two estimates through a ClusterIP Service. Removed the temporary cluster. |
+| [AWS deployment](deploy/aws/README.md) | Terraform provisioned a temporary EC2 host with encrypted EBS. Both predictions matched through a private SSH tunnel. [Cleanup checks](reports/milestone-5/aws.json) found no remaining tagged resources. |
 
-See the [chat pilot evaluation](reports/milestone-10.6/report.md). The original 30-case result covers only the earlier retrieval workflow.
+### Implementation challenges
 
-## Next work
+- **Slow startup.** An early request arrived before the model finished loading. Readiness checks now separate an available process from a usable predictor.
+- **Container ownership.** A hosted run passed inference checks but left root-owned fixture files. Linux fixture creation now uses the host user's UID and GID, and success is recorded after cleanup.
+- **Interrupted deployment.** After an SSH reset, the remote image already existed. The deployment hook compares image identities before repeating the transfer. The AWS CLI subprocess uses UTF-8 for console output.
 
-Next is a local Kubernetes exercise for the prediction API. A temporary Terraform-managed AWS deployment follows. Cloud resources require an agreed budget and runtime. Portfolio delivery and a whole-project study guide follow.
+The [operations runbook](docs/mlops-workflow.md) describes the local replay. The [Terraform guide](deploy/aws/README.md) covers prerequisites, cost assumptions, private access and teardown. The assistant stays local. No managed cloud Kubernetes cluster is required.
 
-The Docker runtime serves the prediction API and expects a trusted model mount. The browser and chat demo requires the separate assistant environment, local model files, index and reports. A fresh clone can run the core tests with synthetic fixtures. See the [repository audit](docs/repository-audit.md).
+## Engineering references
 
-## Local MLOps (milestone 10)
-
-**Completed locally December 24, 2026.** The release workflow rejected the neural candidate on two accuracy gates. Corruption of a disposable model copy triggered one alert after two consecutive HTTP 503 responses. Restoring release A and verifying all ten replay predictions took 11.42 seconds. The two configurations shared the same model. See the [evidence](reports/milestone-10/report.md) and [runbook](docs/mlops-workflow.md).
-
-## Grounded assistant (milestone 9)
-
-**Complete locally, December 24, 2026.** An extractive assistant returns versioned documentation excerpts with citations or makes one validated prediction API call. It reuses MiniLM embeddings, NumPy, LangChain Core and the fixed LangGraph workflow. The small language generator remains a learning artifact. All **77 assistant-environment tests pass**; the serving environment passes 52 tests with four optional modules skipped.
-
-Revision 1 passed **30/30 fresh final cases**: documentation **6/6**, exact API prediction parity **6/6**, and invalid/unsupported/injection cases **18/18**. Section-aware source windows keep related context together. The original **28/30 failed candidate** and its 4/6 documentation gate remain unchanged; its known failures became development regressions rather than being rescored as fresh tests. No tuning followed revision final access.
-
-These are small assistant-authored regression suites, not independent blind or real-user validation. Extra passages can be distracting, bounded excerpts may cut off later sentences, and wording filters can over-reject. This is extractive retrieval with a structured API tool, not generative RAG or a production release.
-
-See the [revision evidence](reports/milestone-9/revision-1/report.md), [preserved original result](reports/milestone-9/report.md), and [current local CLI](docs/assistant-workflow.md). The original API/model and earlier evidence remain unchanged.
-
-## Transformer learning lab (milestone 8)
-
-**Complete.** Detailed learning review will be covered in the planned whole-project study guide, as agreed with the user. An isolated CPU environment runs one pinned small instruction model and one sentence-embedding model. The exercise records tokens, padding/causal masks, attention, normalized embeddings, six generated answers, resource measurements and an offline replay. All 60 tests pass in this environment; the original serving suite passes 52 tests with two optional modules skipped.
-
-The small language model is **not suitable as a trusted assistant in this configuration**: it invented a live travel time and incorrectly described the serving model as neural. Of six fixed examples, review found two supported answers, one partial answer and three failures. This is a small learning exercise, not a reliability benchmark. The embedding example ranked the expected passage first for two of three queries. No prediction tool was called, and no model was promoted.
-
-See the [measured outputs and review](reports/milestone-8/report.md) and [walkthrough with learning questions](docs/transformers-workflow.md). Passing tests and deterministic generation do not imply factual correctness or owner mastery.
-
-## PyTorch experiment (milestone 7)
-
-Trained eight fixed CPU MLP runs using April 2024, selected a configuration using May, and evaluated the fixed seed-42 checkpoint on 100,000 accepted June trips only after selection was sealed. The comparison uses an April-refitted boosted model on identical rows and semantic features; it is separate from the original March benchmark below.
-
-| June model | MAE (minutes) | P90 absolute error (minutes) |
-|---|---:|---:|
-| Global median | 8.973 | 19.883 |
-| April-refitted boosting | **4.395** | **9.491** |
-| Selected PyTorch MLP | 4.467 | 9.560 |
-
-**Decision: retain boosting.** The neural candidate fails the predefined MAE and P90 proposal gates. The original serving artifact remains unchanged. The experiment demonstrates training loops, embeddings, deterministic checks, checkpointing, MLflow tracking, slice evaluation and measured CPU inference. June is now observed; no further tuning uses it. See the [full report](reports/milestone-7/report.md) and [isolated environment and learning walkthrough](docs/pytorch-workflow.md). This bounded result does not establish that all neural approaches would lose.
-
-## Start with Docker
-
-From the parent `Projects` directory, with Docker Desktop running and the local frozen model present:
-
-```powershell
-docker compose -f .\triptime\compose.yaml up --build -d
-docker compose -f .\triptime\compose.yaml ps
-```
-
-Open http://127.0.0.1:8000/docs. Stop with `docker compose -f .\triptime\compose.yaml down`. If port 8000 is occupied, set `$env:TRIPTIME_PORT = '8001'` first. A fresh clone does not contain the trained artifact: see the [container and CI guide](docs/container-ci.md) for synthetic checks that need no taxi downloads, and the [model workflow](docs/model-workflow.md) to reproduce training.
-
-## Start the prediction service
-
-From inside the `triptime` directory in PowerShell, with the local frozen model present (run `cd .\triptime` first when starting in `Projects`):
-
-```powershell
-$env:TRIPTIME_EXPERIMENT_DIR = (Resolve-Path artifacts/experiments/213cefaae46efd68).Path
-.\.venv\Scripts\python.exe -m uvicorn triptime.api:create_app --factory --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
-```
-
-Open http://127.0.0.1:8000/docs to try predictions. Endpoints: `/health`, `/ready`, `/model`, `/predict`, and `/predict/batch`. Batches contain 1-100 trips; requests are validated before model execution. This is a local service, with no public deployment or authentication yet.
-
-Local warm HTTP benchmark: single-request p95 latency was **39.7-45.7 ms** across three repetitions; four concurrent single-trip clients measured **133.4-195.0 ms**. All **1,050 measured requests** succeeded. These synthetic loopback measurements are machine-specific, not a production capacity or latency guarantee. The benchmark script stops its temporary server after measuring.
-
-## Selected model
-
-The 31-leaf histogram gradient-boosted model was selected by February MAE, then frozen before March was downloaded. It retains its January-only fit; no February refit was performed.
-
-| Candidate | February validation MAE (minutes) |
-|---|---:|
-| Global median | 7.890 |
-| Route/time median with fallback | 4.691 |
-| Gradient boosting, 15 leaves | 3.983 |
-| Gradient boosting, 31 leaves | **3.816** |
-
-On 100,000 accepted March trips, the frozen winner achieved **4.118-minute MAE** versus **8.365 minutes** for the global baseline, a **50.8% reduction**. March median absolute error was 2.560 minutes and P90 error was 8.947 minutes. Unseen routes remain difficult: their MAE was 13.021 minutes. These are offline results for filtered trips, not all-trip or live-service accuracy.
-
-The complete feature transformer, category encoder, and estimator are saved together. Local MLflow contains four validation runs and one final-test run with model artifacts, parameters, metrics, source snapshots, and data provenance. March is now observed; future tuning needs a new untouched final holdout.
-
-## First milestone
-
-Build a reproducible offline baseline using NYC TLC yellow taxi records:
-
-- January 2024: training.
-- February 2024: validation and model selection.
-- March 2024: reserved during model selection; evaluated after choices were frozen in milestone 2.
-- Start with a deterministic sample for local development; document sample size, seed, filtering, and source checksums.
-
-All three monthly files and required schemas have been verified. March was first accessed after model selection was frozen. This initial experiment is not evidence of year-round performance.
-
-The first baseline predicts the training-set median duration. Milestone 2 adds a route/time baseline and two gradient-boosted candidates. Reports include MAE in minutes, median absolute error, and 90th-percentile absolute error, with breakdowns by route frequency and departure hour, plus coverage and excluded records.
-
-## Measured baseline
-
-Training uses 100,000 sampled January trips; validation uses 100,000 sampled February trips. The constant prediction is **11.683 minutes**.
-
-| February validation metric | Minutes |
-|---|---:|
-| Mean absolute error | 7.890 |
-| Median absolute error | 5.250 |
-| 90th-percentile absolute error | 17.618 |
-
-The pipeline examined 5,972,150 raw rows across both months. Its quality/scope rules retained 97.75% of January records and 97.88% of February records before sampling. These errors describe accepted trips lasting 1–120 minutes, not every possible trip. This establishes a benchmark to improve, not a deployment-ready predictor.
-
-## Data and prediction contract
-
-Source: [NYC TLC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
-
-- Target: drop-off timestamp minus pickup timestamp, in minutes.
-- Inputs: pickup zone, intended destination zone, and departure time in NYC local time.
-- Exclude actual trip distance, fare, tip, payment information, and drop-off time from features because they are unavailable at request time.
-- Fit transformations and aggregate features on training data only.
-- Timestamps are treated as NYC local wall time. Trips on daylight-saving transition dates are excluded conservatively; see the documented filtering policy.
-- Historical replay will simulate arriving trips and delayed outcomes; it will be labeled as a simulation. TLC files are not a live trip feed.
-- Source conditions, limitations, attribution, and the decision not to redistribute trip-level data are documented in [data decisions](docs/data-decisions.md).
-
-## Planned stack
-
-Python, DuckDB/SQL, scikit-learn, FastAPI, pytest, MLflow, Docker, GitHub Actions, and optional isolated CPU PyTorch. AWS remains planned. Add dependencies at the milestone that needs them and record reproducible versions. Cloud resource selection and cost estimates will precede deployment.
-
-## Run locally
-
-Requires Python 3.12 or newer; the dependency lock was resolved on Windows with Python 3.13.7. From this directory in PowerShell:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.lock
-.\.venv\Scripts\python.exe -m pip install --no-deps -e .
-.\.venv\Scripts\python.exe -m triptime baseline
-.\.venv\Scripts\python.exe -m pytest -q
-```
-
-The first baseline run downloads approximately 100 MB of source Parquet data. Subsequent runs verify the cached files. DuckDB processing uses two threads and a 1 GB database memory limit; allow additional memory for Python and the OS. This setup was tested on Windows with Python 3.13.7.
-
-For a smaller development sample (the raw downloads are still the same size):
-
-```powershell
-.\.venv\Scripts\python.exe -m triptime baseline --sample-size 10000 --seed 42
-```
-
-The command prints the report and manifest paths under `data/runs/<run-id>/`. Each run contains training/validation Parquet samples, metrics JSON, a Markdown report, and a manifest recording source/output checksums, schemas, counts, configuration, code fingerprint, and runtime versions. Same-input reruns verify and reuse the completed run. New configurations or code create a separate run.
-
-Use `python -m triptime baseline --help` with the virtual environment's Python to see options. The default command never reads March. `reports/milestone-1/` contains a small snapshot of aggregate results and provenance suitable for version control; trip-level files remain ignored.
-
-## Read the implementation
-
-To reuse the completed model experiment locally:
-
-```powershell
-.\.venv\Scripts\python.exe -m triptime train --dataset-run data/runs/3880b0ad3a3891cc
-.\.venv\Scripts\python.exe -m triptime predict --experiment artifacts/experiments/213cefaae46efd68 --input examples/trips.json
-.\.venv\Scripts\python.exe -m triptime evaluate-test --experiment artifacts/experiments/213cefaae46efd68 --dataset-run data/runs/3880b0ad3a3891cc
-```
-
-The test command above verifies and reuses its frozen result. Training reuses only an identical code/data/runtime fingerprint; later source changes may create a new experiment. The existing frozen model remains usable because its prediction code is unchanged. On a fresh machine, use the dataset and experiment directories printed by your commands. See [model workflow](docs/model-workflow.md) for MLflow UI instructions, artifact trust, and reproduction details.
-
-Follow the execution path: `__main__.py` parses CLI arguments; `pipeline.py` coordinates a run; `download.py` manages source integrity; `data.py` filters and samples with SQL; `baseline.py` fits the median and computes validation metrics.
-
-For milestone 2, `features.py` defines the shared request-to-feature transformation; `models.py` defines fixed candidates and fallback behavior; `evaluation.py` computes comparable metrics and slices; `training.py` manages MLflow, model artifacts, frozen selection, and holdout evaluation.
-
-For milestone 3, `api.py` loads the frozen artifact, validates HTTP requests, and serves predictions through one bounded inference worker. `scripts/benchmark_api.py` checks real HTTP parity and measures local latency/throughput. `tests/test_api.py` exercises validation, limits, readiness, inference errors, and overload behavior.
-
-Key learning points: why chronological splits matter, why post-trip fields leak information, why a median is a useful MAE baseline, and how checksums plus manifests make an experiment auditable.
-
-## Living progress report
-
-The [project progress PDF](output/pdf/triptime-progress.pdf) summarizes completed milestones, measured results, engineering decisions, and next steps. Refresh it at each milestone completion by updating `docs/progress.json` and the milestone evidence, then running:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-report.txt
-.\.venv\Scripts\python.exe scripts/build_progress_pdf.py
-```
-
-Reporting dependencies are optional and separate from the ML pipeline. Render and visually review the regenerated PDF before sharing it. The project-level `AGENTS.md` records this ongoing update requirement.
-
-## Project layout
-
-```text
-docs/               Project decisions and implementation milestones
-src/triptime/       Application package
-tests/              Synthetic-data and download/pipeline tests
-reports/            Small aggregate result snapshots for the portfolio
-data/               Local raw files and versioned runs (Git-ignored)
-pyproject.toml      Package configuration
-requirements-dev.lock  Pinned application and test dependencies
-```
-
-Large datasets, trained artifacts, local environments, and secrets are excluded from Git.
+[Training protocol](docs/model-plan.md) · [PyTorch experiment](docs/pytorch-workflow.md) · [Transformer evaluation](docs/transformers-workflow.md) · [Container CI](docs/container-ci.md) · [Release gates](docs/mlops-plan.md) · [Test suite](tests) · [Source code](src/triptime)

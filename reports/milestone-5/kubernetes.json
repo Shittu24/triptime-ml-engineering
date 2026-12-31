@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-30",
+  "kind": "v0.33.0",
+  "kubernetes": "v1.37.0",
+  "service": "ClusterIP",
+  "model_name": "hist_gradient_boosting_31",
+  "model_version": "e0d720e47ecef0414de0b2bebaf8b2eeabef6b6304bc068cc7e7ccc274089e24",
+  "http": {
+    "/health": 200,
+    "/ready": 200,
+    "/model": 200,
+    "/predict/batch": 200
+  },
+  "matches": 2,
+  "max_absolute_error_minutes": 0.0,
+  "uid": 10001,
+  "read_only_mounts": [
+    "/",
+    "/models/experiment"
+  ],
+  "namespace_removed": true,
+  "cluster_removed": true
+}

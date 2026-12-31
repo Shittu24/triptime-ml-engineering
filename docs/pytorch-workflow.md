@@ -1,4 +1,4 @@
-# PyTorch experiment workflow and learning guide
+# PyTorch experiment workflow
 
 This optional experiment lives alongside the frozen service. See [the protocol](pytorch-experiment-plan.md) for the fixed data and model-selection rules. Installing PyTorch is unnecessary for the original API or its container.
 
@@ -49,24 +49,3 @@ After all stages finish, verify the recorded MLflow metrics/checkpoint and gener
 ```
 
 The verification command expects the local frozen artifacts and the recorded original-service check. The report command uses the aggregate snapshot and passing test XML files; it neither trains models nor accesses trip records.
-
-## What to understand before moving on
-
-1. **Inputs and embeddings:** each batch has two integer zone indices plus two scaled time values. Each zone index selects a learned vector. Unknown valid zones map to an all-zero reserved vector; invalid zone IDs are rejected.
-2. **Forward pass:** concatenate the two zone embeddings and time values; pass them through linear layers, ReLU and optional dropout; Softplus gives a positive duration in minutes.
-3. **Loss and gradients:** MAE compares predicted minutes with actual minutes. `backward()` computes derivatives; Adam updates weights. `zero_grad()` prevents unintentional accumulation between batches.
-4. **Training versus evaluation:** dropout is active in training and disabled for validation/inference. Early stopping watches May; fitting vocabularies or weights never uses May labels. June is withheld entirely until the selection seal.
-5. **Checkpoint choice:** save the lowest validation-error epoch, rank configurations by the average of both fixed seeds, and use seed 42 for the selected artifact. Do not pick a lucky seed on the test set.
-6. **Engineering judgment:** a neural network can lose to gradient boosting on tabular inputs. Explain aggregate and unfamiliar-route errors alongside artifact size and latency. The existing API does not change just because a neural model was trained.
-
-Hands-on review: identify tensor shapes for a batch of 32; trace one batch through forward/loss/backward/update; explain the difference between an unseen zone and unseen route; find one learning curve showing improvement or overfitting; reproduce the synthetic deterministic-training test; explain why the selected model should or should not be proposed for a later release.
-
-For the small configuration, a batch of 32 has zone indices shaped `(32, 2)` and scaled time values shaped `(32, 2)`. Each zone embedding produces `(32, 8)`, so concatenation produces `(32, 18)`. The hidden layers produce `(32, 64)` then `(32, 32)`; the final layer and Softplus produce 32 positive duration estimates. Averaging the 32 absolute errors produces a scalar loss. Backpropagation computes parameter gradients; Adam uses them for the next update. Evaluation disables dropout and gradient tracking but uses the same vocabulary and feature conversion.
-
-To reproduce the small deterministic training/reload exercise without accessing taxi data:
-
-```powershell
-.\.venv-pytorch\Scripts\python.exe -E -m pytest tests/test_neural.py::test_determinism_reload_batch_parity_and_unknown -q
-```
-
-These are review exercises, not a claim that the owner has already demonstrated mastery. No cloud deployment, assistant, or new monitoring platform is part of milestone 7.

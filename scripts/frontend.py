@@ -29,11 +29,6 @@ def home():
     return FileResponse(web / 'index.html')
 
 
-@app.get('/progress.pdf')
-def progress():
-    return FileResponse(ROOT / 'output/pdf/triptime-progress.pdf', media_type='application/pdf')
-
-
 @app.get('/dashboard')
 def dashboard():
     def report(name):
